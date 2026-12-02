@@ -1,23 +1,25 @@
 /*
- * solvomind mark: a brain made of two 3D puzzle pieces on a charcoal app-icon
- * tile. Lime half with circuit traces = "solvo" (the AI that solves), white half
- * with organic folds = "mind". Generated with Higgsfield (Nano Banana),
- * exported as a 128px PNG with transparent corners: public/logo-mark.png.
+ * solvomind mark: an S built from two identical, point-symmetric pieces that
+ * interlock without touching – "solvo" and "mind" fitting together.
+ * Vector file: public/logo-mark.svg (310×328). Masters and high-res exports
+ * live in /brand.
  */
-export function LogoMark({ className = "w-8 h-8" }: { className?: string }) {
+export function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- tiny static asset, no optimisation needed
-    <img src="/logo-mark.png" alt="" width={128} height={128} className={`shrink-0 ${className}`} />
+    // eslint-disable-next-line @next/next/no-img-element -- tiny static SVG, no optimisation needed
+    <img src="/logo-mark.svg" alt="" width={310} height={328} className={`shrink-0 ${className}`} />
   );
 }
 
 /** Full lockup: mark + wordmark. */
 export function LogoLockup({ className = "", small = false }: { className?: string; small?: boolean }) {
   return (
-    <span className={`inline-flex items-center ${small ? "gap-2" : "gap-2.5"} ${className}`}>
-      <LogoMark className={small ? "h-7 w-7" : "h-8 w-8"} />
-      <span className={`font-brand font-extrabold tracking-[-0.01em] text-accent ${small ? "text-[18px]" : "text-xl"}`}>
-        solvomind
+    <span className={`inline-flex items-center ${small ? "gap-2.5" : "gap-3"} ${className}`}>
+      <LogoMark className={small ? "h-[25px] w-auto" : "h-[28px] w-auto"} />
+      <span
+        className={`-translate-y-[0.03em] font-sans font-semibold leading-none tracking-[-0.03em] text-fg ${small ? "text-[21px]" : "text-[23px]"}`}
+      >
+        Solvomind
       </span>
     </span>
   );

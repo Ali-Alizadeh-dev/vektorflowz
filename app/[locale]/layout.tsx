@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Plus_Jakarta_Sans, Montserrat } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "../globals.css";
 import { LOCALES, getDict, isLocale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
@@ -10,7 +10,6 @@ import ConsentBanner from "@/components/site/ConsentBanner";
 // Eine Schrift für alles (Headlines + Text), eng gesetzt.
 // Variable Font (200–800) – erlaubt auch Zwischenstärken wie 450.
 const sans = Plus_Jakarta_Sans({ variable: "--font-sans", display: "swap", subsets: ["latin"] });
-const brand = Montserrat({ weight: ["800"], variable: "--font-brand", display: "swap", preload: false });
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -30,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     icons: {
       icon: [
+        { url: "/icon.svg", type: "image/svg+xml" },
         { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
         { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       ],
@@ -51,7 +51,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} className={`${sans.variable} ${brand.variable}`}>
+    <html lang={locale} className={sans.variable}>
       <body>
         {children}
         <ConsentBanner t={getDict(locale).consent} locale={locale} />

@@ -26,8 +26,6 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         display: ["var(--font-sans)", "sans-serif"],
-        // Montserrat — reserved for the wordmark so the logo stays its own mark.
-        brand: ["var(--font-brand)", "var(--font-sans)", "sans-serif"],
       },
       letterSpacing: {
         tightest: "-0.04em",
