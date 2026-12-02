@@ -233,7 +233,7 @@ Hinweis: Beim Absenden öffnet sich Ihr E-Mail-Programm. Es werden keine Daten a
 
 Button: **Kostenloses Erstgespräch**
 
-Fußzeile: Unverbindlich · 30 Minuten · Individuelle Empfehlungen
+Fußzeile: Unverbindlich · 15 Minuten · Individuelle Empfehlungen
 
 ---
 

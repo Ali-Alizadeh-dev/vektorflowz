@@ -340,13 +340,13 @@ export const de = {
     sub: "Wir finden gemeinsam heraus, welche Aufgaben sich in Ihrem Unternehmen sinnvoll automatisieren lassen.",
     cta: "Kostenloses Erstgespräch",
     cta2: "Nachricht schreiben",
-    foot: "Unverbindlich · 30 Minuten · Individuelle Empfehlungen",
+    foot: "Unverbindlich · 15 Minuten · Individuelle Empfehlungen",
   },
 
   contact: {
     eyebrow: "Termin",
     title: "Wählen Sie einen passenden Termin.",
-    sub: "30 Minuten per Video, kostenlos und unverbindlich. Nach der Buchung erhalten Sie sofort eine Bestätigung mit dem Link zum Gespräch.",
+    sub: "15 Minuten per Video, kostenlos und unverbindlich. Nach der Buchung erhalten Sie sofort eine Bestätigung mit dem Link zum Gespräch.",
     alt: "Kein passender Termin dabei? Schreiben Sie uns direkt:",
   },
 

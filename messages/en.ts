@@ -334,13 +334,13 @@ export const en: typeof de = {
     sub: "Let's find out together which jobs in your company are worth automating.",
     cta: "Free intro call",
     cta2: "Send a message",
-    foot: "No strings · 30 minutes · Tailored advice",
+    foot: "No strings · 15 minutes · Tailored advice",
   },
 
   contact: {
     eyebrow: "Book a time",
     title: "Pick a time that suits you.",
-    sub: "30 minutes by video, free and with no strings attached. You get a confirmation with the call link right after booking.",
+    sub: "15 minutes by video, free and with no strings attached. You get a confirmation with the call link right after booking.",
     alt: "No suitable slot? Email us directly:",
   },
 
