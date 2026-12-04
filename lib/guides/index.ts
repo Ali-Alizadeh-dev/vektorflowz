@@ -16,14 +16,14 @@ export type GuideInfo = {
 
 export const GUIDES: GuideInfo[] = [
   {
-    slug: "ki-nachtschicht",
-    title: "KI-Nachtschicht",
+    slug: "agenten-die-nie-schlafen",
+    title: "Agenten, die nie schlafen",
     description:
       "Mit der kostenlosen Mac-App Insomnia arbeitet Claude Code weiter, auch wenn der Laptop zugeklappt ist. Abends starten, morgens das Ergebnis lesen, mit klaren Grenzen bei Akku, Hitze und Rückfragen.",
     category: "KI-Systeme",
-    tag: "Nachtschicht",
+    tag: "Agenten",
     date: "25. November 2026",
-    readTime: "8 Min.",
+    readTime: "7 Min.",
   },
   {
     slug: "ki-angebote",

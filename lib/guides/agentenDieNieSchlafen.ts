@@ -1,56 +1,26 @@
 /**
- * Inhalte des Leitfadens „KI-Nachtschicht“ (nur Deutsch).
- * Die Prompts sind Vorlagen: Platzhalter in eckigen Klammern müssen vom
- * Leser ersetzt werden.
+ * Inhalte des Leitfadens „Agenten, die nie schlafen“ (nur Deutsch).
+ * Bewusst ohne eigene Prompt-Vorlagen: Jeder arbeitet anders mit Claude.
+ * Der einzige Prompt ist der Installations-Prompt, wortgleich aus dem
+ * README des Projekts.
  *
  * Geprüft am 25.11.2026: github.com/krishhgg/Insomnia (README, docs/install.md,
  * skills/install-insomnia, Version v0.2.0), code.claude.com (Remote Control,
- * geplante Aufgaben).
+ * geplante Aufgaben). Installations-Prompt erneut abgeglichen am 04.12.2026.
  */
 
-export const GUIDE_PATH = "/de/guides/ki-nachtschicht";
+export const GUIDE_PATH = "/de/guides/agenten-die-nie-schlafen";
 
 export const GUIDE_META = {
-  title: "Claude arbeiten lassen, während der Laptop zu ist: Kostenloser Leitfaden mit Insomnia | solvomind",
+  title: "Agenten, die nie schlafen: Claude arbeitet mit Insomnia weiter, auch wenn der Laptop zu ist | solvomind",
   description:
-    "Schritt für Schritt: Mit der kostenlosen Mac-App Insomnia arbeitet Claude Code weiter, auch wenn der Deckel zu ist. Installation, zwei Prompts, ehrliche Grenzen bei Akku, Hitze und Browser.",
+    "Schritt für Schritt: Mit der kostenlosen Mac-App Insomnia arbeitet Claude Code weiter, auch wenn der Deckel zu ist. Installation, passende Aufgaben, ehrliche Grenzen bei Akku, Hitze und Browser.",
 };
 
 export const REPO_URL = "https://github.com/krishhgg/Insomnia";
 
-/** Installation über Claude Code, nach der Anleitung des Entwicklers. */
-export const PROMPT_INSTALL = `Installiere die neueste stabile Version von Insomnia nach der Anleitung unter
-https://github.com/krishhgg/Insomnia/blob/main/skills/install-insomnia/SKILL.md
-
-Wenn ein Schritt mein Administratorpasswort braucht, gib mir den genauen Befehl,
-den ich selbst im Terminal ausführe, und warte, bis ich Bescheid gebe.
-Erklär mir vorher in zwei Sätzen, was der Installer an meinem Mac ändert.`;
-
-/** Nachtschicht starten: Claude hält den Mac selbst wach und lässt ihn danach schlafen. */
-export const PROMPT_NIGHT = `Bevor du anfängst: Starte eine Insomnia-Sitzung über [3] Stunden mit
-~/Applications/Insomnia.app/Contents/MacOS/Insomnia --session start [10800]
-und prüf mit --session status, dass sie läuft.
-
-Aufgabe: [IHRE AUFGABE, z. B. „Erstell mit dem Skill angebot-erstellen Entwürfe
-für alle Kundengespräche dieser Woche“]
-
-Regeln:
-- Arbeite nur im Ordner [ORDNER].
-- Sende nichts, lösche nichts, kaufe nichts.
-- Brauchst du eine Entscheidung von mir, schreib sie in [ORDNER]/Rückfragen.md
-  und mach mit dem nächsten Teil weiter, statt zu warten.
-- Führ [ORDNER]/Protokoll.md: Uhrzeit, Schritt, Ergebnis.
-- Reicht die Zeit nicht, verlängere einmal mit --session extend [1800]
-  und vermerke es im Protokoll.
-
-Wenn du fertig bist, beende die Sitzung mit --session end, damit der Mac schlafen kann.`;
-
-/** Am Morgen: Ergebnis abholen. */
-export const PROMPT_MORNING = `Lies [ORDNER]/Protokoll.md und [ORDNER]/Rückfragen.md.
-
-Fass in fünf Sätzen zusammen, was erledigt ist, was nicht und warum.
-Stell mir danach die Rückfragen, eine nach der anderen.
-Ändere nichts, bevor ich geantwortet habe.`;
+/** Installations-Prompt, wortgleich aus dem README unter „Paste this into your coding agent“. */
+export const PROMPT_INSTALL = `Install the latest stable Insomnia release by following https://github.com/krishhgg/Insomnia/blob/main/skills/install-insomnia/SKILL.md. If a step needs my password, give me the command to run in Terminal.`;
 
 /** Vorbereitung vor dem ersten Lauf. */
 export const PREP = [
@@ -112,7 +82,7 @@ export const CHECKLIST = [
   "Einstellungen geprüft: Verhalten beim Zuklappen, Akku-Grenzen, Bildschirmsperre",
   "Testlauf mit 15 Minuten und zugeklapptem Deckel gemacht, Protokoll gelesen",
   "Werkzeuge für die Aufgabe in Claude Code vorab freigegeben",
-  "Prompt mit Aufgabe, Ordner und Dauer angepasst",
+  "Aufgabe, Ordner und Dauer für Claude klar festgelegt",
   "Mac am Netzteil, auf einer festen, freien Unterlage",
   "Am Morgen Protokoll und Rückfragen gelesen, Ergebnis geprüft",
 ];

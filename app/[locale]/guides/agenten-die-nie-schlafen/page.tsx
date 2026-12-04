@@ -16,12 +16,10 @@ import {
   MISTAKES,
   PREP,
   PROMPT_INSTALL,
-  PROMPT_MORNING,
-  PROMPT_NIGHT,
   REPO_URL,
   SPLIT,
   TASKS,
-} from "@/lib/guides/kiNachtschicht";
+} from "@/lib/guides/agentenDieNieSchlafen";
 
 export const metadata: Metadata = {
   title: GUIDE_META.title,
@@ -37,7 +35,7 @@ const P = "mt-4 text-[16.5px] leading-[1.7] text-fg/80";
 const CODE = "rounded-[6px] border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.88em] text-fg";
 const LINK = "text-fg underline decoration-line underline-offset-4 transition-colors hover:decoration-accent";
 
-export default async function KiNachtschichtGuide({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AgentenDieNieSchlafenGuide({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   // Den Leitfaden gibt es nur auf Deutsch: /en/guides/… liefert 404.
   if (locale !== "de") notFound();
@@ -58,7 +56,7 @@ export default async function KiNachtschichtGuide({ params }: { params: Promise<
             />
             <div className="relative flex justify-between text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
               <span>Leitfaden</span>
-              <span>Nachtschicht</span>
+              <span>Agenten</span>
             </div>
             <h1 className="relative mt-6 text-[clamp(1.9rem,1.2rem+2.4vw,2.6rem)] font-bold leading-[1.1] tracking-[-0.035em]">
               Claude arbeitet weiter, <span className="text-accent">auch wenn der Laptop zu ist.</span>
@@ -69,7 +67,7 @@ export default async function KiNachtschichtGuide({ params }: { params: Promise<
             Mit der kostenlosen Mac-App Insomnia bleibt Ihr MacBook wach, solange Claude an einer Aufgabe sitzt, auch mit zugeklapptem Deckel.
             Sie starten am Abend, klappen zu und lesen am Morgen das Ergebnis.
           </p>
-          <p className="mt-3 text-[13px] text-muted-2">Von Ali Alizadeh · 8 Min. Lesezeit</p>
+          <p className="mt-3 text-[13px] text-muted-2">Von Ali Alizadeh · 7 Min. Lesezeit</p>
 
           {/* CTA oben */}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-line bg-surface px-5 py-4">
@@ -86,7 +84,7 @@ export default async function KiNachtschichtGuide({ params }: { params: Promise<
               {[
                 "Was Insomnia macht und was beim Zuklappen passiert",
                 "Installation in etwa 15 Minuten, den Großteil erledigt Claude",
-                "Zwei Prompts: Nachtschicht starten, Ergebnis am Morgen abholen",
+                "Welche Aufgaben sich für die Nacht eignen",
                 "Ehrliche Grenzen bei Akku, Hitze, Browser und Rückfragen",
                 "Der Schritt zum Agenten, der gar keinen Laptop mehr braucht",
               ].map((x) => (
@@ -115,7 +113,7 @@ export default async function KiNachtschichtGuide({ params }: { params: Promise<
             da, der Rückfragen beantwortet.
           </p>
 
-          <GuideGate guide="ki-nachtschicht" title={GUIDE_META.title} description={GUIDE_META.description} url={`${SITE.url}${GUIDE_PATH}`} booking={BOOKING}>
+          <GuideGate guide="agenten-die-nie-schlafen" title={GUIDE_META.title} description={GUIDE_META.description} url={`${SITE.url}${GUIDE_PATH}`} booking={BOOKING}>
             {/* Vorbereitung */}
             <h2 className={H2}>Was Sie vorher brauchen</h2>
             <ul className="mt-4 space-y-2.5">
@@ -143,7 +141,7 @@ export default async function KiNachtschichtGuide({ params }: { params: Promise<
             <ol className="mt-4 list-decimal space-y-3 pl-5 text-[16px] leading-[1.65] text-fg/85 marker:text-muted-2">
               <li>
                 <b className="text-fg">Claude die Installation machen lassen.</b> Der Entwickler hat eine Anleitung geschrieben, der Claude Schritt für
-                Schritt folgt: Mac prüfen, die neueste Version laden, die Echtheit der Datei prüfen. Kopieren Sie den ersten Prompt unten in Claude Code.
+                Schritt folgt: Mac prüfen, die neueste Version laden, die Echtheit der Datei prüfen. Kopieren Sie den Prompt unten in Claude Code.
               </li>
               <li>
                 <b className="text-fg">Den Passwortschritt selbst machen.</b> Für die Installation braucht es einmal Ihr Administratorpasswort. Claude gibt
@@ -167,15 +165,15 @@ export default async function KiNachtschichtGuide({ params }: { params: Promise<
                 noch eine Frage, beantworten Sie sie mit „immer erlauben“.
               </li>
               <li>
-                <b className="text-fg">Starten und zuklappen.</b> Prompt anpassen, abschicken, Mac ans Netzteil, Deckel zu.
+                <b className="text-fg">Starten und zuklappen.</b> Aufgabe an Claude geben, Mac ans Netzteil, Deckel zu.
               </li>
             </ol>
 
             <div className="mt-5">
-              <CopyBlock label="Prompt 1 · Insomnia installieren lassen, in Claude Code" text={PROMPT_INSTALL} />
+              <CopyBlock label="Prompt aus dem GitHub-Repo · Insomnia installieren lassen" text={PROMPT_INSTALL} />
             </div>
             <p className="mt-3 text-[14px] leading-[1.6] text-muted">
-              Wer lieber selbst installiert, findet alle Befehle in der Anleitung unter{" "}
+              Der Prompt steht genau so im README des Projekts. Wer lieber selbst installiert, findet dort auch alle Befehle:{" "}
               <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={LINK}>github.com/krishhgg/Insomnia</a>.
             </p>
 
@@ -186,18 +184,14 @@ export default async function KiNachtschichtGuide({ params }: { params: Promise<
               bleibt in der Sitzung wach und braucht mehr Strom. Legen Sie ihn auf eine feste, freie Unterlage, nie in eine geschlossene Tasche.
             </p>
 
-            {/* Prompts */}
-            <h2 className={H2}>Die Prompts für die Nacht</h2>
+            {/* Aufgabe */}
+            <h2 className={H2}>Die Aufgabe für die Nacht</h2>
             <p className={P}>
-              Der zweite Prompt startet die Nachtschicht. Claude startet dabei selbst eine Insomnia-Sitzung, arbeitet, führt ein Protokoll und
-              beendet die Sitzung am Ende, damit der Mac nicht unnötig wach bleibt. Der dritte holt am Morgen das Ergebnis ab. Beide sind
-              Rohfassungen – <b className="text-fg">Sie müssen sie an Ihre Aufgabe anpassen.</b> Ersetzen Sie die Platzhalter in eckigen Klammern durch
-              Aufgabe, Ordner und Dauer. Die Dauer steht im Befehl in Sekunden: drei Stunden sind 10800.
+              Die Aufgabe geben Sie Claude so, wie Sie auch sonst mit Claude arbeiten. Sagen Sie nur dazu, dass Claude vorher eine
+              Insomnia-Sitzung startet und sie am Ende wieder beendet, damit der Mac nicht unnötig wach bleibt. Die Befehle dafür stehen im
+              README: <code className={CODE}>--session start</code> und <code className={CODE}>--session end</code>. Lassen Sie Claude außerdem ein
+              Protokoll führen und Rückfragen in einer Datei sammeln, statt bis zum Morgen zu warten.
             </p>
-            <div className="mt-5 space-y-4">
-              <CopyBlock label="Prompt 2 · Nachtschicht starten" text={PROMPT_NIGHT} />
-              <CopyBlock label="Prompt 3 · Am Morgen, verändert nichts" text={PROMPT_MORNING} />
-            </div>
             <p className={P}>Gut für die Nacht eignen sich Aufgaben, die lang sind und wenig Rückfragen brauchen, zum Beispiel:</p>
             <ul className="mt-4 space-y-2.5">
               {TASKS.map((x) => (
@@ -217,7 +211,7 @@ export default async function KiNachtschichtGuide({ params }: { params: Promise<
             {/* CTA Mitte */}
             <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-line bg-[linear-gradient(135deg,rgba(164,230,58,0.08),transparent_60%)] px-5 py-5">
               <p className="max-w-[440px] text-[14.5px] leading-snug text-muted">
-                <b className="text-fg">Keine Lust auf Einrichten?</b> Wir installieren Insomnia mit Ihnen, legen die Rechte fest und bauen die erste Nachtschicht für Ihre Aufgabe.
+                <b className="text-fg">Keine Lust auf Einrichten?</b> Wir installieren Insomnia mit Ihnen, legen die Rechte fest und richten den ersten Lauf über Nacht für Ihre Aufgabe ein.
               </p>
               <a href={BOOKING} className="btn btn-ghost btn-sm">
                 Umsetzung anfragen <ArrowRight size={14} aria-hidden />
