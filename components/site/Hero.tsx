@@ -165,7 +165,7 @@ export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts
           {t.sub}
         </p>
         <div className="hero-in mt-6 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: ".22s" }}>
-          <a href="#kontakt" className="btn btn-light">{t.cta}</a>
+          <a href="#warteliste" className="btn btn-light">{t.cta}</a>
           <a href="#ablauf" className="btn btn-ghost">{t.cta2}</a>
         </div>
       </div>

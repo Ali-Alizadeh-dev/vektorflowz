@@ -1,6 +1,6 @@
-# Lead-Dienst für die Guides
+# Lead-Dienst für die Guides und die Warteliste
 
-Speichert die Anmeldungen aus den Guides auf solvomind.de, verschickt die
+Speichert die Anmeldungen aus den Guides und der Warteliste für Solvo OS auf solvomind.de, verschickt die
 Bestätigungsmail (Double-Opt-in) über das eigene Postfach und schickt dir bei
 jedem bestätigten Lead eine Mail. Darauf antworten geht direkt an den Lead.
 
@@ -50,6 +50,7 @@ Danach neu deployen.
   - *Lead anklicken:* Angaben, Verlauf (Anmeldung, Mails, Bestätigung …), Vertriebsstatus und Notiz, abmelden/löschen
   - *Mail-Protokoll:* jede Mail, die der Dienst an Leads geschickt hat
   - *CSV:* Export aller Leads
+- **Warteliste Solvo OS:** Zahl oben in den Kennzahlen („Warteliste Solvo OS“), Einträge in der Leadliste unter „Warteliste Solvo OS“. Eigene Mails `mails/warteliste-*.md` (deutsch und `.en.md` englisch, je nach Seite, auf der sich jemand eingetragen hat).
 - **Mailtexte ändern:** `mails/*.md`, Anleitung in `mails/LIESMICH.md`
 - **Neuer Lead:** Du bekommst eine Mail „Neuer Lead: Name (Firma)“. Einfach antworten, dann schreibst du ihm persönlich.
 - **Nur bestätigte Kontakte anschreiben.** Offene werden nach 30 Tagen automatisch gelöscht.

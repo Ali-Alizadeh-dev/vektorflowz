@@ -1,5 +1,8 @@
 /**
- * Lead-Dienst für die Guides auf solvomind.de
+ * Lead-Dienst für die Guides und die Warteliste von Solvo OS auf solvomind.de
+ *
+ * Die Warteliste ist ein Eintrag „warteliste“ in der Spalte guides. Dafür gibt es
+ * eigene Mails (mails/warteliste-*.md, auch auf Englisch) und eigene Seiten.
  *
  * - POST /subscribe     (nur mit LEADS_API_SECRET, wird von der Website aufgerufen)
  * - POST /answer        (nur mit LEADS_API_SECRET, optionale Frage nach der Anmeldung)
@@ -105,11 +108,20 @@ for (const [col, def] of [
   ["guide_title", "TEXT NOT NULL DEFAULT ''"], // Titel des zuletzt angeforderten Guides
   ["stage", "TEXT NOT NULL DEFAULT 'neu'"], // Vertriebsstatus (Dashboard)
   ["notes", "TEXT NOT NULL DEFAULT ''"], // eigene Notiz (Dashboard)
+  ["lang", "TEXT NOT NULL DEFAULT 'de'"], // Sprache für Mails und Seiten (Warteliste gibt es auch auf Englisch)
 ]) {
   if (!columns.includes(col)) db.exec(`ALTER TABLE leads ADD COLUMN ${col} ${def}`);
 }
 
 const now = () => new Date().toISOString();
+
+/** Slug der Warteliste für Solvo OS (steht wie ein Guide in der Spalte guides). */
+const WAITLIST = "warteliste";
+const latestSlug = (lead) => lead.guides.split(",").filter(Boolean).pop() || "";
+const onWaitlist = (lead) => latestSlug(lead) === WAITLIST;
+const langOf = (lead) => (lead.lang === "en" ? "en" : "de");
+/** Mailvorlage: Warteliste hat eigene Texte, auf Englisch mit Endung .en */
+const mailName = (lead, kind) => (onWaitlist(lead) ? `warteliste-${kind}${langOf(lead) === "en" ? ".en" : ""}` : kind);
 const newToken = () => crypto.randomBytes(24).toString("base64url");
 
 const q = {
@@ -221,6 +233,7 @@ function mailVars(lead, guideTitle) {
     Vorname: lead.name,
     "Guide-Titel": guideTitle || lead.guide_title || guideLabel(slug),
     "Guide-Link": guideLink(lead),
+    "Produkt-Link": `${SITE_URL}/${langOf(lead)}/solvo-os`,
     "Bestätigungslink": `${LINK_BASE}/bestaetigen?t=${lead.token}`,
     Abmeldelink: `${LINK_BASE}/abmelden?t=${lead.token}`,
     Terminlink: BOOKING_URL,
@@ -241,7 +254,7 @@ async function sendLeadMail(lead, kind, guideTitle) {
 
 async function sendConfirmMail(lead, guide) {
   if (!takeMailBudget()) throw new Error("Stündliches Mail-Limit erreicht");
-  await sendLeadMail(lead, "bestaetigung", guide.title);
+  await sendLeadMail(lead, mailName(lead, "bestaetigung"), guide.title);
 }
 
 function guideLabel(slug) {
@@ -251,7 +264,7 @@ function guideLabel(slug) {
 async function notifyOwner(lead, headline) {
   const fresh = q.byId.get(lead.id);
   if (!fresh) return;
-  const who = [fresh.name, fresh.company && `(${fresh.company})`].filter(Boolean).join(" ") || fresh.email;
+  const who = [fresh.name || fresh.email, fresh.company && `(${fresh.company})`].filter(Boolean).join(" ");
   const guides = fresh.guides.split(",").filter(Boolean).map(guideLabel).join(", ");
   try {
     await sendMail({
@@ -264,6 +277,7 @@ Name:     ${fresh.name || "–"}
 Firma:    ${fresh.company || "–"}
 E-Mail:   ${fresh.email}
 Guides:   ${guides || "–"}
+Sprache:  ${langOf(fresh)}
 Vorhaben: ${fresh.answer || "–"}
 Status:   ${fresh.status === "confirmed" ? `bestätigt am ${fmtDate(fresh.confirmed_at)}` : fresh.status === "pending" ? "noch nicht bestätigt" : "abgemeldet"}
 
@@ -327,6 +341,8 @@ async function handleSubscribe(body) {
   const ip = clean(body.ip, 64);
   const ua = clean(body.ua, 300);
   const consentText = clean(body.consentText, 1000);
+  const lang = body.lang === "en" ? "en" : "de";
+  const isWait = slug === WAITLIST;
 
   if (!EMAIL_RE.test(email)) return [400, { error: "email" }];
   if (!SLUG_RE.test(slug)) return [400, { error: "guide" }];
@@ -341,6 +357,10 @@ async function handleSubscribe(body) {
   if (!lead) {
     q.insert.run(email, name, company, slug, title, newToken(), ref, consentText, ip, ua, at, at);
     lead = q.byEmail.get(email);
+    if (lang !== "de") {
+      update(lead.id, { lang });
+      lead = q.byId.get(lead.id);
+    }
     logEvent(lead.id, "anmeldung", { guide: slug, detail: title });
     await sendConfirmMail(lead, guide);
     console.log(`[leads] neu: ${email} (${slug})`);
@@ -349,9 +369,23 @@ async function handleSubscribe(body) {
 
   const { guides, isNew } = addGuide(lead.guides, slug);
   const fields = { guides, guide_title: title, ref, name: name || lead.name, company: company || lead.company };
+  // Die Warteliste ans Ende stellen, damit Mails und Seiten zur Warteliste passen
+  if (isWait) Object.assign(fields, { guides: [...guides.split(",").filter((x) => x && x !== WAITLIST), WAITLIST].join(","), lang });
   logEvent(lead.id, isNew ? "guide" : "erneut", { guide: slug, detail: title });
 
   if (lead.status === "confirmed") {
+    if (isWait && isNew) {
+      // Adresse ist schon bestätigt: Einwilligung für die Warteliste dazuschreiben, Willkommensmail schicken
+      fields.consent_text = `${lead.consent_text}\n${consentText}`.slice(0, 4000);
+      update(lead.id, fields);
+      try {
+        await sendLeadMail(q.byId.get(lead.id), mailName(q.byId.get(lead.id), "willkommen"));
+      } catch (e) {
+        console.error("[leads] Willkommensmail fehlgeschlagen:", e.message);
+      }
+      await notifyOwner(lead, "Neu auf der Warteliste");
+      return [200, { ok: true, ref, confirmed: true }];
+    }
     update(lead.id, fields);
     if (isNew) await notifyOwner(lead, `Bekannter Lead holt weiteren Guide „${title}“`);
     return [200, { ok: true, ref, confirmed: true }];
@@ -387,9 +421,9 @@ const esc = (s) =>
 const fmtDate = (iso) =>
   iso ? new Date(iso).toLocaleString("de-DE", { timeZone: "Europe/Berlin", dateStyle: "short", timeStyle: "short" }) : "";
 
-function page(title, inner, { wide = false } = {}) {
+function page(title, inner, { wide = false, lang = "de" } = {}) {
   return `<!doctype html>
-<html lang="de"><head>
+<html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>${esc(title)} · solvomind</title>
@@ -417,30 +451,81 @@ function page(title, inner, { wide = false } = {}) {
 const back = `<a class="link" href="${SITE_URL}/de/guides">← Zu den Guides</a>`;
 const toGuide = (lead) => `<a class="btn" href="${esc(guideLink(lead))}">Zum Guide</a>`;
 
+/** Texte der Seiten hinter den Mail-Links für die Warteliste (Deutsch und Englisch). */
+const WAIT_PAGES = {
+  de: {
+    confirmTitle: "Warteliste bestätigen",
+    confirmText: (email) => `Ein Klick noch: Damit bestätigen Sie, dass Sie auf die Warteliste für Solvo OS möchten und wir Ihnen dazu an <b>${esc(email)}</b> E-Mails schicken dürfen.`,
+    confirmBtn: "Jetzt bestätigen",
+    doneTitle: "Sie stehen auf der Warteliste.",
+    doneText: "Danke! Wir sagen Ihnen Bescheid, sobald Sie Solvo OS für Ihr Unternehmen nutzen können.",
+    already: "Schon erledigt. Sie stehen auf der Warteliste.",
+    toProduct: "Zurück zu Solvo OS",
+    unsubTitle: "Abmelden",
+    unsubText: (email) => `Sie möchten keine E-Mails mehr an <b>${esc(email)}</b> bekommen und nicht mehr auf der Warteliste stehen?`,
+    unsubBtn: "Abmelden",
+    unsubDone: "Sie sind abgemeldet.",
+    unsubDoneText: "Sie bekommen keine weiteren E-Mails von uns.",
+  },
+  en: {
+    confirmTitle: "Confirm the waitlist",
+    confirmText: (email) => `One more click: this confirms that you want to join the Solvo OS waitlist and that we may email you about it at <b>${esc(email)}</b>.`,
+    confirmBtn: "Confirm now",
+    doneTitle: "You are on the waitlist.",
+    doneText: "Thank you! We will let you know as soon as you can use Solvo OS for your company.",
+    already: "Already done. You are on the waitlist.",
+    toProduct: "Back to Solvo OS",
+    unsubTitle: "Unsubscribe",
+    unsubText: (email) => `You no longer want emails to <b>${esc(email)}</b> and want to leave the waitlist?`,
+    unsubBtn: "Unsubscribe",
+    unsubDone: "You are unsubscribed.",
+    unsubDoneText: "You will not get any more emails from us.",
+  },
+};
+const toProduct = (lead) => `<a class="btn" href="${SITE_URL}/${langOf(lead)}/solvo-os">${WAIT_PAGES[langOf(lead)].toProduct}</a>`;
+
+/** Seite nach dem Klick auf Bestätigen bzw. Abmelden. */
+function donePage(kind, lead) {
+  if (onWaitlist(lead)) {
+    const w = WAIT_PAGES[langOf(lead)];
+    const [h, p, extra] = kind === "bestaetigen" ? [w.doneTitle, w.doneText, toProduct(lead)] : [w.unsubDone, w.unsubDoneText, ""];
+    return page(h, `<div class="card"><h1>${h}</h1><p>${p}</p>${extra}</div>`, { lang: langOf(lead) });
+  }
+  return kind === "bestaetigen"
+    ? page("Bestätigt", `<div class="card"><h1>Danke, das hat geklappt.</h1><p>Ihre Adresse ist bestätigt. Über den Knopf öffnen Sie Ihren Guide auf jedem Gerät, auch am Handy.</p>${toGuide(lead)}</div>`)
+    : page("Abgemeldet", `<div class="card"><h1>Sie sind abgemeldet.</h1><p>Sie bekommen keine weiteren E-Mails von mir.</p>${back}</div>`);
+}
+
 function actionPage(kind, lead, token) {
   const isConfirm = kind === "bestaetigen";
   if (!lead) {
     return page("Link ungültig", `<div class="card"><h1>Dieser Link ist nicht mehr gültig.</h1>
-      <p>Vielleicht wurde die Anmeldung schon gelöscht. Holen Sie sich den Guide einfach erneut, dann bekommen Sie einen neuen Link.</p>${back}</div>`);
+      <p>Vielleicht wurde die Anmeldung schon gelöscht. Tragen Sie sich einfach erneut ein, dann bekommen Sie einen neuen Link.</p>
+      <p lang="en">This link is no longer valid. Simply sign up again to get a new link.</p>${back}</div>`);
   }
+  const wait = onWaitlist(lead) ? WAIT_PAGES[langOf(lead)] : null;
+  const opts = { lang: langOf(lead) };
   if (isConfirm && lead.status === "confirmed") {
-    return page("Bereits bestätigt", `<div class="card"><h1>Schon erledigt.</h1><p>Ihre Adresse ist bestätigt. Danke!</p>${toGuide(lead)}</div>`);
+    return wait
+      ? page(wait.doneTitle, `<div class="card"><h1>${wait.already}</h1>${toProduct(lead)}</div>`, opts)
+      : page("Bereits bestätigt", `<div class="card"><h1>Schon erledigt.</h1><p>Ihre Adresse ist bestätigt. Danke!</p>${toGuide(lead)}</div>`);
   }
-  if (!isConfirm && lead.status === "unsubscribed") {
-    return page("Abgemeldet", `<div class="card"><h1>Sie sind abgemeldet.</h1><p>Sie bekommen keine weiteren E-Mails von mir.</p>${back}</div>`);
-  }
-  const title = isConfirm ? "Anmeldung bestätigen" : "Abmelden";
-  const text = isConfirm
-    ? `Ein Klick noch: Damit bestätigen Sie, dass ich Ihnen an <b>${esc(lead.email)}</b> gelegentlich E-Mails zu KI-Automatisierung schicken darf.`
-    : `Sie möchten keine E-Mails mehr an <b>${esc(lead.email)}</b> bekommen?`;
+  if (!isConfirm && lead.status === "unsubscribed") return donePage("abmelden", lead);
+  const title = wait ? (isConfirm ? wait.confirmTitle : wait.unsubTitle) : isConfirm ? "Anmeldung bestätigen" : "Abmelden";
+  const text = wait
+    ? isConfirm ? wait.confirmText(lead.email) : wait.unsubText(lead.email)
+    : isConfirm
+      ? `Ein Klick noch: Damit bestätigen Sie, dass ich Ihnen an <b>${esc(lead.email)}</b> gelegentlich E-Mails zu KI-Automatisierung schicken darf.`
+      : `Sie möchten keine E-Mails mehr an <b>${esc(lead.email)}</b> bekommen?`;
+  const btn = wait ? (isConfirm ? wait.confirmBtn : wait.unsubBtn) : isConfirm ? "Jetzt bestätigen" : "Abmelden";
   return page(title, `<div class="card"><h1>${title}</h1><p>${text}</p>
-    <form method="post" action="${LINK_BASE}/${kind}?t=${encodeURIComponent(token)}"><button class="btn" type="submit">${isConfirm ? "Jetzt bestätigen" : "Abmelden"}</button></form></div>`);
+    <form method="post" action="${LINK_BASE}/${kind}?t=${encodeURIComponent(token)}"><button class="btn" type="submit">${btn}</button></form></div>`, opts);
 }
 
 const dashboard = createDashboard(db, { pendingDays: PENDING_DAYS });
 
 function csv() {
-  const cols = ["created_at", "status", "stage", "name", "company", "email", "guides", "answer", "notes", "confirmed_at", "consent_at", "consent_ip", "consent_text"];
+  const cols = ["created_at", "status", "stage", "name", "company", "email", "guides", "lang", "answer", "notes", "confirmed_at", "consent_at", "consent_ip", "consent_text"];
   const cell = (v) => {
     let s = String(v ?? "");
     if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; // keine Formeln in Excel
@@ -528,18 +613,18 @@ const server = http.createServer(async (req, res) => {
           logEvent(lead.id, "bestaetigt");
           console.log(`[leads] bestätigt: ${lead.email}`);
           try {
-            await sendLeadMail(q.byId.get(lead.id), "willkommen");
+            await sendLeadMail(q.byId.get(lead.id), mailName(lead, "willkommen"));
           } catch (e) {
             console.error("[leads] Willkommensmail fehlgeschlagen:", e.message);
           }
-          await notifyOwner(lead, "Neuer Lead");
-          return html(res, 200, page("Bestätigt", `<div class="card"><h1>Danke, das hat geklappt.</h1><p>Ihre Adresse ist bestätigt. Über den Knopf öffnen Sie Ihren Guide auf jedem Gerät, auch am Handy.</p>${toGuide(lead)}</div>`));
+          await notifyOwner(lead, onWaitlist(lead) ? "Neu auf der Warteliste" : "Neuer Lead");
+          return html(res, 200, donePage("bestaetigen", lead));
         }
         if (p === "/abmelden" && lead.status !== "unsubscribed") {
           update(lead.id, { status: "unsubscribed", unsubscribed_at: now() });
           logEvent(lead.id, "abgemeldet", { detail: "über den Link in der Mail" });
           console.log(`[leads] abgemeldet: ${lead.email}`);
-          return html(res, 200, page("Abgemeldet", `<div class="card"><h1>Sie sind abgemeldet.</h1><p>Sie bekommen keine weiteren E-Mails von mir.</p>${back}</div>`));
+          return html(res, 200, donePage("abmelden", lead));
         }
       }
       return html(res, lead ? 200 : 404, actionPage(p.slice(1), lead, token));

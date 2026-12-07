@@ -80,7 +80,7 @@ function renderPart(part, { color, size, first }) {
 
 /**
  * Baut eine Mail aus mails/<name>.md.
- * @param {"bestaetigung" | "willkommen"} name
+ * @param {string} name z. B. "bestaetigung", "willkommen", "warteliste-bestaetigung", "warteliste-willkommen.en"
  * @param {Record<string, string>} vars Platzhalter, z. B. { "Guide-Titel": "KI-Buchhaltung" }
  */
 export function renderMail(name, vars) {

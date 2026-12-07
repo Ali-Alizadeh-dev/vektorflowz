@@ -102,7 +102,7 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         Daten an uns übertragen.
       </p>
 
-      <h2>6. Guides und E-Mails</h2>
+      <h2>6. Guides, Warteliste und E-Mails</h2>
       <p>
         Unsere Guides schalten Sie frei, indem Sie Ihre E-Mail-Adresse und
         optional Ihren Vornamen und Ihre Firma angeben. Damit willigen Sie
@@ -110,6 +110,18 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         KI-Automatisierung schicken, etwa neue Guides, Praxisbeispiele oder
         eine persönliche Nachricht. Rechtsgrundlage ist Ihre Einwilligung
         (Art. 6 Abs. 1 lit. a DSGVO, § 7 Abs. 2 Nr. 2 UWG).
+      </p>
+      <p>
+        <strong>Warteliste für Solvo OS:</strong> Auf die Warteliste tragen
+        Sie sich mit Ihrer E-Mail-Adresse und optional Ihrer Firma ein. Mit
+        dem Haken im Formular willigen Sie ein, dass wir Ihnen per E-Mail
+        Bescheid geben, sobald Sie Solvo OS nutzen können. Die Zahl der
+        Einträge zeigt uns außerdem, wie groß das Interesse an Solvo OS ist.
+        Damit unsere E-Mails in Ihrer Sprache ankommen, speichern wir, ob Sie
+        sich auf der deutschen oder englischen Seite eingetragen haben.
+        Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO,
+        § 7 Abs. 2 Nr. 2 UWG). Double-Opt-in, Speicherort und Widerruf
+        gelten für die Warteliste genauso wie unten beschrieben.
       </p>
       <p>
         <strong>Double-Opt-in:</strong> Nach der Anmeldung erhalten Sie eine

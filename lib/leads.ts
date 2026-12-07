@@ -27,3 +27,18 @@ export const INTEREST_OPTIONS = [
   "Daten zwischen Tools übertragen",
   "Weiß ich noch nicht",
 ];
+
+/** Slug der Warteliste im Lead-Dienst (steht dort in der Spalte „guides“). */
+export const WAITLIST = "warteliste";
+
+/**
+ * Einwilligung für die Warteliste von Solvo OS, je Sprache. Wird mitgespeichert
+ * wie CONSENT_TEXT; bei inhaltlichen Änderungen die Version hochzählen.
+ */
+export const WAITLIST_CONSENT = {
+  de: "[w1] Ja, sagen Sie mir per E-Mail Bescheid, sobald ich Solvo OS nutzen kann. Dafür speichert Solvomind meine E-Mail-Adresse und, falls angegeben, den Firmennamen. Abmeldung jederzeit mit einem Klick.",
+  en: "[w1] Yes, let me know by email as soon as I can use Solvo OS. For this, Solvomind stores my email address and, if given, my company name. Unsubscribe any time with one click.",
+} as const;
+
+/** Sichtbarer Teil der Einwilligung (ohne Versionskennung). */
+export const waitlistConsentLabel = (locale: "de" | "en") => WAITLIST_CONSENT[locale].replace(/^\[w\d+\]\s*/, "");

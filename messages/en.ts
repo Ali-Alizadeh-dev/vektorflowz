@@ -1,4 +1,4 @@
-import { COMPANY, PRODUCT } from "@/lib/site";
+import { COMPANY, PRODUCT, SITE } from "@/lib/site";
 import type { de } from "./de";
 
 /** English copy. Same structure as de.ts (enforced by the type below). */
@@ -38,7 +38,7 @@ export const en: typeof de = {
       { href: "#integrationen", label: "Integrations" },
       { href: "#faq", label: "FAQ" },
     ],
-    cta: "Book a demo",
+    cta: "Join the waitlist",
   },
 
   depts: {
@@ -56,7 +56,7 @@ export const en: typeof de = {
     titleA: "Your company keeps working.",
     titleB: "Even after your team clocks out.",
     sub: `${PRODUCT} gives every department its own AI agent. It knows your company, works inside your apps and runs recurring jobs on a schedule. Anything that leaves your business waits for your approval first.`,
-    cta: "Book a demo",
+    cta: "Join the waitlist",
     cta2: "How it works",
     try: "Try:",
     placeholder: "Ask your company …",
@@ -380,6 +380,33 @@ export const en: typeof de = {
     cta: "Book a demo",
     cta2: "Send a message",
     foot: "Free · 15 minutes · by video",
+  },
+
+  waitlist: {
+    eyebrow: "Waitlist",
+    title: `Ready for your own ${PRODUCT}?`,
+    sub: `${PRODUCT} is not openly available yet. Join the waitlist and we will let you know as soon as you can use it in your company.`,
+    email: "Email address",
+    emailPh: "name@company.com",
+    company: "Company",
+    optional: "optional",
+    companyPh: "Your company name",
+    privacy: "More in our privacy policy.",
+    button: "Join the waitlist",
+    busy: "One moment …",
+    errEmail: "Please check the email address.",
+    errConsent: "Please tick the box so we are allowed to email you.",
+    errRate: "Too many attempts. Please try again in a few minutes.",
+    errGeneric: `That did not work. Please try again or write to ${SITE.email}.`,
+    errOffline: "No connection. Please try again.",
+    sentTitle: "Almost done.",
+    sentText: "We have sent an email to {email}. Please confirm your address in it. Only then are you on the waitlist.",
+    sentHint: "No email? Please also check your spam folder.",
+    doneTitle: "You are on the waitlist.",
+    doneText: `We will let you know as soon as you can use ${PRODUCT}.`,
+    demo: "Rather see it first?",
+    demoCta: "Book a demo",
+    foot: "No commitment · unsubscribe any time with one click",
   },
 
   contact: {

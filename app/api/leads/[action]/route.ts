@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { GUIDES } from "@/lib/guides";
-import { CONSENT_TEXT } from "@/lib/leads";
+import { CONSENT_TEXT, WAITLIST, WAITLIST_CONSENT } from "@/lib/leads";
 
 /**
- * Leitet Anmeldungen aus dem Guide-Formular an den Lead-Dienst auf dem VPS weiter.
+ * Leitet Anmeldungen aus dem Guide-Formular und der Warteliste für Solvo OS
+ * an den Lead-Dienst auf dem VPS weiter.
  * Das Geheimnis bleibt so auf dem Server, der Browser spricht nur mit solvomind.de.
  *
  * Außerdem laufen die Links aus der Bestätigungsmail (/api/leads/bestaetigen,
@@ -77,7 +78,7 @@ async function checkUnlock(req: Request) {
 export async function POST(req: Request, { params }: { params: Promise<{ action: string }> }) {
   const { action } = await params;
   if (MAIL_LINKS.includes(action)) return mailLink(req, action);
-  if (action !== "subscribe" && action !== "answer") {
+  if (action !== "subscribe" && action !== "waitlist" && action !== "answer") {
     return NextResponse.json({ error: "not found" }, { status: 404 });
   }
 
@@ -108,12 +109,27 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
       ip: clientIp(req),
       ua: str(req.headers.get("user-agent"), 300),
     };
+  } else if (action === "waitlist") {
+    // Warteliste: läuft im Lead-Dienst als eigener „Guide“ mit eigenen Mails
+    if (str(body.website, 200)) return NextResponse.json({ ok: true, ref: "" });
+    if (body.consent !== true) return NextResponse.json({ error: "consent" }, { status: 400 });
+    const lang = body.lang === "en" ? "en" : "de";
+    payload = {
+      email: str(body.email, 254),
+      company: str(body.company, 120),
+      guide: WAITLIST,
+      guideTitle: "Warteliste Solvo OS",
+      consentText: WAITLIST_CONSENT[lang],
+      lang,
+      ip: clientIp(req),
+      ua: str(req.headers.get("user-agent"), 300),
+    };
   } else {
     payload = { ref: str(body.ref, 64), answer: str(body.answer, 500) };
   }
 
   try {
-    const r = await fetch(`${base}/${action}`, {
+    const r = await fetch(`${base}/${action === "waitlist" ? "subscribe" : action}`, {
       method: "POST",
       headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
       body: JSON.stringify(payload),

@@ -17,7 +17,14 @@ export const STAGES = {
 };
 
 const STATUS = { confirmed: "bestätigt", pending: "offen", unsubscribed: "abgemeldet" };
-const MAIL_NAMES = { bestaetigung: "Bestätigungsmail", willkommen: "Willkommensmail" };
+const MAIL_NAMES = {
+  bestaetigung: "Bestätigungsmail",
+  willkommen: "Willkommensmail",
+  "warteliste-bestaetigung": "Bestätigungsmail Warteliste",
+  "warteliste-willkommen": "Willkommensmail Warteliste",
+  "warteliste-bestaetigung.en": "Bestätigungsmail Warteliste (englisch)",
+  "warteliste-willkommen.en": "Willkommensmail Warteliste (englisch)",
+};
 const TZ = "Europe/Berlin";
 
 const esc = (s) =>
@@ -130,6 +137,9 @@ export function createDashboard(db, { pendingDays }) {
     const week = count((l) => Date.now() - Date.parse(l.created_at) < 7 * 864e5);
     const talks = count((l) => l.stage === "gespraech" || l.stage === "kunde");
     const rate = total ? Math.round((everConfirmed / total) * 100) : 0;
+    // Warteliste für Solvo OS (Slug „warteliste“ in der Spalte guides)
+    const onWait = leads.filter((l) => l.status !== "unsubscribed" && l.guides.split(",").includes("warteliste"));
+    const waitOk = onWait.filter((l) => l.status === "confirmed").length;
 
     // Guides
     const g = {};
@@ -183,6 +193,7 @@ export function createDashboard(db, { pendingDays }) {
         ${kpi("Bestätigt", confirmed, "dürfen angeschrieben werden")}
         ${kpi("Bestätigungsquote", `${rate}&thinsp;%`, `${pending} warten noch auf Bestätigung`)}
         ${kpi("Gespräche", talks, "Vertriebsstatus Gespräch oder Kunde")}
+        ${kpi("Warteliste Solvo OS", waitOk, `bestätigt · ${onWait.length - waitOk} warten noch auf Bestätigung`)}
       </div>
 
       <div class="grid2">
@@ -361,7 +372,7 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 20px;display:
 h2{font-size:16px;margin:0 0 14px;letter-spacing:-.01em}
 .muted{color:var(--muted)} .small{font-size:13px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;min-width:0}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .kpi-l{color:var(--muted);font-size:13px} .kpi-v{font-size:30px;font-weight:700;letter-spacing:-.03em;margin-top:2px} .kpi-n{color:var(--muted);font-size:12.5px}
 .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}

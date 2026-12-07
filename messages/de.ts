@@ -1,4 +1,4 @@
-import { COMPANY, PRODUCT } from "@/lib/site";
+import { COMPANY, PRODUCT, SITE } from "@/lib/site";
 
 /**
  * Alle Texte der Startseite (Deutsch). Die englische Fassung in en.ts hat
@@ -44,7 +44,7 @@ export const de = {
       { href: "#integrationen", label: "Integrationen" },
       { href: "#faq", label: "FAQ" },
     ],
-    cta: "Demo buchen",
+    cta: "Auf die Warteliste",
   },
 
   depts: {
@@ -62,7 +62,7 @@ export const de = {
     titleA: "Ihr Unternehmen arbeitet weiter.",
     titleB: "Auch wenn Ihre Mitarbeiter Feierabend haben.",
     sub: `${PRODUCT} gibt jeder Abteilung einen eigenen KI-Agenten. Er kennt Ihr Firmenwissen, arbeitet in Ihren Apps und erledigt wiederkehrende Jobs nach Zeitplan. Was Ihr Haus verlassen soll, geben Sie vorher frei.`,
-    cta: "Demo buchen",
+    cta: "Auf die Warteliste",
     cta2: "So funktioniert's",
     try: "Probieren:",
     placeholder: "Fragen Sie Ihr Unternehmen …",
@@ -386,6 +386,34 @@ export const de = {
     cta: "Demo buchen",
     cta2: "Nachricht schreiben",
     foot: "Kostenlos · 15 Minuten · per Video",
+  },
+
+  // Warteliste auf der Produktseite. Preise und Starttermin stehen noch nicht fest, deshalb nichts davon versprechen.
+  waitlist: {
+    eyebrow: "Warteliste",
+    title: `Bereit für Ihr eigenes ${PRODUCT}?`,
+    sub: `${PRODUCT} ist noch nicht frei verfügbar. Tragen Sie sich ein, dann sagen wir Ihnen Bescheid, sobald Sie es in Ihrem Unternehmen nutzen können.`,
+    email: "E-Mail-Adresse",
+    emailPh: "name@firma.de",
+    company: "Firma",
+    optional: "optional",
+    companyPh: "Name Ihrer Firma",
+    privacy: "Mehr dazu in der Datenschutzerklärung.",
+    button: "Auf die Warteliste",
+    busy: "Einen Moment …",
+    errEmail: "Bitte prüfen Sie die E-Mail-Adresse.",
+    errConsent: "Bitte setzen Sie den Haken, damit wir Ihnen schreiben dürfen.",
+    errRate: "Zu viele Versuche. Bitte in ein paar Minuten noch einmal.",
+    errGeneric: `Das hat gerade nicht geklappt. Bitte noch einmal versuchen oder kurz an ${SITE.email} schreiben.`,
+    errOffline: "Keine Verbindung. Bitte noch einmal versuchen.",
+    sentTitle: "Fast geschafft.",
+    sentText: "Wir haben Ihnen eine E-Mail an {email} geschickt. Bitte bestätigen Sie darin Ihre Adresse. Erst dann stehen Sie auf der Warteliste.",
+    sentHint: "Keine Mail da? Schauen Sie auch im Spam-Ordner nach.",
+    doneTitle: "Sie stehen auf der Warteliste.",
+    doneText: `Wir sagen Ihnen Bescheid, sobald Sie ${PRODUCT} nutzen können.`,
+    demo: "Lieber vorher sehen?",
+    demoCta: "Demo buchen",
+    foot: "Unverbindlich · Abmeldung jederzeit mit einem Klick",
   },
 
   contact: {

@@ -11,8 +11,9 @@ import { COMPANY } from "@/lib/site";
  * damit „Plattform“ & Co. zurück auf die Startseite führen.
  * Logo ist immer die Firma Solvomind (Alis Wunsch 07.12.2026). `home`: wohin das Logo führt.
  * `t.switch` (nur auf der Startseite und den Guides) führt zur Produktseite Solvo OS.
+ * `ctaHref`: Ziel des Knopfs rechts (Produktseite: die Warteliste).
  */
-export default function Navbar({ t, locale, base = "", home, path = "" }: { t: Omit<Dict["nav"], "switch"> & { switch?: Dict["nav"]["switch"] }; locale: Locale; base?: string; home?: string; path?: string }) {
+export default function Navbar({ t, locale, base = "", home, path = "", ctaHref = "#kontakt" }: { t: Omit<Dict["nav"], "switch"> & { switch?: Dict["nav"]["switch"] }; locale: Locale; base?: string; home?: string; path?: string; ctaHref?: string }) {
   const [open, setOpen] = useState(false);
   const link = (h: string) => (h.startsWith("#") ? `${base}${h}` : h);
   const [scrolled, setScrolled] = useState(false);
@@ -72,7 +73,7 @@ export default function Navbar({ t, locale, base = "", home, path = "" }: { t: O
             <Globe size={14} strokeWidth={2} aria-hidden />
             {other.toUpperCase()}
           </a>
-          <a href={link("#kontakt")} className="btn btn-light btn-sm hidden sm:inline-flex">
+          <a href={link(ctaHref)} className="btn btn-light btn-sm hidden sm:inline-flex">
             {t.cta}
           </a>
           <button
@@ -119,7 +120,7 @@ export default function Navbar({ t, locale, base = "", home, path = "" }: { t: O
           </li>
         </ul>
         <div className="border-t border-line p-4">
-          <a href={link("#kontakt")} onClick={() => setOpen(false)} className="btn btn-primary w-full">
+          <a href={link(ctaHref)} onClick={() => setOpen(false)} className="btn btn-primary w-full">
             {t.cta}
           </a>
         </div>

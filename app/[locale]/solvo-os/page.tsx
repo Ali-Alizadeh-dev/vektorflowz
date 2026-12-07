@@ -11,7 +11,8 @@ import Team from "@/components/site/Team";
 import Integrations from "@/components/site/Integrations";
 import { Origin } from "@/components/site/Agency";
 import { DataSafety, FAQ } from "@/components/site/Sections";
-import { FinalCta, Contact, Footer } from "@/components/site/Closing";
+import { Contact, Footer } from "@/components/site/Closing";
+import Waitlist from "@/components/site/Waitlist";
 import { RevealObserver } from "@/components/site/ui";
 
 // Google-Bewertungen höchstens alle 6 Stunden neu laden (Kostenbremse, lib/reviews.ts)
@@ -31,14 +32,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** Produktseite Solvo OS. Kein Umschalter in der Navigation, das Logo führt zurück zur Startseite (Solvomind). */
+/**
+ * Produktseite Solvo OS. Kein Umschalter in der Navigation, das Logo führt zurück zur Startseite (Solvomind).
+ * Hauptknopf überall: Warteliste (#warteliste), solange Solvo OS noch nicht frei verfügbar ist.
+ */
 export default async function SolvoOsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = getDict(locale);
   const l = locale as Locale;
   return (
     <>
-      <Navbar t={{ ...t.nav, ...t.productNav, switch: undefined }} locale={l} path="/solvo-os" />
+      <Navbar t={{ ...t.nav, ...t.productNav, switch: undefined }} locale={l} path="/solvo-os" ctaHref="#warteliste" />
       <main id="main">
         <Hero t={t.hero} depts={t.depts} />
         <LogoBand label={t.band.label} />
@@ -50,7 +54,7 @@ export default async function SolvoOsPage({ params }: { params: Promise<{ locale
         <Origin t={t.origin} r={t.reviews} locale={l} />
         <DataSafety t={t.data} />
         <FAQ t={t.faq} />
-        <FinalCta t={t.final} />
+        <Waitlist t={t.waitlist} locale={l} />
         <Contact t={t.contact} c={t.consent} locale={l} />
       </main>
       <Footer t={t.footer} locale={l} />
