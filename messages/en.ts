@@ -110,12 +110,24 @@ export const en: typeof de = {
     off: `Without ${PRODUCT}`,
     on: `With ${PRODUCT}`,
     you: "You",
-    newChat: "New chat",
+    greet: "How can I help?",
+    context: "Quick context on our company: we are …",
+    explained: "Company explained {n}×",
     agents: "8 agents",
     memory: "Shared company knowledge",
     facts: ["Who you are", "What your company does", "Your files and templates", "What you teach the agents"],
-    offList: ["Every tool and every AI in its own window", "You explain your company again and again", "Nobody keeps the overview"],
-    onList: ["All agents and tools in one place", "Every agent knows who you are and what you do", "See at a glance who is working on what"],
+    models: "AI models",
+    tools: "Your tools",
+    offList: [
+      ["Every AI in its own tab.", "ChatGPT here, Claude there, plus mail, CRM and spreadsheets."],
+      ["Starting over every time.", "Each new chat starts from zero, so you explain your company again."],
+      ["No overview.", "Who asked what, which answer is right, where is that file?"],
+    ],
+    onList: [
+      ["One place for everything.", "All agents, AI models and tools in one window."],
+      ["One memory for every agent.", "Every agent knows who you are and what your company does."],
+      ["The overview at a glance.", "See which agent is working on what right now."],
+    ],
   },
 
   how: {

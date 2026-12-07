@@ -116,12 +116,24 @@ export const de = {
     off: `Ohne ${PRODUCT}`,
     on: `Mit ${PRODUCT}`,
     you: "Sie",
-    newChat: "Neuer Chat",
+    greet: "Wie kann ich helfen?",
+    context: "Kurz zu unserer Firma: Wir sind …",
+    explained: "Firma {n}× erklärt",
     agents: "8 Agenten",
     memory: "Gemeinsames Firmenwissen",
     facts: ["Wer Sie sind", "Was Ihre Firma macht", "Ihre Dateien und Vorlagen", "Was Sie den Agenten beibringen"],
-    offList: ["Jedes Tool und jede KI in einem eigenen Fenster", "Sie erklären Ihre Firma jedes Mal neu", "Niemand behält den Überblick"],
-    onList: ["Alle Agenten und Tools an einem Ort", "Jeder Agent weiß, wer Sie sind und was Sie machen", "Sie sehen auf einen Blick, wer woran arbeitet"],
+    models: "KI-Modelle",
+    tools: "Ihre Tools",
+    offList: [
+      ["Jede KI in einem eigenen Tab.", "ChatGPT hier, Claude dort, dazu Mail, CRM und Tabellen."],
+      ["Jedes Mal von vorn.", "Jeder neue Chat fängt bei null an, Sie erklären Ihre Firma wieder."],
+      ["Kein Überblick.", "Wer hat was gefragt, welche Antwort stimmt, wo liegt die Datei?"],
+    ],
+    onList: [
+      ["Ein Ort für alles.", "Alle Agenten, KI-Modelle und Tools in einem Fenster."],
+      ["Ein Gedächtnis für alle Agenten.", "Jeder Agent weiß, wer Sie sind und was Ihre Firma macht."],
+      ["Überblick auf einen Blick.", "Sie sehen, welcher Agent gerade woran arbeitet."],
+    ],
   },
 
   how: {
