@@ -368,9 +368,10 @@ export const de = {
     eyebrow: "FAQ",
     title: "Häufige Fragen.",
     items: [
-      [`Was ist ${PRODUCT}?`, `${PRODUCT} ist ein Betriebssystem für KI-Agenten in Ihrem Unternehmen. Es sammelt Ihr Firmenwissen aus Dokumenten, E-Mails und Ihrer Website an einem Ort und belegt jede Antwort mit einer Quelle. Jede Abteilung bekommt einen eigenen Agenten, der seine Jobs nach Zeitplan erledigt oder sobald eine neue E-Mail oder Datei ankommt.`],
+      [`Was ist ${PRODUCT}?`, `Mit ${PRODUCT} arbeiten in Ihrem Unternehmen KI-Agenten im Hintergrund. Jede Abteilung bekommt einen eigenen Agenten. Er greift auf Ihre verbundenen Systeme zu, etwa E-Mail, CRM, Buchhaltung und Dateien, und erledigt selbstständig die Jobs, die Sie ihm beschrieben haben. Dabei bleibt alles nachvollziehbar: Sie sehen jeden Schritt, und nichts geht raus, bevor ein Mensch es freigegeben hat.`],
+      ["Wie erledigt ein Agent einen Job?", "Sie beschreiben den Job in normalen Sätzen, zum Beispiel: „Prüfe jeden Morgen die offenen Rechnungen und bereite Mahnungen vor.“ Der Agent arbeitet dann nach Zeitplan oder sobald eine neue E-Mail oder Datei ankommt. Er liest in Ihren Systemen, nutzt Ihr Firmenwissen und belegt jede Antwort mit einer Quelle. Das Ergebnis legt er Ihnen zur Freigabe vor."],
       ["Welche KI steckt dahinter?", `Das entscheiden Sie. ${PRODUCT} arbeitet mit Claude, GPT, Gemini, Mistral und weiteren Anbietern, auch mit offenen Modellen auf Ihrem eigenen Server. Pro Agent wählen Sie ein Modell und bis zu drei Ersatzmodelle.`],
-      ["Was dürfen die Agenten ohne mich?", "Lesen, suchen und Entwürfe schreiben. Alles, was etwas verändert oder Ihr Haus verlässt, etwa eine E-Mail, ein Beitrag oder ein Eintrag im CRM, legt der Agent Ihnen vorher zur Freigabe vor. Jobs mit Zeitplan fragen immer."],
+      ["Was dürfen die Agenten ohne mich?", "Lesen, suchen und Entwürfe schreiben. Alles, was etwas verändert oder Ihr Haus verlässt, etwa eine E-Mail, ein Beitrag oder ein Eintrag im CRM, legt der Agent Ihnen vorher zur Freigabe vor. Jobs mit Zeitplan fragen immer. Jede Aktion steht im Protokoll, und Ihr Tagesbriefing zeigt, was erledigt ist und was auf Sie wartet."],
       ["Wie behalte ich die Kosten im Griff?", "Unter jeder Antwort steht, was sie gekostet hat, in Euro. Für das ganze Unternehmen und für einzelne Agenten legen Sie ein Monatsbudget fest. Ist es aufgebraucht, halten die Agenten an."],
       ["Was passiert mit unseren Daten?", "Ihre Daten werden nie zum Training von KI-Modellen verwendet. Jedes Unternehmen hat sein eigenes, getrenntes Firmenwissen. Wer alles im Haus behalten will, betreibt Solvo OS auf dem eigenen Server. Das richten wir als Agentur für Sie ein."],
       ["Brauchen wir technisches Vorwissen?", `Nein. Agenten und Jobs legen Sie im Chat an, in ganz normalen Sätzen. Wenn Sie bei der Einrichtung Hilfe möchten, übernimmt ${COMPANY} das für Sie.`],
@@ -457,7 +458,7 @@ export const de = {
       eyebrow: "FAQ",
       title: "Häufige Fragen.",
       items: [
-        [`Was ist der Unterschied zu ${PRODUCT}?`, `${PRODUCT} ist unser Produkt, das Sie selbst einrichten und nutzen. Als Agentur entwickeln wir für Sie maßgeschneiderte KI-Lösungen: Anbindungen an Ihre Systeme, eigene KI-Agenten oder ${PRODUCT} auf Ihrem eigenen Server.`],
+        [`Was ist der Unterschied zu ${PRODUCT}?`, `${PRODUCT} ist unser Produkt: KI-Agenten, die im Hintergrund die Jobs Ihrer Abteilungen erledigen, mit Ihrer Freigabe. Sie richten es selbst ein und nutzen es. Als Agentur entwickeln wir für Sie maßgeschneiderte KI-Lösungen: Anbindungen an Ihre Systeme, eigene KI-Agenten oder ${PRODUCT} auf Ihrem eigenen Server.`],
         ["Wie lange dauert die Umsetzung?", "Das hängt vom Umfang ab. Im kostenlosen Erstgespräch schauen wir uns Ihr Vorhaben an und sagen Ihnen danach, wie lange es realistisch dauert."],
         ["Funktioniert das mit unserer Software?", "In den meisten Fällen ja. Wir binden CRM, Kalender, Buchhaltung, Telefonanlagen und interne Datenbanken an. Fehlt eine Anbindung, bauen wir sie."],
         ["Brauchen wir technisches Vorwissen?", "Nein. Konzeption, Entwicklung und Einrichtung übernehmen wir. Sie kennen Ihre Abläufe, um den Rest kümmern wir uns."],

@@ -362,9 +362,10 @@ export const en: typeof de = {
     eyebrow: "FAQ",
     title: "Questions, answered.",
     items: [
-      [`What is ${PRODUCT}?`, `${PRODUCT} is an operating system for AI agents in your company. It gathers your company knowledge from documents, emails and your website in one place and backs every answer with a source. Each department gets its own agent, which runs its jobs on a schedule or whenever a new email or file arrives.`],
+      [`What is ${PRODUCT}?`, `With ${PRODUCT}, AI agents work in the background of your company. Each department gets its own agent. It accesses your connected systems, such as email, CRM, accounting and files, and does the jobs you described to it on its own. Everything stays transparent: you see every step, and nothing goes out before a person has approved it.`],
+      ["How does an agent do a job?", "You describe the job in plain sentences, for example: \"Check open invoices every morning and prepare payment reminders.\" The agent then works on a schedule or whenever a new email or file arrives. It reads your systems, uses your company knowledge and backs every answer with a source. It brings the result to you for approval."],
       ["Which AI does it use?", `You decide. ${PRODUCT} works with Claude, GPT, Gemini, Mistral and other providers, including open models on your own server. For each agent you pick a model and up to three fallbacks.`],
-      ["What can the agents do without me?", "Read, search and write drafts. Anything that changes something or leaves your business, such as an email, a post or a CRM entry, waits for your approval first. Scheduled jobs always ask."],
+      ["What can the agents do without me?", "Read, search and write drafts. Anything that changes something or leaves your business, such as an email, a post or a CRM entry, waits for your approval first. Scheduled jobs always ask. Every action is logged, and your daily briefing shows what is done and what is waiting for you."],
       ["How do I keep costs under control?", "Every answer shows what it cost, in euros. You set a monthly budget for the whole company and for individual agents. Once it is used up, the agents stop."],
       ["What happens to our data?", "Your data is never used to train AI models. Every company has its own company knowledge, kept separate. If you want everything in-house, run Solvo OS on your own server. We set that up for you."],
       ["Do we need technical knowledge?", `No. You create agents and jobs in the chat, in plain sentences. If you would like help with setup, ${COMPANY} takes care of it.`],
@@ -451,7 +452,7 @@ export const en: typeof de = {
       eyebrow: "FAQ",
       title: "Questions, answered.",
       items: [
-        [`How is this different from ${PRODUCT}?`, `${PRODUCT} is our product, which you set up and use yourself. As an agency we build tailored AI solutions for you: connections to your systems, your own AI agents, or ${PRODUCT} on your own server.`],
+        [`How is this different from ${PRODUCT}?`, `${PRODUCT} is our product: AI agents that do your departments' jobs in the background, with your approval. You set it up and use it yourself. As an agency we build tailored AI solutions for you: connections to your systems, your own AI agents, or ${PRODUCT} on your own server.`],
         ["How long does it take?", "That depends on the scope. In the free intro call we look at what you have in mind and then tell you how long it will realistically take."],
         ["Does it work with our software?", "In most cases, yes. We connect CRM, calendars, accounting, phone systems and internal databases. If a connector is missing, we build it."],
         ["Do we need technical knowledge?", "No. We handle design, development and setup. You know how you work, we take care of the rest."],
