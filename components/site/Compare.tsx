@@ -3,11 +3,13 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { IBM_Plex_Sans } from "next/font/google";
 import {
-  ArrowRight, ArrowUp, Bell, BookOpen, Check, ChevronDown, Cpu, Gauge, GraduationCap, History, ListChecks,
-  MessageSquare, Mic, Paperclip, Plug, RefreshCw, Search, Settings, Settings2, ShieldCheck, SquarePen, Sunrise, Users, Wrench, X,
+  ArrowRight, ArrowUp, Bell, BookOpen, Brain, Building2, CalendarClock, Check, ChevronDown, ChevronRight, Clock, Cpu, Folder,
+  FolderOpen, Gauge, GraduationCap, History, ListChecks, ListPlus, ListTree, Mail, Maximize2, MessageSquare, Mic, Minus,
+  MoreHorizontal, Network, Paperclip, Plug, Plus, RefreshCw, Search, Settings, Settings2, ShieldCheck, SquarePen, Sunrise,
+  Upload, Users, Wrench, X, Zap,
 } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
-import { DEPARTMENTS } from "@/lib/departments";
+import { DEPARTMENTS, type DeptId } from "@/lib/departments";
 import { fmt, type Dict } from "@/lib/i18n";
 import { useActive, useLoop, useReducedMotion } from "@/lib/motion";
 import { PRODUCT } from "@/lib/site";
@@ -23,6 +25,10 @@ import { SectionHead, ToolLogo } from "./ui";
  * orchestrator-home.tsx (Team links, Chat Mitte, Tagesbriefing rechts, Knöpfe oben), lib/greeting.ts (Begrüßung),
  * activity-feed.tsx („Wartet auf dich“, „Zuletzt erledigt“), agent-chat.tsx (Nachrichten, Freigabe-Karte, Stempel),
  * briefing-card.tsx (Tagesbriefing). Schrift selbst gehostet über next/font, keine Anfrage an Google.
+ * Rundgang durchs Dock (Alis Wunsch 07.12.2026: zeigen, dass alles an einem Ort ist): org-chart.tsx (Agenten als
+ * Organigramm mit Zentrale, Firmenwissen, Linien und Status), jobs-overview.tsx (Jobs-Tabelle, Status-Texte),
+ * backend scheduler.py describe() („täglich um … Uhr“), knowledge-explorer.tsx (Wissen, Fakten-Ordner),
+ * connectors-page.tsx (Konnektoren, „Für: …“, „aktiv“).
  *
  * Die Bühne hat feste Maße (Desktop 1136×620, Handy 400×640) und wird per scale() eingepasst,
  * Positionen sind daher Pixel der Bühne. Der Mauszeiger misst sein Ziel am echten Element.
@@ -61,6 +67,12 @@ const AI_COUNT = WINS.filter((w) => w.kind === "ai").length;
 
 // Solvo OS: Dock-Symbole wie in app-shell.tsx (Chat, Agenten, Jobs, Wissen, Apps, Protokoll, Kosten, Einstellungen)
 const SO_DOCK = [MessageSquare, Users, ListChecks, BookOpen, Plug, History, Gauge, Settings];
+// Die ersten fünf Dock-Symbole führen zu den Seiten des Rundgangs
+const VIEWS = ["chat", "agents", "jobs", "knowledge", "apps"] as const;
+type View = (typeof VIEWS)[number];
+const TOUR = ["agents", "jobs", "knowledge", "apps"] as const;
+// Beispiel-Firma mit vier Agenten, damit die Karten im Organigramm so breit bleiben wie in der App
+const TEAM: DeptId[] = ["sales", "marketing", "service", "finance"];
 const ZENTRALE = 8;
 const idx = (id: string) => DEPARTMENTS.findIndex((d) => d.id === id);
 const ANSWER_LINES = 4; // Einleitung, zwei Punkte, Schluss; danach die Freigabe-Karte
@@ -84,7 +96,10 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
   const [phase, setPhase] = useState(0);
   const [ask, setAsk] = useState("");
   const [lines, setLines] = useState(0);
-  const [date, setDate] = useState({ short: "", long: "" });
+  const [date, setDate] = useState({ short: "", long: "", next: "" });
+  const [view, setView] = useState<View>("chat");
+  const [hot, setHot] = useState(""); // Element unter dem Mauszeiger
+  const [facts, setFacts] = useState(false); // Wissen: Ordner „Fakten“ geöffnet
   const msgsRef = useRef<HTMLDivElement>(null);
   const msgsInRef = useRef<HTMLDivElement>(null);
   const [shift, setShift] = useState(0);
@@ -125,7 +140,10 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
     const d = new Date();
     const short = new Intl.DateTimeFormat(locale, { weekday: "short", day: "2-digit", month: "2-digit" }).format(d);
     const long = new Intl.DateTimeFormat(locale, { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" }).format(d);
-    setDate({ short: `${short}, 07:30`, long });
+    const tomorrow = new Date(d);
+    tomorrow.setDate(d.getDate() + 1);
+    const next = new Intl.DateTimeFormat(locale, { weekday: "short", day: "2-digit", month: "2-digit" }).format(tomorrow);
+    setDate({ short: `${short}, 07:30`, long, next });
   }, [locale]);
 
   const reg = (key: string) => (el: HTMLElement | null) => {
@@ -154,6 +172,9 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
     async (sleep) => {
       if (on) {
         setCur((c) => ({ ...c, show: false }));
+        setView("chat");
+        setHot("");
+        setFacts(false);
         setPhase(0);
         setAsk("");
         setLines(0);
@@ -162,9 +183,35 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
         setTyped({});
         setTyping(null);
         setCount(0);
-        await sleep(2600);
+        await sleep(1900);
         setCur({ x: dim.w * 0.5, y: dim.h * 1.02, show: false });
         await sleep(60);
+        // Rundgang: Agenten, Jobs, Wissen, Apps, jeweils ein Klick im Dock
+        for (const v of TOUR) {
+          go(`so:${v}`);
+          await sleep(600);
+          click();
+          setHot("");
+          setView(v);
+          await sleep(850);
+          if (v === "knowledge") {
+            go("facts", 0.22, 0.5);
+            await sleep(600);
+            click();
+            setFacts(true);
+          } else {
+            go(`hot:${v}`, 0.62, 0.42);
+            await sleep(500);
+            setHot(v);
+          }
+          await sleep(1900);
+        }
+        go("so:chat");
+        await sleep(600);
+        click();
+        setHot("");
+        setView("chat");
+        await sleep(600);
         go("ask", 0.28, 0.32);
         await sleep(650);
         click();
@@ -178,7 +225,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
         await sleep(560);
         click();
         setPhase(2);
-        await sleep(1500);
+        await sleep(1300);
         setPhase(3);
         for (let k = 1; k <= ANSWER_LINES + 1; k++) {
           setLines(k);
@@ -191,7 +238,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
         setPhase(4);
         await sleep(1300);
         setCur((c) => ({ ...c, show: false }));
-        await sleep(3000);
+        await sleep(2400);
         if (auto) setOn(false);
         return;
       }
@@ -251,7 +298,41 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
   const front = open[open.length - 1];
   const work = (dept: string) => how.workRows.find((r) => r.dept === dept)!;
   const waiting = phase < 4;
-  const busy = (id: string) => id === "marketing" || id === "insights";
+  const busy = (id: string) => id === "marketing";
+  const jobOf = (id: string) => s.jobs.find((j) => j.dept === id)!;
+  const stat = s.status as Record<string, string>;
+
+  // Organigramm mit festen Positionen auf der Bühne; Linien wie in org-chart.tsx (Stamm, Abzweig, Ecken gerundet)
+  const G = mobile
+    ? { w: 352, h: 350, zx: 46, zy: 6, zw: 260, zh: 104, kx: 0, cw: 170, ch: 86, gap: 12, cols: 2, ry: 156 }
+    : { w: 1060, h: 440, zx: 370, zy: 12, zw: 320, zh: 142, kx: 734, cw: 256, ch: 176, gap: 12, cols: 4, ry: 226 };
+  const zc = G.zx + G.zw / 2;
+  const ty = (G.zy + G.zh + G.ry) / 2;
+  const cardAt = (k: number) => ({
+    x: (G.w - (G.cols * G.cw + (G.cols - 1) * G.gap)) / 2 + (k % G.cols) * (G.cw + G.gap),
+    y: G.ry + Math.floor(k / G.cols) * (G.ch + 10),
+    row: Math.floor(k / G.cols),
+  });
+  const branch = (cx: number) => {
+    const r = 8;
+    const y0 = G.zy + G.zh;
+    if (Math.abs(cx - zc) < 2 * r) return `M${zc} ${y0} V${G.ry}`;
+    const d = cx < zc ? -1 : 1;
+    return `M${zc} ${y0} V${ty - r} Q${zc} ${ty} ${zc + d * r} ${ty} H${cx - d * r} Q${cx} ${ty} ${cx} ${ty + r} V${G.ry}`;
+  };
+  const firstRow = TEAM.map((id, k) => ({ id, ...cardAt(k) })).filter((c) => c.row === 0);
+
+  // Zeile unter dem Bildschirm
+  const capKey: keyof Dict["compare"]["tour"] = !on
+    ? "off"
+    : phase >= 4 || (phase === 3 && lines > ANSWER_LINES)
+      ? "approval"
+      : phase >= 1
+        ? "ask"
+        : view === "chat"
+          ? "home"
+          : view;
+  const cap = t.tour[capKey];
   const chat = phase >= 2;
 
   return (
@@ -339,7 +420,9 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                   </span>
                   <nav className="so-dock">
                     {SO_DOCK.map((Icon, i) => (
-                      <span key={i} className={i === 0 ? "on" : ""}><Icon size={18} strokeWidth={1.9} /></span>
+                      <span key={i} ref={i < VIEWS.length ? reg(`so:${VIEWS[i]}`) : undefined} className={VIEWS[i] === view ? "on" : ""}>
+                        <Icon size={18} strokeWidth={1.9} />
+                      </span>
                     ))}
                   </nav>
                   <span className="so-right">
@@ -352,6 +435,9 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                   </span>
                 </header>
 
+                <div className="so-main">
+                {/* Chat: Startseite und Gespräch mit der Zentrale */}
+                <div className={`so-view ${view === "chat" ? "on" : ""}`}>
                 <div className="so-actions">
                   <span className="so-btn primary"><SquarePen size={14} />{s.newChat}</span>
                   <span className="so-btn"><History size={14} />{s.history}</span>
@@ -362,11 +448,11 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                   <aside className="so-team">
                     <p className="so-colhead"><b>{s.team}</b><span>{s.allAgents}</span></p>
                     <ul>
-                      {DEPARTMENTS.map((d, i) => (
-                        <li key={d.id}>
-                          <PixelAvatar i={i} size={26} glow={false} state={busy(d.id) ? "working" : "idle"} />
-                          <span className="truncate">{depts[d.id].name}</span>
-                          {d.id === "finance" && waiting && <b className="so-wait">1</b>}
+                      {TEAM.map((id) => (
+                        <li key={id}>
+                          <PixelAvatar i={idx(id)} size={26} glow={false} state={busy(id) ? "working" : "idle"} />
+                          <span className="truncate">{depts[id].name}</span>
+                          {id === "finance" && waiting && <b className="so-wait">1</b>}
                         </li>
                       ))}
                     </ul>
@@ -481,6 +567,260 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                     </p>
                   </aside>
                 </div>
+                </div>
+
+                {/* Agenten: Organigramm wie org-chart.tsx */}
+                {view === "agents" && (
+                  <div className="so-view on so-page dots">
+                    <div className="so-phead">
+                      <span>
+                        <b className="so-ptitle">{s.agentsTitle}</b>
+                        <small>{s.agentsSub}</small>
+                      </span>
+                      <span className="so-pact">
+                        <span className="so-btn primary"><Plus size={14} />{s.addAgent}</span>
+                        <span className="so-seg">
+                          <span className="on"><Network size={13} />{s.diagram}</span>
+                          <span><ListTree size={13} />{s.list}</span>
+                        </span>
+                      </span>
+                    </div>
+                    <div className="so-canvas" style={{ width: G.w, height: G.h }}>
+                      <svg className="so-svg" width={G.w} height={G.h} aria-hidden>
+                        {!mobile && <path d={`M${G.zx + G.zw} ${G.zy + 30} H${G.kx}`} className="so-ln dash" />}
+                        {firstRow.map((c) => <path key={c.id} d={branch(c.x + G.cw / 2)} className="so-ln" />)}
+                        {firstRow.filter((c) => busy(c.id)).map((c) => (
+                          <path key={`f-${c.id}`} d={branch(c.x + G.cw / 2)} className="so-ln flow" />
+                        ))}
+                      </svg>
+                      <div className="so-z" style={{ left: G.zx, top: G.zy, width: G.zw, height: G.zh }}>
+                        <i className="so-port bottom" />
+                        <div className="so-node-head">
+                          <PixelAvatar i={ZENTRALE} size={mobile ? 28 : 36} glow={false} />
+                          <span className="min-w-0 flex-1">
+                            <b>{s.zentrale}</b>
+                            <small>{s.orchestrator} · {s.company}</small>
+                          </span>
+                          <Pill tone="idle" label={s.ready} />
+                        </div>
+                        <dl className="so-metrics">
+                          <div><dt>{s.metricAgents}</dt><dd>{TEAM.length}</dd></div>
+                          <div><dt>{s.jobsForAll}</dt><dd>0</dd></div>
+                        </dl>
+                        <p className="so-node-foot">
+                          <span>{s.distributes}</span>
+                          <span className="so-mini">{s.talk}<ArrowRight size={11} /></span>
+                        </p>
+                      </div>
+                      {!mobile && (
+                        <div className="so-kn" style={{ left: G.kx, top: G.zy, width: 200 }}>
+                          <i className="so-port left" />
+                          <span className="so-kn-row">
+                            <span className="so-kn-icon"><Brain size={17} /></span>
+                            <span><b>{s.knowledge}</b><small>{s.knowledgeSub}</small></span>
+                          </span>
+                          <span className="so-kn-look">{s.look}<ArrowRight size={11} /></span>
+                        </div>
+                      )}
+                      <span className="so-assign" style={{ left: zc, top: ty }}>{s.assigns}</span>
+                      {TEAM.map((id, k) => {
+                        const j = jobOf(id);
+                        const tone = id === "finance" ? "warn" : busy(id) ? "busy" : "idle";
+                        const at = cardAt(k);
+                        return (
+                          <div
+                            key={id}
+                            ref={id === "marketing" ? reg("hot:agents") : undefined}
+                            className={`so-node ${tone === "busy" ? "busy" : ""} ${hot === "agents" && id === "marketing" ? "hot" : ""}`}
+                            style={{ left: at.x, top: at.y, width: G.cw, height: G.ch, animationDelay: `${140 + k * 70}ms` }}
+                          >
+                            {at.row === 0 && <i className={`so-port top ${tone === "busy" ? "on" : ""}`} />}
+                            <div className="so-node-head">
+                              <PixelAvatar i={idx(id)} size={mobile ? 26 : 32} glow={false} state={tone === "busy" ? "working" : "idle"} />
+                              <span className="min-w-0 flex-1">
+                                <b>{depts[id].name}</b>
+                                <small>{depts[id].agent}</small>
+                              </span>
+                              <Pill tone={tone} label={tone === "warn" ? s.waits : tone === "busy" ? s.busy : s.ready} />
+                            </div>
+                            <dl className="so-metrics">
+                              <div><dt>{s.metricJobs}</dt><dd>1</dd></div>
+                              <div><dt>{s.lastUsed}</dt><dd>{s.today} {j.last}</dd></div>
+                            </dl>
+                            <p className="so-jobs">
+                              <span className="so-jobrow">
+                                <i />
+                                <span>{j.title}</span>
+                                {j.mail ? <Zap size={11} /> : <Clock size={11} />}
+                                <small>{j.runs}×</small>
+                              </span>
+                            </p>
+                            <p className={`so-node-foot ${tone === "warn" ? "warn" : ""}`}>
+                              <span>{tone === "warn" ? s.noteWait : tone === "busy" ? s.noteBusy : s.notePlan}</span>
+                              <span className="so-mini">{s.openChat}<ArrowRight size={11} /></span>
+                            </p>
+                          </div>
+                        );
+                      })}
+                      <span className="so-zoom"><Minus size={12} /><b>100 %</b><Plus size={12} /><Maximize2 size={11} /></span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Jobs: Tabelle wie jobs-overview.tsx */}
+                {view === "jobs" && (
+                  <div className="so-view on so-page narrow">
+                    <div className="so-phead">
+                      <span>
+                        <b className="so-ptitle">{s.jobsTitle}</b>
+                        <small>{s.jobsSub}</small>
+                      </span>
+                      <span className="so-pact">
+                        <span className="so-btn"><Upload size={14} />{s.importJobs}</span>
+                        <span className="so-btn primary"><ListPlus size={14} />{s.addJob}</span>
+                      </span>
+                    </div>
+                    <div className="so-table">
+                      <p className="so-tr so-th">
+                        <span />
+                        {s.cols.map((c, k) => <span key={c} className={k === 4 ? "r" : ""}>{c}</span>)}
+                        <span />
+                        <span />
+                      </p>
+                      {s.jobs.map((j, k) => (
+                        <p
+                          key={j.dept}
+                          ref={j.dept === "finance" ? reg("hot:jobs") : undefined}
+                          className={`so-tr ${hot === "jobs" && j.dept === "finance" ? "hot" : ""}`}
+                          style={{ animationDelay: `${80 + k * 60}ms` }}
+                        >
+                          <ChevronRight size={14} className="so-mfg" />
+                          <span className="so-job">
+                            <PixelAvatar i={idx(j.dept)} size={26} glow={false} state={j.status === "running" ? "working" : "idle"} />
+                            <span className="min-w-0">
+                              <b>{j.title}</b>
+                              <small>{depts[j.dept as DeptId].agent} · {depts[j.dept as DeptId].name}</small>
+                            </span>
+                          </span>
+                          <span className="so-start">{j.mail ? <Mail size={13} /> : <CalendarClock size={13} />}<span>{j.start}</span></span>
+                          <span className="so-last">
+                            <em className={`so-badge ${j.status}`}>{stat[j.status]}</em>
+                            <code>{s.today} {j.last}</code>
+                          </span>
+                          <code className="so-next">{j.next ? `${date.next}, ${j.next}` : "–"}</code>
+                          <code className="r">{j.cost}</code>
+                          <span className="so-switch" />
+                          <MoreHorizontal size={15} className="so-mfg" />
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Wissen: Baum links, Ordner rechts wie knowledge-explorer.tsx */}
+                {view === "knowledge" && (
+                  <div className="so-view on so-page">
+                    <div className="so-phead">
+                      <span><b className="so-ptitle">{s.knowTitle}</b></span>
+                    </div>
+                    <div className="so-know">
+                      <aside className="so-tree">
+                        <span className="so-tsearch"><Search size={13} />{s.knowSearch}</span>
+                        <p className={`so-tnode ${facts ? "" : "sel"}`}>
+                          <ChevronDown size={12} /><Building2 size={14} /><span>{s.wholeCompany}</span>
+                        </p>
+                        {s.folders.map((f, k) => (
+                          <p key={f.name} className={`so-tnode sub ${facts && k === 0 ? "sel" : ""}`}>
+                            {k === 0 || k === 3 ? <ChevronRight size={12} /> : <i className="sp" />}
+                            {facts && k === 0 ? <FolderOpen size={13} /> : <Folder size={13} />}
+                            <span>{f.name}</span>
+                            <small>{f.n}</small>
+                          </p>
+                        ))}
+                        {TEAM.map((id) => (
+                          <p key={id} className="so-tnode">
+                            <ChevronRight size={12} /><Folder size={13} /><span>{depts[id].name}</span>
+                          </p>
+                        ))}
+                      </aside>
+                      <div className="so-kmain">
+                        {facts ? (
+                          <>
+                            <p className="so-khead">
+                              <span className="so-crumb">{s.wholeCompany}<ChevronRight size={12} /><b>{s.folders[0].name}</b></span>
+                              <span className="so-btn sm primary"><Plus size={13} />{s.addFact}</span>
+                            </p>
+                            <ul className="so-flist">
+                              {s.facts.map((f, k) => (
+                                <li key={f.name} style={{ animationDelay: `${k * 40}ms` }}>
+                                  <Folder size={14} /><span>{f.name}</span><small>{f.n}</small><ChevronRight size={13} />
+                                </li>
+                              ))}
+                            </ul>
+                          </>
+                        ) : (
+                          <>
+                            <p className="so-khead">
+                              <span><b>{s.wholeCompany}</b><small>{s.wholeCompanySub}</small></span>
+                              <span className="so-btn sm primary"><Plus size={13} />{s.newItem}<ChevronDown size={12} /></span>
+                            </p>
+                            <ul className="so-flist">
+                              {s.folders.map((f, k) => (
+                                <li key={f.name} ref={k === 0 ? reg("facts") : undefined} style={{ animationDelay: `${k * 50}ms` }}>
+                                  <Folder size={14} /><span>{f.name}</span><small>{f.n}</small><ChevronRight size={13} />
+                                </li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Apps: Konnektoren wie connectors-page.tsx */}
+                {view === "apps" && (
+                  <div className="so-view on so-page">
+                    <div className="so-phead">
+                      <span>
+                        <b className="so-ptitle">{s.appsTitle}</b>
+                        <small>{s.appsSub}</small>
+                      </span>
+                      <span className="so-pact">
+                        <span className="so-btn primary"><Plus size={14} />{s.ownConnector}</span>
+                      </span>
+                    </div>
+                    <div className="so-apps">
+                      <nav className="so-cats">
+                        <p className="on">{s.connected} <small>{s.apps.length}</small></p>
+                        {s.appCats.map((c) => <p key={c}>{c}</p>)}
+                      </nav>
+                      <div>
+                        <p className="so-anote">{s.appsNote}</p>
+                        <span className="so-asearch"><Search size={13} />{s.appsSearch}</span>
+                        <p className="so-ah">{s.connected}</p>
+                        <div className="so-agrid">
+                          {s.apps.map((a, k) => (
+                            <div
+                              key={a.id}
+                              ref={k === 0 ? reg("hot:apps") : undefined}
+                              className={`so-acard ${hot === "apps" && k === 0 ? "hot" : ""}`}
+                              style={{ animationDelay: `${80 + k * 50}ms` }}
+                            >
+                              <span className="so-alogo"><ToolLogo id={a.id} size={18} /></span>
+                              <span className="min-w-0 flex-1">
+                                <b>{a.name}</b>
+                                <small>{s.forWhom}: {a.who}</small>
+                              </span>
+                              <em className="so-on"><i />{s.active}</em>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                </div>
               </div>
 
               {/* Mauszeiger mit Klick-Welle */}
@@ -494,7 +834,14 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
           </div>
         </div>
 
-        <div className="rv mt-4 grid gap-3 md:grid-cols-2">
+        <p className="rv mt-4 flex min-h-[56px] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center text-[15px] leading-[1.5] text-muted" aria-hidden>
+          <b key={`b-${capKey}`} className={`t-in inline-flex h-7 items-center rounded-full px-3 text-[12px] font-semibold uppercase tracking-[0.12em] ${on ? "bg-accent/10 text-accent" : "bg-[#fb7185]/10 text-[#fb7185]"}`}>
+            {cap[0]}
+          </b>
+          <span key={`s-${capKey}`} className="t-in">{cap[1]}</span>
+        </p>
+
+        <div className="rv mt-2 grid gap-3 md:grid-cols-2">
           {[false, true].map((v) => (
             <div key={String(v)} className={`panel p-5 transition-[opacity,border-color] duration-500 md:p-6 ${on === v ? "!border-line-2 opacity-100" : "opacity-55"}`}>
               <b className={`inline-flex h-7 items-center rounded-full px-3 text-[12px] font-semibold uppercase tracking-[0.12em] ${v ? "bg-accent/10 text-accent" : "bg-[#fb7185]/10 text-[#fb7185]"}`}>{v ? t.on : t.off}</b>
@@ -511,6 +858,16 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
         </div>
       </div>
     </section>
+  );
+}
+
+/* Status-Plakette wie StatusPill in org-chart.tsx */
+function Pill({ tone, label }: { tone: "idle" | "busy" | "warn"; label: string }) {
+  return (
+    <span className={`so-pill ${tone}`}>
+      <i />
+      {label}
+    </span>
   );
 }
 
