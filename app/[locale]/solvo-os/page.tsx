@@ -46,7 +46,7 @@ export default async function SolvoOsPage({ params }: { params: Promise<{ locale
       <main id="main">
         <Hero t={t.hero} depts={t.depts} />
         <LogoBand label={t.band.label} />
-        <Compare t={t.compare} depts={t.depts} />
+        <Compare t={t.compare} depts={t.depts} how={t.how} />
         <HowItWorks t={t.how} names={DEPARTMENTS.map((d) => t.depts[d.id].name)} />
         <Features t={t.features} depts={t.depts} locale={locale} jobs={DEPARTMENTS.map((d) => t.team.depts[d.id].jobs[0].title)} />
         <Team t={t.team} depts={t.depts} />
