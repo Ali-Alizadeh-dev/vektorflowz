@@ -71,8 +71,8 @@ const SO_DOCK = [MessageSquare, Users, ListChecks, BookOpen, Plug, History, Gaug
 const VIEWS = ["chat", "agents", "jobs", "knowledge", "apps"] as const;
 type View = (typeof VIEWS)[number];
 const TOUR = ["agents", "jobs", "knowledge", "apps"] as const;
-// Beispiel-Firma mit vier Agenten, damit die Karten im Organigramm so breit bleiben wie in der App
-const TEAM: DeptId[] = ["sales", "marketing", "service", "finance"];
+// Beispiel-Firma mit allen acht Abteilungen (Alis Wunsch: möglichst viele Agenten zeigen, damit die Last sichtbar wird)
+const TEAM: DeptId[] = DEPARTMENTS.map((d) => d.id);
 const ZENTRALE = 8;
 const idx = (id: string) => DEPARTMENTS.findIndex((d) => d.id === id);
 const ANSWER_LINES = 4; // Einleitung, zwei Punkte, Schluss; danach die Freigabe-Karte
@@ -298,14 +298,15 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
   const front = open[open.length - 1];
   const work = (dept: string) => how.workRows.find((r) => r.dept === dept)!;
   const waiting = phase < 4;
-  const busy = (id: string) => id === "marketing";
+  const busy = (id: string) => id === "marketing" || id === "operations" || id === "insights";
   const jobOf = (id: string) => s.jobs.find((j) => j.dept === id)!;
+  const lastOf = (id: string) => s.jobs.filter((j) => j.dept === id).map((j) => j.last).sort().at(-1);
   const stat = s.status as Record<string, string>;
 
   // Organigramm mit festen Positionen auf der Bühne; Linien wie in org-chart.tsx (Stamm, Abzweig, Ecken gerundet)
   const G = mobile
-    ? { w: 352, h: 350, zx: 46, zy: 6, zw: 260, zh: 104, kx: 0, cw: 170, ch: 86, gap: 12, cols: 2, ry: 156 }
-    : { w: 1060, h: 440, zx: 370, zy: 12, zw: 320, zh: 142, kx: 734, cw: 256, ch: 176, gap: 12, cols: 4, ry: 226 };
+    ? { w: 352, h: 310, zx: 46, zy: 6, zw: 260, zh: 104, kx: 0, cw: 82, ch: 66, gap: 8, cols: 4, ry: 156 }
+    : { w: 1060, h: 440, zx: 370, zy: 12, zw: 320, zh: 142, kx: 734, cw: 125, ch: 214, gap: 8, cols: 8, ry: 212 };
   const zc = G.zx + G.zw / 2;
   const ty = (G.zy + G.zh + G.ry) / 2;
   const cardAt = (k: number) => ({
@@ -624,7 +625,6 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                       )}
                       <span className="so-assign" style={{ left: zc, top: ty }}>{s.assigns}</span>
                       {TEAM.map((id, k) => {
-                        const j = jobOf(id);
                         const tone = id === "finance" ? "warn" : busy(id) ? "busy" : "idle";
                         const at = cardAt(k);
                         return (
@@ -635,29 +635,31 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                             style={{ left: at.x, top: at.y, width: G.cw, height: G.ch, animationDelay: `${140 + k * 70}ms` }}
                           >
                             {at.row === 0 && <i className={`so-port top ${tone === "busy" ? "on" : ""}`} />}
-                            <div className="so-node-head">
-                              <PixelAvatar i={idx(id)} size={mobile ? 26 : 32} glow={false} state={tone === "busy" ? "working" : "idle"} />
-                              <span className="min-w-0 flex-1">
-                                <b>{depts[id].name}</b>
-                                <small>{depts[id].agent}</small>
-                              </span>
+                            {/* schmale Karte: acht Abteilungen nebeneinander */}
+                            <div className="so-node-id">
+                              <PixelAvatar i={idx(id)} size={mobile ? 24 : 30} glow={false} state={tone === "busy" ? "working" : "idle"} />
+                              <b>{depts[id].name}</b>
+                              <small>{depts[id].agent}</small>
                               <Pill tone={tone} label={tone === "warn" ? s.waits : tone === "busy" ? s.busy : s.ready} />
                             </div>
-                            <dl className="so-metrics">
-                              <div><dt>{s.metricJobs}</dt><dd>1</dd></div>
-                              <div><dt>{s.lastUsed}</dt><dd>{s.today} {j.last}</dd></div>
-                            </dl>
                             <p className="so-jobs">
-                              <span className="so-jobrow">
-                                <i />
-                                <span>{j.title}</span>
-                                {j.mail ? <Zap size={11} /> : <Clock size={11} />}
-                                <small>{j.runs}×</small>
-                              </span>
+                              {s.jobs.filter((x) => x.dept === id).map((x) => (
+                                <span key={x.title} className="so-jobrow">
+                                  <i />
+                                  <span>{x.title}</span>
+                                  {x.kind === "plan" ? <Clock size={10} /> : <Zap size={10} />}
+                                </span>
+                              ))}
                             </p>
                             <p className={`so-node-foot ${tone === "warn" ? "warn" : ""}`}>
-                              <span>{tone === "warn" ? s.noteWait : tone === "busy" ? s.noteBusy : s.notePlan}</span>
-                              <span className="so-mini">{s.openChat}<ArrowRight size={11} /></span>
+                              {tone === "warn" ? (
+                                <b>{s.noteWait}</b>
+                              ) : (
+                                <>
+                                  <small>{s.lastUsed}</small>
+                                  <span>{s.today} {lastOf(id)}</span>
+                                </>
+                              )}
                             </p>
                           </div>
                         );
@@ -689,20 +691,20 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                       </p>
                       {s.jobs.map((j, k) => (
                         <p
-                          key={j.dept}
+                          key={j.title}
                           ref={j.dept === "finance" ? reg("hot:jobs") : undefined}
                           className={`so-tr ${hot === "jobs" && j.dept === "finance" ? "hot" : ""}`}
-                          style={{ animationDelay: `${80 + k * 60}ms` }}
+                          style={{ animationDelay: `${80 + k * 40}ms` }}
                         >
                           <ChevronRight size={14} className="so-mfg" />
                           <span className="so-job">
-                            <PixelAvatar i={idx(j.dept)} size={26} glow={false} state={j.status === "running" ? "working" : "idle"} />
+                            <PixelAvatar i={idx(j.dept)} size={22} glow={false} state={j.status === "running" ? "working" : "idle"} />
                             <span className="min-w-0">
                               <b>{j.title}</b>
                               <small>{depts[j.dept as DeptId].agent} · {depts[j.dept as DeptId].name}</small>
                             </span>
                           </span>
-                          <span className="so-start">{j.mail ? <Mail size={13} /> : <CalendarClock size={13} />}<span>{j.start}</span></span>
+                          <span className="so-start">{j.kind === "email" ? <Mail size={13} /> : j.kind === "folder" ? <FolderOpen size={13} /> : <CalendarClock size={13} />}<span>{j.start}</span></span>
                           <span className="so-last">
                             <em className={`so-badge ${j.status}`}>{stat[j.status]}</em>
                             <code>{s.today} {j.last}</code>

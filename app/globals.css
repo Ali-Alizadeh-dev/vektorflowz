@@ -561,6 +561,7 @@ h1, h2, h3, .font-display {
 .so-view { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
 .so-view.on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
 .so-page { overflow: hidden; padding: 14px 24px 0; animation: soPage .35s ease both; }
+.so-page.narrow .so-phead { margin-bottom: 8px; }
 .so-page.narrow > * { width: 100%; max-width: 1000px; margin-left: auto; margin-right: auto; }
 .so-page.dots { background-image: radial-gradient(circle, rgba(246,244,239,.07) 1px, transparent 1.3px); background-size: 18px 18px; background-position: 9px 9px; }
 @keyframes soPage { from { opacity: 0; } to { opacity: 1; } }
@@ -582,6 +583,8 @@ h1, h2, h3, .font-display {
 .so-ln.flow { stroke: var(--so-brand); stroke-width: 2; stroke-dasharray: 5 7; animation: soFlow .9s linear infinite; }
 @keyframes soFlow { to { stroke-dashoffset: -12; } }
 .so-z, .so-node, .so-kn { position: absolute; display: flex; flex-direction: column; border-radius: 16px; border: 1px solid var(--so-border); background: var(--so-card); box-shadow: 0 1px 2px rgba(0,0,0,.25); animation: soNode .42s var(--ease) both; transition: border-color .25s ease, box-shadow .25s ease, transform .25s var(--ease); }
+.so-node { overflow: visible; }
+.so-node .so-jobs { flex: 1; min-height: 0; overflow: hidden; }
 .so-node.busy { border-color: rgba(168,224,95,.4); }
 .so-node.hot, .so-acard.hot { border-color: rgba(246,244,239,.3); box-shadow: 0 14px 34px -16px rgba(0,0,0,.85); transform: translateY(-2px); }
 .so-port { position: absolute; z-index: 2; width: 11px; height: 11px; border-radius: 999px; border: 2px solid rgba(246,244,239,.3); background: var(--so-bg); transition: border-color .3s ease; }
@@ -611,6 +614,17 @@ h1, h2, h3, .font-display {
 .so-node-foot > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .so-node-foot.warn > span:first-child { color: var(--so-warn); font-weight: 500; }
 .so-mini { display: inline-flex; flex: none; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--so-border); background: var(--so-bg); color: var(--so-fg); font-size: 11px; font-weight: 500; }
+.so-node-id { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 10px 10px 8px; }
+.so-node-id b { max-width: 100%; margin-top: 5px; overflow: hidden; font-size: 13px; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
+.so-node-id small { max-width: 100%; overflow: hidden; font-size: 11px; line-height: 1.35; color: var(--so-mfg); white-space: nowrap; text-overflow: ellipsis; }
+.so-node-id .so-pill { margin-top: 6px; }
+.so-node .so-jobs { padding: 4px; border-top: 1px solid var(--so-border); }
+.so-node .so-jobrow { gap: 5px; padding: 2px 6px; font-size: 11px; line-height: 1.4; }
+.so-node .so-jobrow i { width: 5px; height: 5px; }
+.so-node .so-node-foot { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 0; padding: 7px 10px; border-top: 1px solid var(--so-border); }
+.so-node .so-node-foot small { font-size: 10px; color: var(--so-mfg); }
+.so-node .so-node-foot span { font-size: 11.5px; font-weight: 500; color: var(--so-fg); font-variant-numeric: tabular-nums; }
+.so-node .so-node-foot.warn b { padding: 7px 0; font-size: 11px; font-weight: 500; color: var(--so-warn); }
 .so-kn { gap: 10px; padding: 14px; border-style: dashed; animation-delay: 80ms; }
 .so-kn-row { display: flex; align-items: center; gap: 10px; }
 .so-kn-icon { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: var(--so-fg); color: var(--so-bg); }
@@ -618,26 +632,26 @@ h1, h2, h3, .font-display {
 .so-kn small { display: block; font-size: 11.5px; color: var(--so-mfg); }
 .so-kn-look { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--so-mfg); }
 .so-assign { position: absolute; z-index: 3; transform: translate(-50%, -50%); padding: 1px 10px; border-radius: 999px; border: 1px solid var(--so-border); background: var(--so-bg); color: var(--so-mfg); font-size: 11px; font-weight: 500; white-space: nowrap; }
-.so-zoom { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 9px; padding: 5px 10px; border-radius: 10px; border: 1px solid var(--so-border); background: var(--so-card); color: var(--so-mfg); font-size: 11.5px; }
+.so-zoom { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; padding: 5px 10px; border-radius: 10px; border: 1px solid var(--so-border); background: var(--so-card); color: var(--so-mfg); font-size: 11.5px; }
 .so-zoom b { font-weight: 500; color: var(--so-fg); }
 
 /* Jobs: Tabelle */
 .so-table { font-size: 13px; }
-.so-tr { display: grid; grid-template-columns: 16px minmax(0, 1fr) 168px 150px 128px 84px 36px 16px; align-items: center; gap: 12px; padding: 10px 8px; border-bottom: 1px solid var(--so-border); animation: soNode .4s var(--ease) both; transition: background-color .25s ease; }
-.so-th { padding: 6px 8px; font-size: 12px; color: var(--so-mfg); animation: none; }
+.so-tr { display: grid; grid-template-columns: 16px minmax(0, 1fr) 168px 150px 128px 84px 36px 16px; align-items: center; gap: 12px; padding: 3px 8px; border-bottom: 1px solid var(--so-border); animation: soNode .4s var(--ease) both; transition: background-color .25s ease; }
+.so-th { padding: 2px 8px 6px; font-size: 12px; color: var(--so-mfg); animation: none; }
 .so-tr.hot { background: rgba(246,244,239,.045); }
 .so-tr .r { text-align: right; }
 .so-job { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.so-job b { display: block; overflow: hidden; font-size: 13.5px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
-.so-job small { display: block; overflow: hidden; font-size: 12px; color: var(--so-mfg); white-space: nowrap; text-overflow: ellipsis; }
+.so-job b { display: block; overflow: hidden; font-size: 13px; line-height: 1.35; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.so-job small { display: block; overflow: hidden; font-size: 11.5px; line-height: 1.35; color: var(--so-mfg); white-space: nowrap; text-overflow: ellipsis; }
 .so-start { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .so-start svg { flex: none; color: var(--so-mfg); }
 .so-start span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.so-last { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
-.so-badge { padding: 1px 7px; border-radius: 6px; background: var(--so-sec); color: var(--so-fg); font-size: 11px; font-style: normal; font-weight: 500; white-space: nowrap; }
+.so-last { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.so-badge { padding: 0 7px; border-radius: 6px; background: var(--so-sec); color: var(--so-fg); font-size: 11px; font-style: normal; font-weight: 500; white-space: nowrap; }
 .so-badge.done { background: var(--so-ok-soft); color: var(--so-brand); }
 .so-badge.waiting { background: var(--so-warn-soft); color: var(--so-warn); }
-.so-table code { font: 11.5px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--so-mfg); }
+.so-table code { font: 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--so-mfg); }
 .so-table code.so-next, .so-table code.r { color: var(--so-fg); }
 .so-switch { position: relative; width: 34px; height: 20px; border-radius: 999px; background: #5f8f2e; }
 .so-switch::after { content: ""; position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 999px; background: var(--so-fg); }
@@ -670,10 +684,10 @@ h1, h2, h3, .font-display {
 .so-cats p.on { background: var(--so-sec); }
 .so-cats small { color: var(--so-mfg); font-size: 12px; }
 .so-anote { font-size: 13px; color: var(--so-mfg); }
-.so-asearch { display: flex; align-items: center; gap: 8px; height: 34px; margin: 10px 0 14px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--so-border); background: var(--so-card); color: var(--so-mfg); font-size: 13px; }
+.so-asearch { display: flex; align-items: center; gap: 8px; height: 34px; margin: 8px 0 12px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--so-border); background: var(--so-card); color: var(--so-mfg); font-size: 13px; }
 .so-ah { margin-bottom: 8px; font-size: 15px; font-weight: 600; }
-.so-agrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.so-acard { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 12px; border: 1px solid var(--so-border); background: var(--so-card); animation: soNode .4s var(--ease) both; transition: border-color .25s ease, box-shadow .25s ease, transform .25s var(--ease); }
+.so-agrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.so-acard { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--so-border); background: var(--so-card); animation: soNode .4s var(--ease) both; transition: border-color .25s ease, box-shadow .25s ease, transform .25s var(--ease); }
 .so-alogo { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--so-border); background: var(--so-sec); }
 .so-acard b { display: block; font-size: 13.5px; }
 .so-acard small { display: block; overflow: hidden; font-size: 12px; color: var(--so-mfg); white-space: nowrap; text-overflow: ellipsis; }
@@ -712,9 +726,13 @@ h1, h2, h3, .font-display {
   .so-node-head small { font-size: 11px; }
   .so-z .so-node-head .so-pill { display: none; }
   .so-node .so-metrics, .so-node .so-jobs, .so-node-foot { display: none; }
+  .so-node-id { padding: 8px; }
+  .so-node-id b { margin-top: 4px; font-size: 11px; }
+  .so-node-id small { display: none; }
+  .so-node-id .so-pill { position: absolute; top: 8px; right: 7px; margin: 0; padding: 3px; gap: 0; font-size: 0; }
   .so-metrics div { padding: 5px 10px; }
   .so-th { display: none; }
-  .so-tr { grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; padding: 10px 2px; }
+  .so-tr { grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; padding: 5px 2px; }
   .so-tr > svg, .so-start, .so-tr .so-next, .so-tr .r, .so-last code { display: none; }
   .so-job b { font-size: 12.5px; }
   .so-job small { font-size: 11px; }
