@@ -1,7 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowUp, Brain, Check, User, X } from "lucide-react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { IBM_Plex_Sans } from "next/font/google";
+import {
+  ArrowRight, ArrowUp, Bell, BookOpen, Check, ChevronDown, Cpu, Gauge, GraduationCap, History, ListChecks,
+  MessageSquare, Mic, Paperclip, Plug, RefreshCw, Search, Settings, Settings2, ShieldCheck, SquarePen, Sunrise, Users, Wrench, X,
+} from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 import { DEPARTMENTS } from "@/lib/departments";
 import { fmt, type Dict } from "@/lib/i18n";
@@ -11,15 +15,20 @@ import PixelAvatar from "./PixelAvatar";
 import { SectionHead, ToolLogo } from "./ui";
 
 /*
- * Ohne / Mit Solvo OS (Alis Wünsche 07.12.2026: Idee nach skilltreeos.ai „The hard way“,
- * danach „premium wie der Rest der Seite“: ohne = eine Maus öffnet und klickt viele Fenster,
- * mit = das Solvo-OS-Dashboard, alles übersichtlich).
+ * Ohne / Mit Solvo OS (Alis Wünsche 07.12.2026: Idee nach skilltreeos.ai „The hard way“; premium wie der Rest
+ * der Seite; ohne = eine Maus öffnet und klickt viele Fenster; mit = Solvo OS so, wie es wirklich aussieht).
  *
- * Das Dashboard folgt der echten Startseite von Solvo OS (solveOS/frontend: app-shell.tsx für die
- * Navigation, orchestrator-home.tsx: Team links, Chat in der Mitte, Tagesbriefing rechts).
+ * „Mit“ ist eine Nachbildung der echten Startseite von Solvo OS in der dunklen Ansicht. Quellen im Repo solveOS:
+ * frontend/src/app/globals.css (.dark: Farben), DESIGN.md (IBM Plex Sans, Rundungen), app-shell.tsx (Kopfzeile, Dock),
+ * orchestrator-home.tsx (Team links, Chat Mitte, Tagesbriefing rechts, Knöpfe oben), lib/greeting.ts (Begrüßung),
+ * activity-feed.tsx („Wartet auf dich“, „Zuletzt erledigt“), agent-chat.tsx (Nachrichten, Freigabe-Karte, Stempel),
+ * briefing-card.tsx (Tagesbriefing). Schrift selbst gehostet über next/font, keine Anfrage an Google.
+ *
  * Die Bühne hat feste Maße (Desktop 1136×620, Handy 400×640) und wird per scale() eingepasst,
  * Positionen sind daher Pixel der Bühne. Der Mauszeiger misst sein Ziel am echten Element.
  */
+const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
+
 const DIM = { d: { w: 1136, h: 620 }, m: { w: 400, h: 640 } } as const;
 
 type Box = readonly [x: number, y: number, w: number, h: number];
@@ -49,7 +58,12 @@ const SEQ: { open?: string; focus?: string }[] = [
   { focus: "googlesheets" },
 ];
 const AI_COUNT = WINS.filter((w) => w.kind === "ai").length;
-const FIN = DEPARTMENTS.findIndex((d) => d.id === "finance");
+
+// Solvo OS: Dock-Symbole wie in app-shell.tsx (Chat, Agenten, Jobs, Wissen, Apps, Protokoll, Kosten, Einstellungen)
+const SO_DOCK = [MessageSquare, Users, ListChecks, BookOpen, Plug, History, Gauge, Settings];
+const ZENTRALE = 8;
+const idx = (id: string) => DEPARTMENTS.findIndex((d) => d.id === id);
+const ANSWER_LINES = 4; // Einleitung, zwei Punkte, Schluss; danach die Freigabe-Karte
 
 export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: Dict["depts"]; how: Dict["how"] }) {
   const [screenRef, active] = useActive<HTMLDivElement>();
@@ -66,10 +80,26 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
   const [count, setCount] = useState(0); // wie oft die Firma schon erklärt wurde
   const [cur, setCur] = useState({ x: 0, y: 0, show: false });
   const [clicks, setClicks] = useState(0);
-  const [approved, setApproved] = useState(false);
-  const [done, setDone] = useState(0); // erledigte Jobs unter „Läuft gerade“
+  // Solvo OS: 0 Startseite, 1 Frage wird getippt, 2 abgeschickt, 3 Antwort, 4 freigegeben
+  const [phase, setPhase] = useState(0);
+  const [ask, setAsk] = useState("");
+  const [lines, setLines] = useState(0);
+  const [date, setDate] = useState({ short: "", long: "" });
+  const msgsRef = useRef<HTMLDivElement>(null);
+  const msgsInRef = useRef<HTMLDivElement>(null);
+  const [shift, setShift] = useState(0);
 
   const dim = mobile ? DIM.m : DIM.d;
+
+  // Gespräch rollt wie im echten Chat mit, damit die Freigabe-Knöpfe sichtbar bleiben
+  useEffect(() => {
+    const box = msgsRef.current;
+    const inner = msgsInRef.current;
+    if (!box || !inner) return;
+    setShift(phase < 2 ? 0 : Math.max(0, inner.offsetHeight - box.clientHeight));
+  }, [phase, lines]);
+  const s = t.so;
+  const locale = s.locale;
 
   // Bühne in die Breite einpassen
   useEffect(() => {
@@ -90,6 +120,14 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
     };
   }, [screenRef]);
 
+  // Tagesbriefing mit dem heutigen Datum (erst im Browser, damit Server und Browser gleich rendern)
+  useEffect(() => {
+    const d = new Date();
+    const short = new Intl.DateTimeFormat(locale, { weekday: "short", day: "2-digit", month: "2-digit" }).format(d);
+    const long = new Intl.DateTimeFormat(locale, { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" }).format(d);
+    setDate({ short: `${short}, 07:30`, long });
+  }, [locale]);
+
   const reg = (key: string) => (el: HTMLElement | null) => {
     els.current[key] = el;
   };
@@ -99,15 +137,16 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
     const st = stageRef.current;
     if (!el || !st) return;
     const r = el.getBoundingClientRect();
-    const s = st.getBoundingClientRect();
-    const k = s.width / dim.w;
-    setCur({ x: (r.left - s.left + r.width * fx) / k, y: (r.top - s.top + r.height * fy) / k, show: true });
+    const b = st.getBoundingClientRect();
+    const k = b.width / dim.w;
+    setCur({ x: (r.left - b.left + r.width * fx) / k, y: (r.top - b.top + r.height * fy) / k, show: true });
   };
   const click = () => setClicks((c) => c + 1);
 
   /*
    * Ohne: die Maus öffnet ein Fenster nach dem anderen und tippt in jede KI dieselbe Erklärung.
-   * Mit: die Fenster verschwinden, das Dashboard zeigt Team, Jobs und Briefing, die Maus gibt frei.
+   * Mit: Solvo OS begrüßt, die Maus fragt die Zentrale, die Antwort kennt alle Abteilungen,
+   * und eine Freigabe wird mit einem Klick erteilt.
    * Automatisch im Wechsel; nach einem Klick auf den Schalter bleibt der gewählte Zustand stehen.
    */
   useLoop(
@@ -115,26 +154,44 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
     async (sleep) => {
       if (on) {
         setCur((c) => ({ ...c, show: false }));
-        setApproved(false);
-        setDone(0);
+        setPhase(0);
+        setAsk("");
+        setLines(0);
         await sleep(800);
         setStack([]);
         setTyped({});
+        setTyping(null);
         setCount(0);
-        await sleep(1100);
-        setDone(1);
-        await sleep(500);
-        setCur({ x: dim.w * 0.62, y: dim.h * 0.98, show: false });
+        await sleep(2600);
+        setCur({ x: dim.w * 0.5, y: dim.h * 1.02, show: false });
         await sleep(60);
+        go("ask", 0.28, 0.32);
+        await sleep(650);
+        click();
+        setPhase(1);
+        for (let c = 1; c <= s.question.length; c++) {
+          setAsk(s.question.slice(0, c));
+          await sleep(24 + Math.random() * 16);
+        }
+        await sleep(300);
+        go("send");
+        await sleep(560);
+        click();
+        setPhase(2);
+        await sleep(1500);
+        setPhase(3);
+        for (let k = 1; k <= ANSWER_LINES + 1; k++) {
+          setLines(k);
+          await sleep(420);
+        }
+        await sleep(900);
         go("approve");
         await sleep(700);
         click();
-        setApproved(true);
-        await sleep(1400);
-        setDone(2);
-        await sleep(800);
+        setPhase(4);
+        await sleep(1300);
         setCur((c) => ({ ...c, show: false }));
-        await sleep(2600);
+        await sleep(3000);
         if (auto) setOn(false);
         return;
       }
@@ -146,14 +203,14 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
       await sleep(auto ? 900 : 300);
       setCur((c) => ({ ...c, show: true }));
       let n = 0;
-      for (const s of SEQ) {
-        const id = (s.open ?? s.focus)!;
-        go(s.open ? `dock:${id}` : `bar:${id}`, 0.5, s.open ? 0.5 : 0.6);
+      for (const step of SEQ) {
+        const id = (step.open ?? step.focus)!;
+        go(step.open ? `dock:${id}` : `bar:${id}`, 0.5, step.open ? 0.5 : 0.6);
         await sleep(560);
         click();
         await sleep(140);
         setStack((st) => [...st.filter((x) => x !== id), id]);
-        if (s.focus) {
+        if (step.focus) {
           await sleep(700);
           continue;
         }
@@ -193,8 +250,9 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
   const shownCount = reduced ? AI_COUNT : count;
   const front = open[open.length - 1];
   const work = (dept: string) => how.workRows.find((r) => r.dept === dept)!;
-  const running = [work("sales"), work("service")];
-  const busy = (id: string) => id === "marketing" || id === "insights" || (id === "sales" && done < 1) || (id === "service" && done < 2);
+  const waiting = phase < 4;
+  const busy = (id: string) => id === "marketing" || id === "insights";
+  const chat = phase >= 2;
 
   return (
     <section id="vergleich" className="sec">
@@ -272,131 +330,155 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                 ))}
               </div>
 
-              {/* ---------- Mit: das Solvo-OS-Dashboard ---------- */}
-              <div className="cmp-dash">
-                <header className="cmp-d-top">
-                  <span className="flex items-center gap-2">
-                    <LogoMark className="h-[18px] w-auto" />
-                    <b className="text-[14px] font-semibold tracking-[-0.02em]">{PRODUCT}</b>
+              {/* ---------- Mit: Solvo OS, wie es wirklich aussieht ---------- */}
+              <div className={`cmp-so ${plex.className}`}>
+                <header className="so-top">
+                  <span className="so-logo">
+                    <LogoMark className="h-[24px] w-auto" />
+                    <b>{PRODUCT}</b>
                   </span>
-                  <nav className="cmp-d-nav">
-                    {t.nav.map((label, i) => (
-                      <span key={label} className={i === 0 ? "on" : ""}>{label}</span>
+                  <nav className="so-dock">
+                    {SO_DOCK.map((Icon, i) => (
+                      <span key={i} className={i === 0 ? "on" : ""}><Icon size={18} strokeWidth={1.9} /></span>
                     ))}
                   </nav>
-                  <span className="cmp-d-me"><User size={14} /></span>
+                  <span className="so-right">
+                    <span className="so-search"><Search size={14} /><span>{s.search}</span><kbd>⌘K</kbd></span>
+                    <Bell size={17} className="so-bell" />
+                    <span className="so-me">
+                      <i>{s.user.slice(0, 1)}</i>
+                      <span><b>{s.user}</b><small>{s.role}</small></span>
+                    </span>
+                  </span>
                 </header>
 
-                <div className="cmp-d-body">
-                  <aside className="cmp-d-team">
-                    <p className="cmp-h">{t.team}</p>
+                <div className="so-actions">
+                  <span className="so-btn primary"><SquarePen size={14} />{s.newChat}</span>
+                  <span className="so-btn"><History size={14} />{s.history}</span>
+                  <span className="so-btn"><GraduationCap size={14} />{s.addKnowledge}</span>
+                </div>
+
+                <div className="so-body">
+                  <aside className="so-team">
+                    <p className="so-colhead"><b>{s.team}</b><span>{s.allAgents}</span></p>
                     <ul>
                       {DEPARTMENTS.map((d, i) => (
                         <li key={d.id}>
                           <PixelAvatar i={i} size={26} glow={false} state={busy(d.id) ? "working" : "idle"} />
                           <span className="truncate">{depts[d.id].name}</span>
-                          {d.id === "finance" && !approved ? (
-                            <b className="cmp-d-wait">1</b>
-                          ) : busy(d.id) ? (
-                            <span className="live-dot ml-auto" style={{ ["--c" as string]: d.color }} />
-                          ) : null}
+                          {d.id === "finance" && waiting && <b className="so-wait">1</b>}
                         </li>
                       ))}
                     </ul>
                   </aside>
 
-                  <div className="cmp-d-main">
-                    <div className="cmp-d-teamrow">
-                      {DEPARTMENTS.map((d, i) => (
-                        <span key={d.id}>
-                          <PixelAvatar i={i} size={30} glow={false} state={busy(d.id) ? "working" : "idle"} />
-                          {d.id === "finance" && !approved && <b className="cmp-d-wait">1</b>}
+                  <div className="so-center">
+                    {/* Startseite: Begrüßung, Eingabe, was wartet und was erledigt ist */}
+                    <div className={`so-home ${chat ? "gone" : ""}`}>
+                      <PixelAvatar i={ZENTRALE} size={mobile ? 36 : 44} glow={false} />
+                      <p className="so-hello">{s.hello}</p>
+                      <p className="so-lines">{s.lines}</p>
+                      <div ref={reg("ask")} className={`so-input ${phase === 1 ? "focus" : ""}`}>
+                        <span className={`so-input-text ${ask ? "" : "ph"}`}>
+                          {ask || s.question}
+                          {phase === 1 && <span className="caret" />}
                         </span>
-                      ))}
-                    </div>
-                    <p className="cmp-d-hello">{t.hello}</p>
-                    <p key={String(approved)} className="cmp-d-sub t-in">{approved ? t.clear : t.waits}</p>
-                    <div className="cmp-d-input">
-                      <span>{t.ask}</span>
-                      <span className="cmp-send"><ArrowUp size={13} strokeWidth={2.4} /></span>
+                        <span className="so-input-bar">
+                          <span className="so-model"><Cpu size={13} />{s.model}<ChevronDown size={13} /></span>
+                          <Mic size={15} />
+                          <Paperclip size={15} />
+                          <span ref={reg("send")} className={`so-send ${ask ? "ready" : ""}`}><ArrowUp size={15} strokeWidth={2.2} /></span>
+                        </span>
+                      </div>
+                      <p className="so-h warn">{s.waitingHead}</p>
+                      <ul className="so-feed waiting">
+                        <FeedRow i={idx("finance")} title={work("finance").job} meta={`${depts.finance.agent} · ${s.schedule} · ${s.waitDetail} · 07:00`} action={s.check} />
+                      </ul>
+                      <p className="so-h">{s.recentHead}</p>
+                      <ul className="so-feed">
+                        <FeedRow i={idx("sales")} title={work("sales").job} meta={`${depts.sales.agent} · ${s.schedule} · 06:30`} action={s.view} done />
+                        <FeedRow i={idx("service")} title={work("service").job} meta={`${depts.service.agent} · ${s.trigger} · 06:10`} action={s.view} done />
+                      </ul>
                     </div>
 
-                    <p className="cmp-h cmp-d-gap">{t.waiting}</p>
-                    <div className={`cmp-d-card ${approved ? "ok" : ""}`}>
-                      <PixelAvatar i={FIN} size={32} glow={false} />
-                      <span className="min-w-0 flex-1">
-                        <b>{work("finance").job}</b>
-                        <small>{depts.finance.agent} · {work("finance").result}</small>
-                      </span>
-                      {approved ? (
-                        <span className="cmp-d-ok"><Check size={15} strokeWidth={2.6} /> {t.approved}</span>
-                      ) : (
-                        <span className="cmp-d-btns">
-                          <span className="cmp-d-btn ghost">{t.view}</span>
-                          <span ref={reg("approve")} className="cmp-d-btn">{t.approve}</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="cmp-h cmp-d-gap">{t.running}</p>
-                    <ul className="cmp-d-rows">
-                      {running.map((r, k) => {
-                        const i = DEPARTMENTS.findIndex((d) => d.id === r.dept);
-                        const fin = done > k;
-                        return (
-                          <li key={r.dept}>
-                            <PixelAvatar i={i} size={26} glow={false} state={fin ? "idle" : "working"} />
-                            <span className="min-w-0 flex-1 truncate font-medium">{r.job}</span>
-                            {fin ? (
-                              <span key="d" className="t-in inline-flex flex-none items-center gap-1.5 text-accent">
-                                <Check size={14} strokeWidth={2.6} /> {r.result}
-                              </span>
-                            ) : (
-                              <span className="inline-flex flex-none items-center gap-2 text-muted">
-                                <span className="spinner" style={{ ["--c" as string]: DEPARTMENTS[i].color }} /> {how.status.working}
-                              </span>
+                    {/* Gespräch mit der Zentrale */}
+                    <div className={`so-chat ${chat ? "on" : ""}`}>
+                      <div ref={msgsRef} className="so-msgs">
+                        <div ref={msgsInRef} className="so-msgs-in" style={{ transform: `translateY(${-shift}px)` }}>
+                        <p className="so-bubble">{s.question}</p>
+                        {phase === 2 && (
+                          <p className="so-working">
+                            <PixelAvatar i={ZENTRALE} size={22} glow={false} state="working" />
+                            <span className="shimmer">{s.working}</span>
+                          </p>
+                        )}
+                        {phase >= 3 && (
+                          <div className="so-answer">
+                            {lines >= 1 && <p className="t-in">{s.answerIntro}</p>}
+                            {lines >= 2 && (
+                              <ul>
+                                {(["sales", "service"] as const).map((d, k) =>
+                                  lines >= 2 + k ? (
+                                    <li key={d} className="t-in"><b>{depts[d].name}:</b> {work(d).result}</li>
+                                  ) : null,
+                                )}
+                              </ul>
                             )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-
-                    <div className="cmp-d-appsrow">
-                      {DOCK.map((id) => (
-                        <span key={id}><ToolLogo id={id} size={15} /></span>
-                      ))}
+                            {lines >= 4 && <p className="t-in">{s.answerOutro}</p>}
+                            {lines >= 5 && phase === 3 && (
+                              <div className="so-approval t-in">
+                                <div className="so-ap-head">
+                                  <ShieldCheck size={18} className="so-ap-icon" />
+                                  <span className="min-w-0 flex-1">
+                                    <b>{s.approvalTitle}</b>
+                                    <small>{s.approvalText}</small>
+                                  </span>
+                                  <span className="so-ap-badge">{s.approvalBadge}</span>
+                                </div>
+                                <div className="so-ap-body">
+                                  <p className="so-ap-action"><Wrench size={14} /><b>{s.action}</b><code>Gmail</code></p>
+                                  <dl>
+                                    {s.args.map(([k, v]) => (
+                                      <Fragment key={k}><dt>{k}</dt><dd>{v}</dd></Fragment>
+                                    ))}
+                                  </dl>
+                                </div>
+                                <div className="so-ap-foot">
+                                  <span className="so-btn sm"><X size={14} />{s.reject}</span>
+                                  <span ref={reg("approve")} className="so-btn sm primary"><Check size={14} />{s.approve}</span>
+                                </div>
+                              </div>
+                            )}
+                            {phase === 4 && (
+                              <span className="so-stamp"><Check size={14} strokeWidth={2.5} />{s.approved}</span>
+                            )}
+                          </div>
+                        )}
+                        </div>
+                      </div>
+                      <div className="so-input compact">
+                        <span className="so-input-text ph">{s.chatPlaceholder}</span>
+                        <span className="so-send"><ArrowUp size={15} strokeWidth={2.2} /></span>
+                      </div>
                     </div>
                   </div>
 
-                  <aside className="cmp-d-side">
-                    <div className="cmp-d-box">
-                      <p className="cmp-h">{t.briefing}</p>
-                      <ul className="cmp-d-brief">
-                        {t.brief.map(([label, value], i) => (
-                          <li key={label}>
-                            <span>{label}</span>
-                            <b key={i === 0 ? String(approved) : "v"} className={i === 0 ? "t-in" : ""}>
-                              {i === 0 ? (approved ? "0" : "1") : value}
-                            </b>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="cmp-d-box flex items-center gap-3">
-                      <span className="cmp-d-brain"><Brain size={17} strokeWidth={2} /></span>
-                      <span className="min-w-0">
-                        <b className="block text-[13px] font-semibold">{t.memory}</b>
-                        <span className="text-[12px] text-muted">{t.memoryText}</span>
-                      </span>
-                    </div>
-                    <div className="cmp-d-box">
-                      <p className="cmp-h">{t.apps}</p>
-                      <div className="cmp-d-apps">
-                        {DOCK.map((id) => (
-                          <span key={id}><ToolLogo id={id} size={16} /></span>
-                        ))}
-                      </div>
-                    </div>
+                  <aside className="so-brief">
+                    <p className="so-colhead">
+                      <b><Sunrise size={15} />{s.briefing}</b>
+                      <span className="flex gap-2"><RefreshCw size={13} /><Settings2 size={13} /></span>
+                    </p>
+                    <p className="so-date">{date.short}</p>
+                    <p className="so-brief-title">{date.long && `${s.briefing} – ${date.long}`}</p>
+                    <p>{s.briefText}</p>
+                    <p className="so-brief-h">{s.important}</p>
+                    <ul>
+                      {s.briefItems.map((x) => <li key={x}>{x}</li>)}
+                    </ul>
+                    <p className="so-brief-btns">
+                      <span>{s.readAll}</span>
+                      <span><MessageSquare size={13} />{s.followUp}</span>
+                    </p>
                   </aside>
                 </div>
               </div>
@@ -429,6 +511,23 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
         </div>
       </div>
     </section>
+  );
+}
+
+/* Zeile in „Wartet auf dich“ / „Zuletzt erledigt“ wie in activity-feed.tsx */
+function FeedRow({ i, title, meta, action, done = false }: { i: number; title: string; meta: string; action: string; done?: boolean }) {
+  return (
+    <li>
+      <span className="relative flex-none">
+        <PixelAvatar i={i} size={28} glow={false} />
+        {done && <span className="so-done"><Check size={9} strokeWidth={3.4} /></span>}
+      </span>
+      <span className="min-w-0 flex-1">
+        <b>{title}</b>
+        <small>{meta}</small>
+      </span>
+      <span className="so-feed-act">{action}<ArrowRight size={13} /></span>
+    </li>
   );
 }
 

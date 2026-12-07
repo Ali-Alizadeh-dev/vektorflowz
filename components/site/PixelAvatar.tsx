@@ -104,8 +104,9 @@ const tone = (kind: Kind, c: string) => (kind === "#" ? c : kind === "h" ? mix(c
 
 export default function PixelAvatar({ i, size = 32, state = "idle", glow = true }: { i: number; size?: number; state?: "idle" | "working" | "done"; glow?: boolean }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "")
-  const g = GEO[i % 8]
-  const c = DEPARTMENTS[i % DEPARTMENTS.length].color
+  // i = 8: die Zentrale mit Krone, in Petrol wie in Solvo OS (solveOS frontend/src/components/pixel-agent.tsx)
+  const g = GEO[i === 8 ? 8 : i % 8]
+  const c = i === 8 ? "#1f6f5c" : DEPARTMENTS[i % DEPARTMENTS.length].color
   const [ex1, ex2, ey] = g.eyes
   const working = state === "working"
   return (
