@@ -168,10 +168,11 @@ export function Contact({ t, c, locale }: { t: Dict["contact"]; c: Dict["consent
 
 export function Footer({ t, locale }: { t: Dict["footer"]; locale: Locale }) {
   const L = t.links;
-  const ent = `/${locale}/enterprise`;
+  // Erst die Firma (Startseite), dann das Produkt (/solvo-os)
+  const os = `/${locale}/solvo-os`;
   const cols = [
-    { h: t.product, items: [[L.platform, "#plattform"], [L.how, "#ablauf"], [L.agents, "#agenten"], [L.integrations, "#integrationen"], [L.faq, "#faq"]] },
-    { h: t.company, items: [[L.enterprise, ent], [L.about, `${ent}#ueber-uns`], [L.guide, GUIDES_PATH], [L.contact, `${ent}#kontakt`]] },
+    { h: t.company, items: [[L.services, "#leistungen"], [L.about, "#ueber-uns"], [L.guide, GUIDES_PATH], [L.contact, "#kontakt"]] },
+    { h: t.product, items: [[L.platform, `${os}#plattform`], [L.how, `${os}#ablauf`], [L.agents, `${os}#agenten`], [L.integrations, `${os}#integrationen`], [L.faq, `${os}#faq`]] },
     { h: t.legal, items: [[L.imprint, `/${locale}/impressum`], [L.privacy, `/${locale}/datenschutz`]] },
   ];
   const home = (h: string) => (h.startsWith("#") ? `/${locale}${h}` : h);

@@ -1,16 +1,16 @@
 import { ArrowRight, Search, Workflow, Server, LifeBuoy } from "lucide-react";
 import type { Dict, Locale } from "@/lib/i18n";
 import Reviews, { RatingBadge } from "./Reviews";
-import { SectionHead } from "./ui";
+import { SectionHead, AgentOrb } from "./ui";
 
 /**
- * Bausteine der Enterprise-Seite (Solvomind als KI-Agentur) und der Abschnitt
- * „Wer dahinter steht“ auf der Produktseite. Gleiche Klassen wie der Rest der Seite.
+ * Bausteine der Startseite (Solvomind, die KI-Agentur) und der Abschnitt
+ * „Wer dahinter steht“ auf der Produktseite /solvo-os. Gleiche Klassen wie der Rest der Seite.
  */
 
-type E = Dict["enterprise"];
+type E = Dict["agency"];
 
-export async function EnterpriseHero({ t, r, locale }: { t: E["hero"]; r: Dict["reviews"]; locale: Locale }) {
+export async function AgencyHero({ t, r, locale }: { t: E["hero"]; r: Dict["reviews"]; locale: Locale }) {
   return (
     <section className="relative isolate overflow-hidden bg-[radial-gradient(80%_70%_at_50%_30%,#121418_0%,#0b0c0e_70%)] pb-[104px] pt-[clamp(132px,20vh,200px)]">
       <div className="wrap text-center">
@@ -59,6 +59,29 @@ export function Services({ t }: { t: E["services"] }) {
   );
 }
 
+/** Startseite: das eigene Produkt Solvo OS mit den acht Agenten-Figuren und dem Weg zur Produktseite. */
+export function ProductTeaser({ t, locale }: { t: E["product"]; locale: Locale }) {
+  return (
+    <section id="solvo-os" className="sec pt-0">
+      <div className="wrap">
+        <div className="panel rv grid items-center gap-10 p-7 md:grid-cols-[1.15fr_1fr] md:p-12">
+          <div>
+            <span className="eyebrow">{t.eyebrow}</span>
+            <h2 className="mt-[18px] text-[clamp(1.8rem,1.1rem+1.8vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.04em]">{t.title}</h2>
+            <p className="mt-5 max-w-[520px] text-[17px] leading-[1.6] text-fg/80">{t.text}</p>
+            <a href={`/${locale}/solvo-os`} className="btn btn-light mt-8 inline-flex">
+              {t.cta} <ArrowRight size={15} />
+            </a>
+          </div>
+          <div className="grid grid-cols-4 justify-items-center gap-x-3 gap-y-5" aria-hidden>
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <AgentOrb key={i} i={i} size={68} />)}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Method({ t }: { t: E["method"] }) {
   const h3 = "rv mt-[18px] text-[clamp(2rem,1.2rem+2.2vw,3rem)] font-bold leading-[1.05] tracking-[-0.04em]";
   return (
@@ -97,7 +120,7 @@ export function ReviewsSection({ t, locale }: { t: Dict["reviews"]; locale: Loca
   );
 }
 
-/** Produktseite: wer hinter Solvo OS steht, mit Google-Bewertungen und Weg zur Enterprise-Seite. */
+/** Produktseite: wer hinter Solvo OS steht, mit Google-Bewertungen und Weg zur Startseite (Solvomind). */
 export function Origin({ t, r, locale }: { t: Dict["origin"]; r: Dict["reviews"]; locale: Locale }) {
   return (
     <section id="solvomind" className="sec sec-paper">
@@ -110,7 +133,7 @@ export function Origin({ t, r, locale }: { t: Dict["origin"]; r: Dict["reviews"]
               {t.text.map((p, k) => <p key={k} className="rv" style={{ ["--d" as string]: `${0.08 + k * 0.05}s` }}>{p}</p>)}
             </div>
             <div className="rv mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: ".2s" }}>
-              <a href={`/${locale}/enterprise`} className="btn btn-ghost">{t.cta} <ArrowRight size={15} /></a>
+              <a href={`/${locale}`} className="btn btn-ghost">{t.cta} <ArrowRight size={15} /></a>
               <RatingBadge t={r} locale={locale} />
             </div>
           </div>

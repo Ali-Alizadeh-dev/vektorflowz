@@ -10,9 +10,9 @@ import { COMPANY } from "@/lib/site";
  * `base` setzt ein Präfix vor die Anker-Links (z. B. "/de" auf Unterseiten),
  * damit „Plattform“ & Co. zurück auf die Startseite führen.
  * Logo ist immer die Firma Solvomind (Alis Wunsch 07.12.2026). `home`: wohin das Logo führt.
- * `t.switch` führt zur jeweils anderen Seite (Produkt ↔ Enterprise).
+ * `t.switch` (nur auf der Startseite und den Guides) führt zur Produktseite Solvo OS.
  */
-export default function Navbar({ t, locale, base = "", home, path = "" }: { t: Dict["nav"]; locale: Locale; base?: string; home?: string; path?: string }) {
+export default function Navbar({ t, locale, base = "", home, path = "" }: { t: Omit<Dict["nav"], "switch"> & { switch?: Dict["nav"]["switch"] }; locale: Locale; base?: string; home?: string; path?: string }) {
   const [open, setOpen] = useState(false);
   const link = (h: string) => (h.startsWith("#") ? `${base}${h}` : h);
   const [scrolled, setScrolled] = useState(false);
@@ -44,7 +44,7 @@ export default function Navbar({ t, locale, base = "", home, path = "" }: { t: D
           <LogoLockup small name={COMPANY} />
         </a>
 
-        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center whitespace-nowrap text-[14px] font-medium text-fg/70 lg:flex">
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center whitespace-nowrap text-[14px] font-medium text-fg/70 xl:flex">
           {t.links.map((l) => (
             <li key={l.href}>
               <a href={link(l.href)} className="inline-flex h-9 items-center rounded-full px-3.5 transition-colors hover:bg-white/[0.05] hover:text-fg">
@@ -55,12 +55,14 @@ export default function Navbar({ t, locale, base = "", home, path = "" }: { t: D
         </ul>
 
         <div className="flex items-center gap-1.5">
-          <a
-            href={t.switch.href}
-            className="hidden h-9 items-center rounded-full border border-line px-3.5 text-[13px] font-semibold text-fg/80 transition-colors hover:border-line-2 hover:text-fg md:inline-flex lg:hidden xl:inline-flex"
-          >
-            {t.switch.label}
-          </a>
+          {t.switch && (
+            <a
+              href={t.switch.href}
+              className="hidden h-9 items-center rounded-full border border-line px-3.5 text-[13px] font-semibold text-fg/80 transition-colors hover:border-line-2 hover:text-fg md:inline-flex"
+            >
+              {t.switch.label}
+            </a>
+          )}
           <a
             href={`/${other}${path}`}
             hrefLang={other}
@@ -78,7 +80,7 @@ export default function Navbar({ t, locale, base = "", home, path = "" }: { t: D
             aria-label={open ? t.close : t.menu}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-full text-fg transition-colors hover:bg-white/5 lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full text-fg transition-colors hover:bg-white/5 xl:hidden"
           >
             {open ? <X size={19} /> : <Menu size={19} />}
           </button>
@@ -89,7 +91,7 @@ export default function Navbar({ t, locale, base = "", home, path = "" }: { t: D
       <div
         // Geschlossen: komplett ausblenden. Ein unsichtbares Element mit
         // backdrop-blur würde in Chromium sonst die Seite darunter weichzeichnen.
-        className={`mx-auto mb-3 w-[min(100%-24px,1176px)] origin-top overflow-hidden rounded-[22px] border border-line-2 bg-[rgba(14,15,18,0.96)] lg:hidden ${
+        className={`mx-auto mb-3 w-[min(100%-24px,1176px)] origin-top overflow-hidden rounded-[22px] border border-line-2 bg-[rgba(14,15,18,0.96)] xl:hidden ${
           open ? "block backdrop-blur-xl animate-[tIn_.2s_var(--ease)_both]" : "hidden"
         }`}
       >
@@ -102,11 +104,13 @@ export default function Navbar({ t, locale, base = "", home, path = "" }: { t: D
             </li>
           ))}
           <li className="mx-4 my-2 h-px bg-line" />
-          <li>
-            <a href={t.switch.href} className="block rounded-xl px-4 py-3 text-[1.05rem] font-medium hover:bg-white/5">
-              {t.switch.label}
-            </a>
-          </li>
+          {t.switch && (
+            <li>
+              <a href={t.switch.href} className="block rounded-xl px-4 py-3 text-[1.05rem] font-medium hover:bg-white/5">
+                {t.switch.label}
+              </a>
+            </li>
+          )}
           <li>
             <a href={`/${other}${path}`} hrefLang={other} className="flex items-center justify-between rounded-xl px-4 py-3 text-[1.05rem] font-medium hover:bg-white/5">
               <span className="inline-flex items-center gap-3"><Globe size={17} aria-hidden /> {t.language}</span>

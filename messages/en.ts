@@ -4,24 +4,41 @@ import type { de } from "./de";
 /** English copy. Same structure as de.ts (enforced by the type below). */
 export const en: typeof de = {
   meta: {
-    title: `${PRODUCT}: an AI agent for every department | ${COMPANY}`,
-    description: `${PRODUCT} brings your company knowledge together and gives every department its own AI agent. Every answer comes with a source, nothing goes out without your approval. Made by ${COMPANY} in Hamburg.`,
+    title: `${COMPANY}: tailored AI solutions for businesses, based in Hamburg`,
+    description: `${COMPANY} from Hamburg builds tailored AI solutions for businesses that fit your workflows and systems. Plus our product ${PRODUCT}: an AI agent for every department.`,
     ogLocale: "en_US",
   },
 
+  productMeta: {
+    title: `${PRODUCT}: an AI agent for every department | ${COMPANY}`,
+    description: `${PRODUCT} brings your company knowledge together and gives every department its own AI agent. Every answer comes with a source, nothing goes out without your approval. Made by ${COMPANY} in Hamburg.`,
+  },
+
   nav: {
+    links: [
+      { href: "#leistungen", label: "Services" },
+      { href: "#ablauf", label: "Process" },
+      { href: "#kundenstimmen", label: "Reviews" },
+      { href: "#ueber-uns", label: "About" },
+      { href: "#faq", label: "FAQ" },
+    ],
+    cta: "Book an intro call",
+    switch: { href: "/en/solvo-os", label: PRODUCT },
+    menu: "Open menu",
+    close: "Close menu",
+    language: "Language",
+    skip: "Skip to content",
+  },
+
+  productNav: {
     links: [
       { href: "#plattform", label: "Platform" },
       { href: "#ablauf", label: "How it works" },
       { href: "#agenten", label: "Agents" },
       { href: "#integrationen", label: "Integrations" },
+      { href: "#faq", label: "FAQ" },
     ],
     cta: "Book a demo",
-    switch: { href: "/en/enterprise", label: "Enterprise" },
-    menu: "Open menu",
-    close: "Close menu",
-    language: "Language",
-    skip: "Skip to content",
   },
 
   depts: {
@@ -296,7 +313,7 @@ export const en: typeof de = {
       items: [
         ["A direct line", "You always talk to the person building your project. By phone, email or video."],
         ["On your systems", "We build on the tools you already use instead of starting from scratch."],
-        ["A person approves", "Automation handles the routine. Someone on your team always confirms the decisions that matter."],
+        ["A person approves", "AI handles the routine. Someone on your team always confirms the decisions that matter."],
         ["Success defined up front", "Before we start, we agree together on how success is measured."],
       ],
       cta: "Book an intro call",
@@ -322,7 +339,7 @@ export const en: typeof de = {
       ["Which AI does it use?", `You decide. ${PRODUCT} works with Claude, GPT, Gemini, Mistral and other providers, including open models on your own server. For each agent you pick a model and up to three fallbacks.`],
       ["What can the agents do without me?", "Read, search and write drafts. Anything that changes something or leaves your business, such as an email, a post or a CRM entry, waits for your approval first. Scheduled jobs always ask."],
       ["How do I keep costs under control?", "Every answer shows what it cost, in euros. You set a monthly budget for the whole company and for individual agents. Once it is used up, the agents stop."],
-      ["What happens to our data?", "Your data is never used to train AI models. Every company has its own company knowledge, kept separate. If you want everything in-house, run Solvo OS on your own server with Solvomind Enterprise."],
+      ["What happens to our data?", "Your data is never used to train AI models. Every company has its own company knowledge, kept separate. If you want everything in-house, run Solvo OS on your own server. We set that up for you."],
       ["Do we need technical knowledge?", `No. You create agents and jobs in the chat, in plain sentences. If you would like help with setup, ${COMPANY} takes care of it.`],
     ],
     more: "More questions?",
@@ -348,10 +365,10 @@ export const en: typeof de = {
     eyebrow: "Who is behind it",
     title: `${PRODUCT} is made by ${COMPANY}.`,
     text: [
-      `${COMPANY} is an AI agency from Hamburg. We set up AI automations for companies, for example for email, customer enquiries, scheduling and outreach. We use ${PRODUCT} ourselves every day, in marketing, sales and accounting.`,
-      `Want to run ${PRODUCT} on your own server with your own AI, or need something built for you? That is what ${COMPANY} Enterprise is for.`,
+      `${COMPANY} is an AI agency from Hamburg that builds tailored AI solutions for businesses. ${PRODUCT} is our own product, and we use it every day in marketing, sales and accounting.`,
+      `Need something built for you, or want to run ${PRODUCT} on your own server? Talk to us.`,
     ],
-    cta: `Go to ${COMPANY} Enterprise`,
+    cta: `More about ${COMPANY}`,
   },
 
   reviews: {
@@ -366,27 +383,12 @@ export const en: typeof de = {
     close: "”",
   },
 
-  enterprise: {
-    meta: {
-      title: `${COMPANY} Enterprise: AI agency for companies, based in Hamburg`,
-      description: `${COMPANY} maps your workflows and builds AI agents and automations that work with your systems. If you like, ${PRODUCT} runs on your own server with your own AI.`,
-    },
-    nav: {
-      links: [
-        { href: "#leistungen", label: "Services" },
-        { href: "#ablauf", label: "Process" },
-        { href: "#kundenstimmen", label: "Reviews" },
-        { href: "#ueber-uns", label: "About" },
-        { href: "#faq", label: "FAQ" },
-      ],
-      cta: "Book an intro call",
-      switch: { href: "/en", label: PRODUCT },
-    },
+  agency: {
     hero: {
-      eyebrow: `${COMPANY} Enterprise`,
-      titleA: "AI that fits the way you work.",
-      titleB: "Planned and built with your team.",
-      sub: `${COMPANY} is an AI agency from Hamburg. We look at where your company loses time and build AI agents and automations that work with the systems you already have.`,
+      eyebrow: "AI agency from Hamburg",
+      titleA: "Tailored AI solutions",
+      titleB: "for your business.",
+      sub: "We look at where your company loses time and build the AI solution that fits your workflows and systems. From the first analysis to day-to-day operation.",
       cta: "Free intro call",
       cta2: "See services",
     },
@@ -396,10 +398,16 @@ export const en: typeof de = {
       sub: "From the first analysis to day-to-day operation, with one person you can call.",
       items: [
         ["Process analysis", "We go through your workflows department by department and show you where AI really saves time, and where it does not pay off.", "Workflows · Systems · Priorities"],
-        ["Custom agents and automations", "We build around the tools you already use, so your team does not have to learn anything new to benefit.", "Email · Customer enquiries · Scheduling · Outreach"],
+        ["Tailored AI solutions", "We build around the tools you already use, so your team does not have to learn anything new to benefit.", "Email · Customer enquiries · Scheduling · Outreach"],
         [`${PRODUCT} on your server`, `${PRODUCT} runs on your own infrastructure with the AI you choose, including open models without any cloud. Your data stays in the building.`, "Own server · Own AI · Own company knowledge"],
         ["Rollout and support", "We set everything up, show your team how to work with it, and stay reachable when new tasks come along.", "Setup · Training · Ongoing development"],
       ],
+    },
+    product: {
+      eyebrow: "Our product",
+      title: `${PRODUCT}: an AI agent for every department.`,
+      text: `${PRODUCT} brings your company knowledge together and gives every department its own AI agent. It works in your apps and runs recurring jobs on a schedule. Anything that leaves the company needs your approval first.`,
+      cta: `See ${PRODUCT}`,
     },
     method: {
       eyebrow: "Process",
@@ -416,7 +424,7 @@ export const en: typeof de = {
       eyebrow: "FAQ",
       title: "Questions, answered.",
       items: [
-        [`How is this different from ${PRODUCT}?`, `${PRODUCT} is our product, which you set up and use yourself. With ${COMPANY} Enterprise we build for you: custom automations, connections to your systems, or ${PRODUCT} on your own server.`],
+        [`How is this different from ${PRODUCT}?`, `${PRODUCT} is our product, which you set up and use yourself. As an agency we build tailored AI solutions for you: connections to your systems, your own AI agents, or ${PRODUCT} on your own server.`],
         ["How long does it take?", "That depends on the scope. In the free intro call we look at what you have in mind and then tell you how long it will realistically take."],
         ["Does it work with our software?", "In most cases, yes. We connect CRM, calendars, accounting, phone systems and internal databases. If a connector is missing, we build it."],
         ["Do we need technical knowledge?", "No. We handle design, development and setup. You know how you work, we take care of the rest."],
@@ -446,14 +454,14 @@ export const en: typeof de = {
   },
 
   footer: {
-    claim: `${PRODUCT}: company knowledge and an AI agent for every department. Made by ${COMPANY}, the AI agency from Hamburg.`,
+    claim: `${COMPANY} builds tailored AI solutions for businesses. Our product ${PRODUCT} gives every department its own AI agent.`,
     product: PRODUCT,
     company: COMPANY,
     legal: "Legal",
     follow: "Follow",
     links: {
       platform: "Platform", how: "How it works", integrations: "Integrations", agents: "Agents",
-      enterprise: "Enterprise services", about: "About us", faq: "FAQ", contact: "Contact", imprint: "Legal notice", privacy: "Privacy",
+      services: "Services", about: "About us", faq: "FAQ", contact: "Contact", imprint: "Legal notice", privacy: "Privacy",
       guide: "Guides (German)",
     },
     rights: "All rights reserved.",

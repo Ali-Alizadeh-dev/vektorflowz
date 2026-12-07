@@ -1,7 +1,7 @@
 /**
  * Zentrale Angaben der Seite. Produkt- und Firmenname stehen NUR hier – wer sie
  * ändern will, ändert diese eine Zeile.
- * Solvo OS = das Produkt (SaaS, Startseite). Solvomind = die Firma (KI-Agentur, Seite /enterprise).
+ * Solvomind = die Firma, KI-Agentur (Startseite). Solvo OS = das Produkt (Seite /solvo-os).
  */
 export const PRODUCT = "Solvo OS";
 export const COMPANY = "Solvomind";

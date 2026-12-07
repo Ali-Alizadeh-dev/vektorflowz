@@ -9,25 +9,42 @@ import { COMPANY, PRODUCT } from "@/lib/site";
  */
 export const de = {
   meta: {
-    title: `${PRODUCT}: ein KI-Agent für jede Abteilung | ${COMPANY}`,
-    description: `${PRODUCT} bündelt Ihr Firmenwissen und gibt jeder Abteilung einen eigenen KI-Agenten. Jede Antwort mit Quelle, jeder Versand mit Ihrer Freigabe. Ein Produkt von ${COMPANY} aus Hamburg.`,
+    title: `${COMPANY}: maßgeschneiderte KI-Lösungen für Unternehmen aus Hamburg`,
+    description: `${COMPANY} aus Hamburg entwickelt maßgeschneiderte KI-Lösungen für Unternehmen, passend zu Ihren Abläufen und Systemen. Dazu kommt unser Produkt ${PRODUCT}: ein KI-Agent für jede Abteilung.`,
     ogLocale: "de_DE",
   },
 
+  productMeta: {
+    title: `${PRODUCT}: ein KI-Agent für jede Abteilung | ${COMPANY}`,
+    description: `${PRODUCT} bündelt Ihr Firmenwissen und gibt jeder Abteilung einen eigenen KI-Agenten. Jede Antwort mit Quelle, jeder Versand mit Ihrer Freigabe. Ein Produkt von ${COMPANY} aus Hamburg.`,
+  },
+
   nav: {
+    links: [
+      { href: "#leistungen", label: "Leistungen" },
+      { href: "#ablauf", label: "Ablauf" },
+      { href: "#kundenstimmen", label: "Kundenstimmen" },
+      { href: "#ueber-uns", label: "Über uns" },
+      { href: "/de/guides", label: "Guides" },
+    ],
+    cta: "Erstgespräch buchen",
+    switch: { href: "/de/solvo-os", label: PRODUCT },
+    menu: "Menü öffnen",
+    close: "Menü schließen",
+    language: "Sprache",
+    skip: "Zum Inhalt springen",
+  },
+
+  // Navigation auf der Produktseite /solvo-os: kein Umschalter, das Logo führt zurück zur Startseite
+  productNav: {
     links: [
       { href: "#plattform", label: "Plattform" },
       { href: "#ablauf", label: "So funktioniert's" },
       { href: "#agenten", label: "Agenten" },
       { href: "#integrationen", label: "Integrationen" },
-      { href: "/de/guides", label: "Guides" },
+      { href: "#faq", label: "FAQ" },
     ],
     cta: "Demo buchen",
-    switch: { href: "/de/enterprise", label: "Enterprise" },
-    menu: "Menü öffnen",
-    close: "Menü schließen",
-    language: "Sprache",
-    skip: "Zum Inhalt springen",
   },
 
   depts: {
@@ -302,7 +319,7 @@ export const de = {
       items: [
         ["Direkter Draht", "Sie sprechen immer mit der Person, die Ihr Projekt umsetzt. Per Telefon, E-Mail oder Video."],
         ["Auf Ihren Systemen", "Wir bauen auf den Tools auf, die Sie schon nutzen, statt alles neu aufzusetzen."],
-        ["Ein Mensch gibt frei", "Die Automatisierung übernimmt die Routine. Wichtige Entscheidungen bestätigt immer jemand aus Ihrem Team."],
+        ["Ein Mensch gibt frei", "Die KI übernimmt die Routine. Wichtige Entscheidungen bestätigt immer jemand aus Ihrem Team."],
         ["Erfolg vorher festgelegt", "Vor Projektbeginn legen wir gemeinsam fest, woran wir den Erfolg messen."],
       ],
       cta: "Erstgespräch buchen",
@@ -328,7 +345,7 @@ export const de = {
       ["Welche KI steckt dahinter?", `Das entscheiden Sie. ${PRODUCT} arbeitet mit Claude, GPT, Gemini, Mistral und weiteren Anbietern, auch mit offenen Modellen auf Ihrem eigenen Server. Pro Agent wählen Sie ein Modell und bis zu drei Ersatzmodelle.`],
       ["Was dürfen die Agenten ohne mich?", "Lesen, suchen und Entwürfe schreiben. Alles, was etwas verändert oder Ihr Haus verlässt, etwa eine E-Mail, ein Beitrag oder ein Eintrag im CRM, legt der Agent Ihnen vorher zur Freigabe vor. Jobs mit Zeitplan fragen immer."],
       ["Wie behalte ich die Kosten im Griff?", "Unter jeder Antwort steht, was sie gekostet hat, in Euro. Für das ganze Unternehmen und für einzelne Agenten legen Sie ein Monatsbudget fest. Ist es aufgebraucht, halten die Agenten an."],
-      ["Was passiert mit unseren Daten?", "Ihre Daten werden nie zum Training von KI-Modellen verwendet. Jedes Unternehmen hat sein eigenes, getrenntes Firmenwissen. Wer alles im Haus behalten will, betreibt Solvo OS mit Solvomind Enterprise auf dem eigenen Server."],
+      ["Was passiert mit unseren Daten?", "Ihre Daten werden nie zum Training von KI-Modellen verwendet. Jedes Unternehmen hat sein eigenes, getrenntes Firmenwissen. Wer alles im Haus behalten will, betreibt Solvo OS auf dem eigenen Server. Das richten wir als Agentur für Sie ein."],
       ["Brauchen wir technisches Vorwissen?", `Nein. Agenten und Jobs legen Sie im Chat an, in ganz normalen Sätzen. Wenn Sie bei der Einrichtung Hilfe möchten, übernimmt ${COMPANY} das für Sie.`],
     ],
     more: "Noch Fragen?",
@@ -354,10 +371,10 @@ export const de = {
     eyebrow: "Wer dahinter steht",
     title: `${PRODUCT} kommt von ${COMPANY}.`,
     text: [
-      `${COMPANY} ist eine KI-Agentur aus Hamburg. Wir richten für Unternehmen KI-Automatisierungen ein, zum Beispiel für E-Mails, Kundenanfragen, Termine und Akquise. ${PRODUCT} setzen wir selbst jeden Tag ein, in Marketing, Vertrieb und Buchhaltung.`,
-      `Sie möchten ${PRODUCT} auf Ihrem eigenen Server und mit Ihrer eigenen KI betreiben oder brauchen eine Lösung nach Maß? Dafür gibt es ${COMPANY} Enterprise.`,
+      `${COMPANY} ist eine KI-Agentur aus Hamburg und entwickelt maßgeschneiderte KI-Lösungen für Unternehmen. ${PRODUCT} ist unser eigenes Produkt. Wir setzen es selbst jeden Tag ein, in Marketing, Vertrieb und Buchhaltung.`,
+      `Sie brauchen eine Lösung nach Maß oder möchten ${PRODUCT} auf Ihrem eigenen Server betreiben? Sprechen Sie mit uns.`,
     ],
-    cta: `Zu ${COMPANY} Enterprise`,
+    cta: `Mehr über ${COMPANY}`,
   },
 
   reviews: {
@@ -372,27 +389,12 @@ export const de = {
     close: "“",
   },
 
-  enterprise: {
-    meta: {
-      title: `${COMPANY} Enterprise: KI-Agentur für Unternehmen aus Hamburg`,
-      description: `${COMPANY} analysiert Ihre Abläufe und baut KI-Agenten und Automatisierungen, die mit Ihren Systemen arbeiten. Auf Wunsch läuft ${PRODUCT} auf Ihrem eigenen Server mit Ihrer KI.`,
-    },
-    nav: {
-      links: [
-        { href: "#leistungen", label: "Leistungen" },
-        { href: "#ablauf", label: "Ablauf" },
-        { href: "#kundenstimmen", label: "Kundenstimmen" },
-        { href: "#ueber-uns", label: "Über uns" },
-        { href: "#faq", label: "FAQ" },
-      ],
-      cta: "Erstgespräch buchen",
-      switch: { href: "/de", label: PRODUCT },
-    },
+  agency: {
     hero: {
-      eyebrow: `${COMPANY} Enterprise`,
-      titleA: "KI, die in Ihre Abläufe passt.",
-      titleB: "Geplant und gebaut mit Ihrem Team.",
-      sub: `${COMPANY} ist eine KI-Agentur aus Hamburg. Wir schauen uns an, wo in Ihrem Unternehmen Zeit verloren geht, und bauen KI-Agenten und Automatisierungen, die mit Ihren vorhandenen Systemen arbeiten.`,
+      eyebrow: "KI-Agentur aus Hamburg",
+      titleA: "Maßgeschneiderte KI-Lösungen",
+      titleB: "für Ihr Unternehmen.",
+      sub: "Wir schauen uns an, wo in Ihrem Unternehmen Zeit verloren geht, und entwickeln die KI-Lösung, die zu Ihren Abläufen und Systemen passt. Von der ersten Analyse bis zum laufenden Betrieb.",
       cta: "Kostenloses Erstgespräch",
       cta2: "Leistungen ansehen",
     },
@@ -402,10 +404,16 @@ export const de = {
       sub: "Von der ersten Analyse bis zum laufenden Betrieb, mit einem festen Ansprechpartner.",
       items: [
         ["Prozess-Analyse", "Wir gehen Ihre Abläufe Abteilung für Abteilung durch und zeigen Ihnen, wo KI wirklich Zeit spart und wo sie sich nicht lohnt.", "Abläufe · Systeme · Prioritäten"],
-        ["Agenten und Automatisierungen nach Maß", "Wir bauen die Lösung um die Tools herum, die Sie schon nutzen. Ihr Team muss nichts Neues lernen, um davon zu profitieren.", "E-Mail · Kundenanfragen · Termine · Akquise"],
+        ["KI-Lösungen nach Maß", "Wir entwickeln die Lösung um die Tools herum, die Sie schon nutzen. Ihr Team muss nichts Neues lernen, um davon zu profitieren.", "E-Mail · Kundenanfragen · Termine · Akquise"],
         [`${PRODUCT} auf Ihrem Server`, `${PRODUCT} läuft auf Ihrer eigenen Infrastruktur und mit der KI, die Sie wählen, auch mit offenen Modellen ohne Cloud. Ihre Daten verlassen das Haus nicht.`, "Eigener Server · Eigene KI · Eigenes Firmenwissen"],
         ["Einführung und Betreuung", "Wir richten alles ein, zeigen Ihrem Team, wie es damit arbeitet, und bleiben ansprechbar, wenn neue Aufgaben dazukommen.", "Einrichtung · Schulung · Weiterentwicklung"],
       ],
+    },
+    product: {
+      eyebrow: "Unser Produkt",
+      title: `${PRODUCT}: ein KI-Agent für jede Abteilung.`,
+      text: `${PRODUCT} bündelt Ihr Firmenwissen und gibt jeder Abteilung einen eigenen KI-Agenten. Er arbeitet in Ihren Apps und erledigt wiederkehrende Jobs nach Zeitplan. Was Ihr Haus verlassen soll, geben Sie vorher frei.`,
+      cta: `${PRODUCT} ansehen`,
     },
     method: {
       eyebrow: "Ablauf",
@@ -422,7 +430,7 @@ export const de = {
       eyebrow: "FAQ",
       title: "Häufige Fragen.",
       items: [
-        [`Was ist der Unterschied zu ${PRODUCT}?`, `${PRODUCT} ist unser Produkt, das Sie selbst einrichten und nutzen. Mit ${COMPANY} Enterprise bauen wir für Sie: eigene Automatisierungen, Anbindungen an Ihre Systeme oder ${PRODUCT} auf Ihrem eigenen Server.`],
+        [`Was ist der Unterschied zu ${PRODUCT}?`, `${PRODUCT} ist unser Produkt, das Sie selbst einrichten und nutzen. Als Agentur entwickeln wir für Sie maßgeschneiderte KI-Lösungen: Anbindungen an Ihre Systeme, eigene KI-Agenten oder ${PRODUCT} auf Ihrem eigenen Server.`],
         ["Wie lange dauert die Umsetzung?", "Das hängt vom Umfang ab. Im kostenlosen Erstgespräch schauen wir uns Ihr Vorhaben an und sagen Ihnen danach, wie lange es realistisch dauert."],
         ["Funktioniert das mit unserer Software?", "In den meisten Fällen ja. Wir binden CRM, Kalender, Buchhaltung, Telefonanlagen und interne Datenbanken an. Fehlt eine Anbindung, bauen wir sie."],
         ["Brauchen wir technisches Vorwissen?", "Nein. Konzeption, Entwicklung und Einrichtung übernehmen wir. Sie kennen Ihre Abläufe, um den Rest kümmern wir uns."],
@@ -452,14 +460,14 @@ export const de = {
   },
 
   footer: {
-    claim: `${PRODUCT}: Firmenwissen und ein KI-Agent für jede Abteilung. Ein Produkt von ${COMPANY}, der KI-Agentur aus Hamburg.`,
+    claim: `${COMPANY} entwickelt maßgeschneiderte KI-Lösungen für Unternehmen. Unser Produkt ${PRODUCT} gibt jeder Abteilung einen eigenen KI-Agenten.`,
     product: PRODUCT,
     company: COMPANY,
     legal: "Rechtliches",
     follow: "Folgen",
     links: {
       platform: "Plattform", how: "So funktioniert's", integrations: "Integrationen", agents: "Agenten",
-      enterprise: "Enterprise-Beratung", about: "Über uns", faq: "FAQ", contact: "Kontakt", imprint: "Impressum", privacy: "Datenschutz",
+      services: "Leistungen", about: "Über uns", faq: "FAQ", contact: "Kontakt", imprint: "Impressum", privacy: "Datenschutz",
       guide: "Guides",
     },
     rights: "Alle Rechte vorbehalten.",
