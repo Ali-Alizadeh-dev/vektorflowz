@@ -1,12 +1,11 @@
-import { PRODUCT } from "@/lib/site";
+import { COMPANY, PRODUCT } from "@/lib/site";
 import type { de } from "./de";
 
 /** English copy. Same structure as de.ts (enforced by the type below). */
 export const en: typeof de = {
   meta: {
-    title: `solvomind | ${PRODUCT}: AI agents for your entire company`,
-    description:
-      "Company knowledge, tools and teams in one place, with its own AI agent for every department. Built with you and GDPR-compliant. Book a free intro call.",
+    title: `${PRODUCT}: an AI agent for every department | ${COMPANY}`,
+    description: `${PRODUCT} brings your company knowledge together and gives every department its own AI agent. Every answer comes with a source, nothing goes out without your approval. Made by ${COMPANY} in Hamburg.`,
     ogLocale: "en_US",
   },
 
@@ -17,7 +16,8 @@ export const en: typeof de = {
       { href: "#agenten", label: "Agents" },
       { href: "#integrationen", label: "Integrations" },
     ],
-    cta: "Book a call",
+    cta: "Book a demo",
+    switch: { href: "/en/enterprise", label: "Enterprise" },
     menu: "Open menu",
     close: "Close menu",
     language: "Language",
@@ -38,8 +38,8 @@ export const en: typeof de = {
   hero: {
     titleA: "Your company keeps working.",
     titleB: "Even after your team clocks out.",
-    sub: `${PRODUCT} gives your company its own AI brain: knowledge, tools and workflows in one place. Every department gets agents that take on exactly the jobs you want them to. And because the system remembers what gets done, it knows your company better every week.`,
-    cta: "Free intro call",
+    sub: `${PRODUCT} gives every department its own AI agent. It knows your company, works inside your apps and runs recurring jobs on a schedule. Anything that leaves your business waits for your approval first.`,
+    cta: "Book a demo",
     cta2: "How it works",
     try: "Try:",
     placeholder: "Ask your company …",
@@ -88,12 +88,12 @@ export const en: typeof de = {
 
   how: {
     eyebrow: "How it works",
-    title: "Connect. Map. Put it to work.",
-    connectLabel: "One-click connect",
+    title: "Connect. Set the jobs. Let it run.",
+    connectLabel: "Connect your apps",
     connect: "Connect",
     connected: "Connected",
-    auditLabel: "Process mapping",
-    audited: "{n} of 8 mapped",
+    auditLabel: "Setting up departments",
+    audited: "{n} of 8 set up",
     workLabel: "Agents at work",
     status: { queued: "Queued", working: "Working", done: "Done" },
     workRows: [
@@ -102,9 +102,9 @@ export const en: typeof de = {
       { dept: "service", job: "Answer tickets", result: "18 replies drafted" },
     ],
     steps: [
-      { title: "Connect your tools", text: "Email, files, CRM and accounting get connected. From day one, your shared company knowledge starts to grow." },
-      { title: "Map your processes", text: "Together we go department by department and find the jobs where AI saves the most time." },
-      { title: "Put agents to work", text: "Your agents take over repeat work. You still approve the steps that matter." },
+      { title: "Connect your apps", text: "Connect your inbox, files, CRM and accounting in a few clicks. Your documents, emails and website become the company knowledge every agent works from." },
+      { title: "Set the jobs", text: "Tell an agent in the chat what it should take care of. That becomes a job that runs on a schedule or whenever a new email or file arrives." },
+      { title: "Let the agents work", text: "The agents do their jobs and show you anything that is about to go out. You approve, edit or reject it." },
     ],
   },
 
@@ -113,7 +113,7 @@ export const en: typeof de = {
     title: "Knows your company.\nDoes the work.",
     answers: {
       title: "Answers with sources.",
-      text: "Ask anything about your business. Every answer links back to the file, email or record it came from.",
+      text: "Ask anything about your business. Under every answer you see the file, email or record it came from.",
       q: "What payment terms did we agree with Becker & Sons?",
       steps: [["googledrive", "Searched Google Drive", "14 files"], ["gmail", "Read the renewal thread", "6 emails"], ["datev", "Checked invoices in DATEV", "2 records"]],
       answered: "Answered from 3 sources",
@@ -123,65 +123,65 @@ export const en: typeof de = {
     },
     agents: {
       title: "An agent for every department.",
-      text: "Eight agents, one per department, each running the skills for its jobs.",
+      text: "Each agent has its own tone, rules and department knowledge. A central agent keeps the overview and hands tasks to the right one.",
       running: "Running",
-      skills: "skills",
+      skills: "jobs",
       counts: [18, 14, 16, 15, 17, 12, 10, 11],
     },
     models: {
-      title: "Your choice of model.",
-      text: "Claude, GPT, Gemini or Mistral: pick the model you trust for each job. Hosted in Europe or on your own hardware if you prefer.",
-      label: "Model for this skill",
-      more: "+ more models",
+      title: "The right model for every agent.",
+      text: "Each agent gets the model that suits its work, plus up to three fallback models. If one provider goes down, the agent carries on with the next.",
+      label: "Model for the finance agent",
+      more: "+ up to 3 fallback models",
       runs: "Runs this month",
       runsCount: "1,284",
     },
     spend: {
       title: "Full cost control.",
-      text: "Set a monthly budget and see what every department spends.",
+      text: "Set a monthly budget and see in euros what each department spends. Once the budget is used up, the agents stop.",
       of: "of €600 this month",
       pause: "Pause at limit",
     },
     skills: {
-      title: "Skills on a tree.",
-      text: "Every job is a skill. Pick one from the library, or describe a new one in plain words.",
-      tag: "Sales · New skill",
-      name: "Follow up after every meeting",
-      rows: [["WHEN", "A client meeting ends"], ["DO", "Draft the follow-up from the notes"], ["THEN", "Send it to Slack for approval"]],
+      title: "Jobs in your own words.",
+      text: "Describe in the chat what needs doing. The agent turns it into a job and asks when it should run.",
+      tag: "Sales · New job",
+      name: "Due follow-ups",
+      rows: [["WHEN", "Every weekday at 8 am"], ["DO", "Check open contacts, draft follow-up emails"], ["THEN", "Put each email up for approval"]],
     },
-    dashboards: {
-      title: "Dashboards that stay live.",
-      text: "Ask for a view of your numbers, then keep it. It updates as your tools do.",
-      live: "Live",
-      k1: { label: "Unbilled work", note: "12 invoices ready to send" },
-      k2: { label: "Cash in, 30 days", note: "from DATEV and Stripe" },
+    briefing: {
+      title: "A daily briefing for everyone.",
+      text: "Every morning each person sees what the agents finished, what is waiting for approval, and which meetings and emails are coming up. It can also arrive by email.",
+      from: "Daily briefing",
+      time: "Tue, 7:30",
+      hello: "Good morning, Sam.",
+      rows: [["Approvals waiting for you", "3"], ["Runs finished overnight", "12"], ["Meetings today", "2"], ["Important emails", "5"], ["Yesterday's meeting summarised", "1"]],
     },
     private: {
-      title: "Private connections.",
-      text: "Connect your own inbox, calendar or drive. What the agent reads there stays visible to you alone.",
-      connecting: "Connecting …",
-      only: "Only you",
-      team: "Whole team",
-      rows: [["gmail", "sam@yourcompany.com", "only"], ["outlook", "Inbox and calendar", "only"], ["onedrive", "Your files", "only"], ["sharepoint", "Company sites", "team"], ["teams", "Public channels", "team"]],
+      title: "Every app for the right people only.",
+      text: "For each app you decide who may use it: everyone, admins only or specific departments. Private chats are visible only to the person who started them.",
+      connecting: "Setting up …",
+      rows: [["gmail", "info@yourcompany.com", "Everyone", "all"], ["hubspot", "CRM", "Sales", "lock"], ["datev", "Accounting", "Finance", "lock"], ["stripe", "Payments", "Admins only", "lock"], ["linkedin", "Company page", "Marketing", "lock"]],
     },
-    mcp: {
-      title: "Use it inside Claude or ChatGPT.",
-      text: "Connected over MCP, your entire company knowledge is right inside the assistant you already use.",
-      connected: "Connected via MCP",
-      q: "What did Sales close this week?",
-      searching: "Searching your company",
-      a: "Two deals closed: Müller GmbH phase two at €48,600 and Studio Lumen at €12,400. Both are marked won in HubSpot.",
-      chips: [["hubspot", "HubSpot · Closed won"], ["gmail", "Gmail · 2 threads"]],
-      reply: "Reply in your assistant",
+    providers: {
+      title: "Any AI provider. Local AI too.",
+      text: "Claude, GPT, Gemini, Mistral or an open model on your own server: you are not tied to any provider. With local AI, your data never leaves the building.",
+      cloud: "Cloud providers",
+      local: "Your server",
+      cloudRows: [["claude", "Anthropic"], ["openai", "OpenAI"], ["gemini", "Google"], ["mistral", "Mistral AI"]],
+      localRows: ["Llama", "Qwen", "Gemma", "Mistral"],
+      localSub: "Open model, runs on your hardware",
+      cloudNote: "Switch provider per agent",
+      localNote: "No data leaves the building",
     },
   },
 
   team: {
     eyebrow: "Agents",
     title: "Meet your team.",
-    sub: "A typical team, one agent per department. Yours grows with your company. Pick a department, then a job, and watch it run.",
+    sub: "One agent per department, each with its own jobs. Pick a department and a job, then watch the agent work.",
     startWith: "Start with",
-    teamsOnTree: "Teams on the tree",
+    jobsToRun: "Jobs to run",
     worksWith: "Works with",
     used: "Used",
     working: "Working …",
@@ -190,7 +190,7 @@ export const en: typeof de = {
     user: "SL",
     depts: {
       sales: {
-        teams: [["Targeting", 4], ["Research", 5], ["Outreach", 4], ["Follow-up", 3]],
+        more: ["Turn enquiries into leads", "Chase open quotes", "Keep the CRM up to date", "Summarise call notes"],
         tools: ["hubspot", "linkedin", "gmail", "googlesheets"],
         jobs: [
           { title: "Build a target account list", prompt: "Find trade businesses in Hamburg with 20 to 80 staff.", steps: [["linkedin", "Searched LinkedIn and company records", "214 firms"], ["hubspot", "Matched against your ideal customer", "48 matches"]], a: "48 businesses fit your ideal customer [1], and 31 have a named decision maker [2].", result: "Target list ready", lines: ["48 accounts, 31 with a contact", "Saved to HubSpot · Q4 targets"] },
@@ -199,7 +199,7 @@ export const en: typeof de = {
         ],
       },
       marketing: {
-        teams: [["Content", 5], ["Social", 4], ["Newsletter", 3], ["SEO", 2]],
+        more: ["Write a LinkedIn post", "Collect customer quotes", "Check website copy", "Find post topics"],
         tools: ["linkedin", "mailchimp", "googleanalytics", "meta"],
         jobs: [
           { title: "Plan the week's posts", prompt: "Plan five LinkedIn posts about our new case study.", steps: [["googledrive", "Read the case study and client quotes", "3 documents"], ["linkedin", "Found the best posting times", "90 days"]], a: "Five posts with different hooks are drafted [1], scheduled for your highest-reach times [2].", result: "5 posts scheduled", lines: ["Mon to Fri, 8:30 am", "Waiting for your approval"] },
@@ -208,7 +208,7 @@ export const en: typeof de = {
         ],
       },
       service: {
-        teams: [["Enquiries", 5], ["Tickets", 4], ["Knowledge", 3], ["Reviews", 2]],
+        more: ["Pre-sort emails", "Schedule call-backs", "Keep the FAQ current", "Escalate complaints"],
         tools: ["zendesk", "gmail", "whatsapp", "notion"],
         jobs: [
           { title: "Answer new tickets", prompt: "Answer the tickets that came in overnight.", steps: [["zendesk", "Read new tickets", "23 tickets"], ["notion", "Found matching answers", "18 matches"]], a: "18 tickets have a ready reply from your knowledge base [1]. Five need a person and are assigned to the team [2].", result: "18 replies drafted", lines: ["5 tickets handed to the team", "Avg. response time: 4 minutes"] },
@@ -217,7 +217,7 @@ export const en: typeof de = {
         ],
       },
       operations: {
-        teams: [["Projects", 4], ["Scheduling", 4], ["Materials", 3], ["Quality", 4]],
+        more: ["Coordinate appointments", "Reorder materials", "Share meeting notes", "Track deadlines"],
         tools: ["asana", "googlecalendar", "slack", "googlesheets"],
         jobs: [
           { title: "Set up a new project", prompt: "Set up the project for Müller GmbH.", steps: [["asana", "Applied the project template", "12 tasks"], ["googlecalendar", "Booked the kickoff", "Tue, 10 am"]], a: "The project is set up with every task and owner [1]. The kickoff is in everyone's calendar [2].", result: "Project ready", lines: ["12 tasks assigned", "Kickoff: Tuesday, 10 am"] },
@@ -226,7 +226,7 @@ export const en: typeof de = {
         ],
       },
       finance: {
-        teams: [["Money in", 4], ["Reporting", 3], ["Books", 4], ["Cash", 2]],
+        more: ["Check incoming payments", "Match receipts", "Create invoices", "Plan cash flow"],
         tools: ["datev", "stripe", "gmail", "googlesheets"],
         jobs: [
           { title: "Chase overdue invoices", prompt: "Chase every invoice that's more than 30 days overdue.", steps: [["datev", "Checked open items in DATEV", "14 invoices"], ["gmail", "Read past reminders", "6 threads"]], a: "Six invoices are more than 30 days overdue, €21,300 in total [1]. Reminders are drafted in your tone and send from your own inbox [2].", result: "6 reminders drafted", lines: ["€21,300 outstanding", "Sent from your own inbox"] },
@@ -235,7 +235,7 @@ export const en: typeof de = {
         ],
       },
       admin: {
-        teams: [["Documents", 4], ["Contracts", 3], ["Deadlines", 3], ["Mail", 2]],
+        more: ["File contracts", "Send deadline reminders", "Fill in forms", "Route incoming mail"],
         tools: ["googledrive", "docusign", "outlook", "notion"],
         jobs: [
           { title: "Sort incoming mail", prompt: "Sort today's scanned mail.", steps: [["googledrive", "Read and recognised scans", "27 documents"], ["outlook", "Routed to the right people", "6 people"]], a: "All 27 documents are recognised and filed [1]. Two letters have a deadline and sit at the top of your list [2].", result: "Mail routed", lines: ["2 deadlines flagged", "Filed in your folder structure"] },
@@ -244,7 +244,7 @@ export const en: typeof de = {
         ],
       },
       people: {
-        teams: [["Hiring", 3], ["Onboarding", 3], ["Leave", 2], ["Knowledge", 2]],
+        more: ["Write job ads", "Reply to applicants", "Record leave", "Draft references"],
         tools: ["personio", "gmail", "googlecalendar", "notion"],
         jobs: [
           { title: "Pre-screen applications", prompt: "Pre-screen applications for the project lead role.", steps: [["personio", "Read applications", "37 applications"], ["notion", "Compared with the role profile", "1 profile"]], a: "Nine applicants meet every must-have [1]. Each has a short summary with strengths and open questions [2].", result: "9 candidates suggested", lines: ["Summaries in Personio", "The decision stays with you"] },
@@ -253,7 +253,7 @@ export const en: typeof de = {
         ],
       },
       insights: {
-        teams: [["Metrics", 3], ["Reports", 3], ["Market", 3], ["Competitors", 2]],
+        more: ["Report daily numbers", "Analyse surveys", "Watch market prices", "Build the monthly report"],
         tools: ["googleanalytics", "googlesheets", "hubspot", "postgresql"],
         jobs: [
           { title: "Weekly report for leadership", prompt: "Create the weekly report for leadership.", steps: [["hubspot", "Loaded pipeline and wins", "42 deals"], ["googlesheets", "Combined the metrics", "4 sources"]], a: "Revenue is 8% above plan [1] and the pipeline grew by €60,000 [2]. Worth noting: response time in service went up [3].", result: "Weekly report ready", lines: ["1 page, 6 metrics", "By email at 8 am"] },
@@ -267,7 +267,7 @@ export const en: typeof de = {
   integrations: {
     eyebrow: "Integrations",
     title: "Connects to the tools you already use.",
-    sub: "Grouped by what they do. If yours is missing, we build the connector.",
+    sub: "Grouped by what they do. If an app is missing, add it as your own connector or let us do it for you.",
     all: "All",
     cats: {
       project: "Projects", finance: "Finance", mail: "Email", comms: "Communication", crm: "CRM & support",
@@ -287,7 +287,7 @@ export const en: typeof de = {
     name: "Ali Alizadeh",
     role: "Founder",
     bio: [
-      "Ali Alizadeh founded solvomind in Hamburg and looks after every project personally, from the first analysis to day-to-day operation.",
+      "Ali Alizadeh founded Solvomind in Hamburg and looks after every project personally, from the first analysis to day-to-day operation.",
       "That gives you one contact who knows your business, builds the solution and stays reachable after launch.",
     ],
     principles: {
@@ -308,7 +308,7 @@ export const en: typeof de = {
     title: "Your data stays yours.",
     items: [
       ["Never used for training", "Your content is never used to train AI models."],
-      ["Private by person", "Personal connections are visible only to the person they belong to."],
+      ["Separate per company", "Every company has its own company knowledge, kept apart from everyone else."],
       ["GDPR & EU processing", "Processed to European data protection standards, in your own environment if you like."],
       ["A person approves", "Someone on your team always confirms the steps that matter."],
     ],
@@ -318,12 +318,12 @@ export const en: typeof de = {
     eyebrow: "FAQ",
     title: "Questions, answered.",
     items: [
-      [`What is ${PRODUCT}?`, `${PRODUCT} is your company's AI brain. It brings together what your company knows from documents, email, storage, accounting and CRM and backs every answer with a source. On top works a team of AI agents: every department gets its own agents with exactly the jobs you define, from answering inquiries to preparing quotes. The system remembers what gets done and gets to know your company better over time.`],
-      ["How long does it take?", "That depends on the size of the project. Book a free intro call: we look at what you have in mind and then tell you how long it will realistically take."],
-      ["Does it work with our software?", "In most cases, yes. We connect CRM, calendars, accounting, phone systems and internal databases. If a connector is missing, we build it."],
-      ["Do we need technical knowledge?", "No. We handle design, development and setup. You know how you work, we take care of the rest."],
-      ["How safe is our data?", "You decide where your data is processed: on request we use local AI models running on your own servers, or European cloud services. We work GDPR-compliant, keep every access traceable, and your data is never used to train AI models."],
-      ["What does it cost?", "The intro call is free. After that, you get a fixed proposal for each step, with no subscription and no hidden costs."],
+      [`What is ${PRODUCT}?`, `${PRODUCT} is an operating system for AI agents in your company. It gathers your company knowledge from documents, emails and your website in one place and backs every answer with a source. Each department gets its own agent, which runs its jobs on a schedule or whenever a new email or file arrives.`],
+      ["Which AI does it use?", `You decide. ${PRODUCT} works with Claude, GPT, Gemini, Mistral and other providers, including open models on your own server. For each agent you pick a model and up to three fallbacks.`],
+      ["What can the agents do without me?", "Read, search and write drafts. Anything that changes something or leaves your business, such as an email, a post or a CRM entry, waits for your approval first. Scheduled jobs always ask."],
+      ["How do I keep costs under control?", "Every answer shows what it cost, in euros. You set a monthly budget for the whole company and for individual agents. Once it is used up, the agents stop."],
+      ["What happens to our data?", "Your data is never used to train AI models. Every company has its own company knowledge, kept separate. If you want everything in-house, run Solvo OS on your own server with Solvomind Enterprise."],
+      ["Do we need technical knowledge?", `No. You create agents and jobs in the chat, in plain sentences. If you would like help with setup, ${COMPANY} takes care of it.`],
     ],
     more: "More questions?",
     moreCta: "Write to us",
@@ -331,17 +331,107 @@ export const en: typeof de = {
 
   final: {
     title: `Ready for your own ${PRODUCT}?`,
-    sub: "Let's find out together which jobs in your company are worth automating.",
-    cta: "Free intro call",
+    sub: `In 15 minutes we show you ${PRODUCT} and look at which jobs your agents could take on first.`,
+    cta: "Book a demo",
     cta2: "Send a message",
-    foot: "No strings · 15 minutes · Tailored advice",
+    foot: "Free · 15 minutes · by video",
   },
 
   contact: {
-    eyebrow: "Book a time",
+    eyebrow: "Demo",
     title: "Pick a time that suits you.",
     sub: "15 minutes by video, free and with no strings attached. You get a confirmation with the call link right after booking.",
     alt: "No suitable slot? Email us directly:",
+  },
+
+  origin: {
+    eyebrow: "Who is behind it",
+    title: `${PRODUCT} is made by ${COMPANY}.`,
+    text: [
+      `${COMPANY} is an AI agency from Hamburg. We set up AI automations for companies, for example for email, customer enquiries, scheduling and outreach. We use ${PRODUCT} ourselves every day, in marketing, sales and accounting.`,
+      `Want to run ${PRODUCT} on your own server with your own AI, or need something built for you? That is what ${COMPANY} Enterprise is for.`,
+    ],
+    cta: `Go to ${COMPANY} Enterprise`,
+  },
+
+  reviews: {
+    eyebrow: "Client reviews",
+    title: "What clients say about working with us.",
+    count: "{n} reviews on Google",
+    source: "Google review (German)",
+    view: "View",
+    all: "All reviews on Google",
+    notice: "From Google Maps, sorted by relevance. Google does not verify reviews.",
+    open: "“",
+    close: "”",
+  },
+
+  enterprise: {
+    meta: {
+      title: `${COMPANY} Enterprise: AI agency for companies, based in Hamburg`,
+      description: `${COMPANY} maps your workflows and builds AI agents and automations that work with your systems. If you like, ${PRODUCT} runs on your own server with your own AI.`,
+    },
+    nav: {
+      links: [
+        { href: "#leistungen", label: "Services" },
+        { href: "#ablauf", label: "Process" },
+        { href: "#kundenstimmen", label: "Reviews" },
+        { href: "#ueber-uns", label: "About" },
+        { href: "#faq", label: "FAQ" },
+      ],
+      cta: "Book an intro call",
+      switch: { href: "/en", label: PRODUCT },
+    },
+    hero: {
+      eyebrow: `${COMPANY} Enterprise`,
+      titleA: "AI that fits the way you work.",
+      titleB: "Planned and built with your team.",
+      sub: `${COMPANY} is an AI agency from Hamburg. We look at where your company loses time and build AI agents and automations that work with the systems you already have.`,
+      cta: "Free intro call",
+      cta2: "See services",
+    },
+    services: {
+      eyebrow: "Services",
+      title: "What we take off your plate.",
+      sub: "From the first analysis to day-to-day operation, with one person you can call.",
+      items: [
+        ["Process analysis", "We go through your workflows department by department and show you where AI really saves time, and where it does not pay off.", "Workflows · Systems · Priorities"],
+        ["Custom agents and automations", "We build around the tools you already use, so your team does not have to learn anything new to benefit.", "Email · Customer enquiries · Scheduling · Outreach"],
+        [`${PRODUCT} on your server`, `${PRODUCT} runs on your own infrastructure with the AI you choose, including open models without any cloud. Your data stays in the building.`, "Own server · Own AI · Own company knowledge"],
+        ["Rollout and support", "We set everything up, show your team how to work with it, and stay reachable when new tasks come along.", "Setup · Training · Ongoing development"],
+      ],
+    },
+    method: {
+      eyebrow: "Process",
+      title: "From the first call to day-to-day operation.",
+      steps: [
+        ["Intro call", "15 minutes, free", "You tell us where things get stuck. We tell you honestly whether and how AI can help."],
+        ["Analysis", "", "We look at your workflows and systems and agree together on how success will be measured."],
+        ["Build", "", "We build the solution into your systems and test it together with your team."],
+        ["Operation", "", "Your team works with the solution. When a new task comes up, we extend it."],
+      ],
+      cta: "Book an intro call",
+    },
+    faq: {
+      eyebrow: "FAQ",
+      title: "Questions, answered.",
+      items: [
+        [`How is this different from ${PRODUCT}?`, `${PRODUCT} is our product, which you set up and use yourself. With ${COMPANY} Enterprise we build for you: custom automations, connections to your systems, or ${PRODUCT} on your own server.`],
+        ["How long does it take?", "That depends on the scope. In the free intro call we look at what you have in mind and then tell you how long it will realistically take."],
+        ["Does it work with our software?", "In most cases, yes. We connect CRM, calendars, accounting, phone systems and internal databases. If a connector is missing, we build it."],
+        ["Do we need technical knowledge?", "No. We handle design, development and setup. You know how you work, we take care of the rest."],
+        ["How safe is our data?", "You decide where your data is processed: with local AI models on your own servers or with European cloud services. Every access stays traceable, and your data is never used to train AI models."],
+        ["What does it cost?", "The intro call is free. After that, you get a fixed proposal for each step, with no hidden costs."],
+      ],
+      more: "More questions?",
+      moreCta: "Write to us",
+    },
+    contact: {
+      eyebrow: "Intro call",
+      title: "Let's talk about how you work.",
+      sub: "15 minutes by video, free and with no strings attached. You get a confirmation with the call link right after booking.",
+      alt: "No suitable slot? Email us directly:",
+    },
   },
 
   consent: {
@@ -356,14 +446,14 @@ export const en: typeof de = {
   },
 
   footer: {
-    claim: "Company knowledge and a team of AI agents. Built with you and GDPR-compliant.",
-    product: "Platform",
-    company: "Company",
+    claim: `${PRODUCT}: company knowledge and an AI agent for every department. Made by ${COMPANY}, the AI agency from Hamburg.`,
+    product: PRODUCT,
+    company: COMPANY,
     legal: "Legal",
     follow: "Follow",
     links: {
-      how: "How it works", integrations: "Integrations", agents: "Agents",
-      about: "About us", faq: "FAQ", contact: "Contact", imprint: "Legal notice", privacy: "Privacy",
+      platform: "Platform", how: "How it works", integrations: "Integrations", agents: "Agents",
+      enterprise: "Enterprise services", about: "About us", faq: "FAQ", contact: "Contact", imprint: "Legal notice", privacy: "Privacy",
       guide: "Guides (German)",
     },
     rights: "All rights reserved.",

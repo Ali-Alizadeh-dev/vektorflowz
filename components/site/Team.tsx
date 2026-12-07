@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ChevronRight, ArrowUp, ArrowRight } from "lucide-react";
+import { Check, ChevronRight, ArrowUp, ArrowRight, Play } from "lucide-react";
 import { DEPARTMENTS, type DeptId } from "@/lib/departments";
 import { fmt, type Dict } from "@/lib/i18n";
 import { useActive, useLoop, useReducedMotion } from "@/lib/motion";
@@ -180,11 +180,11 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
                   </ul>
                 </div>
                 <div>
-                  <span className="eyebrow !text-[0.6rem]">{t.teamsOnTree}</span>
+                  <span className="eyebrow !text-[0.6rem]">{t.jobsToRun}</span>
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    {data.teams.map(([name, n]) => (
-                      <span key={String(name)} className="chip h-7 text-[0.74rem]">
-                        {name} <span className="text-muted-2">{n}</span>
+                    {data.more.map((name) => (
+                      <span key={name} className="chip h-7 text-[0.74rem]">
+                        <Play size={9} className="flex-none fill-current" style={{ color: dep.color }} aria-hidden /> {name}
                       </span>
                     ))}
                   </div>

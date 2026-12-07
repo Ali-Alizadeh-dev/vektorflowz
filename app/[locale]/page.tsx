@@ -7,16 +7,22 @@ import HowItWorks from "@/components/site/HowItWorks";
 import Features from "@/components/site/Features";
 import Team from "@/components/site/Team";
 import Integrations from "@/components/site/Integrations";
-import { Founder, DataSafety, FAQ } from "@/components/site/Sections";
+import { Origin } from "@/components/site/Enterprise";
+import { DataSafety, FAQ } from "@/components/site/Sections";
 import { FinalCta, Contact, Footer } from "@/components/site/Closing";
 import { RevealObserver } from "@/components/site/ui";
 
+// Google-Bewertungen höchstens alle 6 Stunden neu laden (Kostenbremse, lib/reviews.ts)
+export const revalidate = 21600;
+
+/** Startseite = Produkt Solvo OS. Die Agentur (Solvomind Enterprise) steht unter /[locale]/enterprise. */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = getDict(locale);
+  const l = locale as Locale;
   return (
     <>
-      <Navbar t={t.nav} locale={locale as Locale} />
+      <Navbar t={t.nav} locale={l} />
       <main id="main">
         <Hero t={t.hero} depts={t.depts} />
         <LogoBand label={t.band.label} />
@@ -24,13 +30,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <Features t={t.features} depts={t.depts} locale={locale} jobs={DEPARTMENTS.map((d) => t.team.depts[d.id].jobs[0].title)} />
         <Team t={t.team} depts={t.depts} />
         <Integrations t={t.integrations} />
-        <Founder t={t.founder} />
+        <Origin t={t.origin} r={t.reviews} locale={l} />
         <DataSafety t={t.data} />
         <FAQ t={t.faq} />
         <FinalCta t={t.final} />
-        <Contact t={t.contact} c={t.consent} locale={locale as Locale} />
+        <Contact t={t.contact} c={t.consent} locale={l} />
       </main>
-      <Footer t={t.footer} locale={locale as Locale} />
+      <Footer t={t.footer} locale={l} />
       <RevealObserver />
     </>
   );

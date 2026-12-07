@@ -168,9 +168,10 @@ export function Contact({ t, c, locale }: { t: Dict["contact"]; c: Dict["consent
 
 export function Footer({ t, locale }: { t: Dict["footer"]; locale: Locale }) {
   const L = t.links;
+  const ent = `/${locale}/enterprise`;
   const cols = [
-    { h: t.product, items: [[L.how, "#ablauf"], [L.agents, "#agenten"], [L.integrations, "#integrationen"], [L.guide, GUIDES_PATH]] },
-    { h: t.company, items: [[L.about, "#ueber-uns"], [L.faq, "#faq"], [L.contact, "#kontakt"]] },
+    { h: t.product, items: [[L.platform, "#plattform"], [L.how, "#ablauf"], [L.agents, "#agenten"], [L.integrations, "#integrationen"], [L.faq, "#faq"]] },
+    { h: t.company, items: [[L.enterprise, ent], [L.about, `${ent}#ueber-uns`], [L.guide, GUIDES_PATH], [L.contact, `${ent}#kontakt`]] },
     { h: t.legal, items: [[L.imprint, `/${locale}/impressum`], [L.privacy, `/${locale}/datenschutz`]] },
   ];
   const home = (h: string) => (h.startsWith("#") ? `/${locale}${h}` : h);
@@ -198,7 +199,7 @@ export function Footer({ t, locale }: { t: Dict["footer"]; locale: Locale }) {
           ))}
         </div>
         <div className="mt-12 flex flex-col justify-between gap-3 border-t border-line pt-6 text-[0.8rem] text-muted-2 md:flex-row">
-          <span>© {new Date().getFullYear()} solvomind · Ali Alizadeh. {t.rights}</span>
+          <span>© {new Date().getFullYear()} Solvomind · Ali Alizadeh. {t.rights}</span>
           <span className="flex items-center gap-5">
             <button type="button" onClick={openConsent} className="transition-colors hover:text-fg">{t.cookies}</button>
             <span>{t.made}</span>

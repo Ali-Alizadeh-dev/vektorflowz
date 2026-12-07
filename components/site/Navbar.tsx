@@ -4,12 +4,15 @@ import { useEffect, useState } from "react";
 import { Menu, X, Globe } from "lucide-react";
 import type { Dict, Locale } from "@/lib/i18n";
 import { LogoLockup } from "@/components/Logo";
+import { PRODUCT } from "@/lib/site";
 
 /**
  * `base` setzt ein Präfix vor die Anker-Links (z. B. "/de" auf Unterseiten),
  * damit „Plattform“ & Co. zurück auf die Startseite führen.
+ * `brand`/`home`: Produktseite zeigt „Solvo OS“, die Enterprise-Seite „Solvomind“.
+ * `t.switch` führt zur jeweils anderen Seite (Produkt ↔ Enterprise).
  */
-export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; locale: Locale; base?: string }) {
+export default function Navbar({ t, locale, base = "", brand = PRODUCT, home, path = "" }: { t: Dict["nav"]; locale: Locale; base?: string; brand?: string; home?: string; path?: string }) {
   const [open, setOpen] = useState(false);
   const link = (h: string) => (h.startsWith("#") ? `${base}${h}` : h);
   const [scrolled, setScrolled] = useState(false);
@@ -37,8 +40,8 @@ export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; local
         {t.skip}
       </a>
       <nav className="relative mx-auto flex h-16 w-[min(100%-32px,1176px)] items-center justify-between gap-4">
-        <a href={`/${locale}`} aria-label="solvomind" className="inline-flex items-center">
-          <LogoLockup small />
+        <a href={home ?? `/${locale}`} aria-label={brand} className="inline-flex items-center">
+          <LogoLockup small name={brand} />
         </a>
 
         <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center whitespace-nowrap text-[14px] font-medium text-fg/70 lg:flex">
@@ -53,7 +56,13 @@ export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; local
 
         <div className="flex items-center gap-1.5">
           <a
-            href={`/${other}`}
+            href={t.switch.href}
+            className="hidden h-9 items-center rounded-full border border-line px-3.5 text-[13px] font-semibold text-fg/80 transition-colors hover:border-line-2 hover:text-fg md:inline-flex lg:hidden xl:inline-flex"
+          >
+            {t.switch.label}
+          </a>
+          <a
+            href={`/${other}${path}`}
             hrefLang={other}
             aria-label={`${t.language}: ${other.toUpperCase()}`}
             className="hidden h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-muted transition-colors hover:bg-white/5 hover:text-fg sm:inline-flex"
@@ -94,7 +103,12 @@ export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; local
           ))}
           <li className="mx-4 my-2 h-px bg-line" />
           <li>
-            <a href={`/${other}`} hrefLang={other} className="flex items-center justify-between rounded-xl px-4 py-3 text-[1.05rem] font-medium hover:bg-white/5">
+            <a href={t.switch.href} className="block rounded-xl px-4 py-3 text-[1.05rem] font-medium hover:bg-white/5">
+              {t.switch.label}
+            </a>
+          </li>
+          <li>
+            <a href={`/${other}${path}`} hrefLang={other} className="flex items-center justify-between rounded-xl px-4 py-3 text-[1.05rem] font-medium hover:bg-white/5">
               <span className="inline-flex items-center gap-3"><Globe size={17} aria-hidden /> {t.language}</span>
               <span className="text-muted">{locale.toUpperCase()} → {other.toUpperCase()}</span>
             </a>

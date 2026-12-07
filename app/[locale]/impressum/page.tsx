@@ -17,7 +17,7 @@ export default async function ImpressumPage({ params }: { params: Promise<{ loca
         <br />
         solvomind
         <br />
-        Waschingtonallee 35
+        Washingtonallee 35
         <br />
         22111 Hamburg
         <br />
@@ -60,7 +60,7 @@ export default async function ImpressumPage({ params }: { params: Promise<{ loca
       <p>
         Ali Alizadeh
         <br />
-        Waschingtonallee 35, 22111 Hamburg
+        Washingtonallee 35, 22111 Hamburg
       </p>
 
       <h2>EU-Streitschlichtung</h2>

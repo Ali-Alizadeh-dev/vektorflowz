@@ -11,15 +11,15 @@ export function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
   );
 }
 
-/** Full lockup: mark + wordmark. */
-export function LogoLockup({ className = "", small = false }: { className?: string; small?: boolean }) {
+/** Full lockup: mark + wordmark. `name` = "Solvomind" (company, default) or "Solvo OS" (product), same mark (DESIGN.md). */
+export function LogoLockup({ className = "", small = false, name = "Solvomind" }: { className?: string; small?: boolean; name?: string }) {
   return (
     <span className={`inline-flex items-center ${small ? "gap-2.5" : "gap-3"} ${className}`}>
       <LogoMark className={small ? "h-[25px] w-auto" : "h-[28px] w-auto"} />
       <span
         className={`-translate-y-[0.03em] font-sans font-semibold leading-none tracking-[-0.03em] text-fg ${small ? "text-[21px]" : "text-[23px]"}`}
       >
-        Solvomind
+        {name}
       </span>
     </span>
   );

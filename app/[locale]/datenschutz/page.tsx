@@ -20,7 +20,7 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         <br />
         Ali Alizadeh · solvomind
         <br />
-        Waschingtonallee 35
+        Washingtonallee 35
         <br />
         22111 Hamburg
         <br />

@@ -1,4 +1,4 @@
-import { PRODUCT } from "@/lib/site";
+import { COMPANY, PRODUCT } from "@/lib/site";
 
 /**
  * Alle Texte der Startseite (Deutsch). Die englische Fassung in en.ts hat
@@ -9,9 +9,8 @@ import { PRODUCT } from "@/lib/site";
  */
 export const de = {
   meta: {
-    title: `solvomind | ${PRODUCT}: KI-Agenten für Ihr ganzes Unternehmen`,
-    description:
-      "Firmenwissen, Tools und Teams an einem Ort, mit einem eigenen KI-Agenten für jede Abteilung. Persönlich umgesetzt und DSGVO-konform. Jetzt kostenloses Erstgespräch buchen.",
+    title: `${PRODUCT}: ein KI-Agent für jede Abteilung | ${COMPANY}`,
+    description: `${PRODUCT} bündelt Ihr Firmenwissen und gibt jeder Abteilung einen eigenen KI-Agenten. Jede Antwort mit Quelle, jeder Versand mit Ihrer Freigabe. Ein Produkt von ${COMPANY} aus Hamburg.`,
     ogLocale: "de_DE",
   },
 
@@ -23,7 +22,8 @@ export const de = {
       { href: "#integrationen", label: "Integrationen" },
       { href: "/de/guides", label: "Guides" },
     ],
-    cta: "Erstgespräch buchen",
+    cta: "Demo buchen",
+    switch: { href: "/de/enterprise", label: "Enterprise" },
     menu: "Menü öffnen",
     close: "Menü schließen",
     language: "Sprache",
@@ -44,8 +44,8 @@ export const de = {
   hero: {
     titleA: "Ihr Unternehmen arbeitet weiter.",
     titleB: "Auch wenn Ihre Mitarbeiter Feierabend haben.",
-    sub: `${PRODUCT} gibt Ihrem Unternehmen ein eigenes KI-Gehirn: Firmenwissen, Tools und Abläufe an einem Ort. Jede Abteilung bekommt Agenten, die genau die Aufgaben übernehmen, die Sie sich wünschen. Und weil sich das System merkt, was getan wird, kennt es Ihr Unternehmen mit jeder Woche besser.`,
-    cta: "Kostenloses Erstgespräch",
+    sub: `${PRODUCT} gibt jeder Abteilung einen eigenen KI-Agenten. Er kennt Ihr Firmenwissen, arbeitet in Ihren Apps und erledigt wiederkehrende Jobs nach Zeitplan. Was Ihr Haus verlassen soll, geben Sie vorher frei.`,
+    cta: "Demo buchen",
     cta2: "So funktioniert's",
     try: "Probieren:",
     placeholder: "Fragen Sie Ihr Unternehmen …",
@@ -94,12 +94,12 @@ export const de = {
 
   how: {
     eyebrow: "So funktioniert's",
-    title: "Verbinden. Analysieren. Arbeiten lassen.",
-    connectLabel: "Mit einem Klick verbinden",
+    title: "Verbinden. Jobs festlegen. Arbeiten lassen.",
+    connectLabel: "Apps verbinden",
     connect: "Verbinden",
     connected: "Verbunden",
-    auditLabel: "Prozess-Analyse",
-    audited: "{n} von 8 analysiert",
+    auditLabel: "Abteilungen einrichten",
+    audited: "{n} von 8 eingerichtet",
     workLabel: "Agenten bei der Arbeit",
     status: { queued: "Wartet", working: "Läuft", done: "Fertig" },
     workRows: [
@@ -108,9 +108,9 @@ export const de = {
       { dept: "service", job: "Tickets beantworten", result: "18 Antworten vorbereitet" },
     ],
     steps: [
-      { title: "Tools verbinden", text: "Wir binden E-Mail, Dateien, CRM und Buchhaltung an. Ab dem ersten Tag wächst daraus Ihr gemeinsames Firmenwissen." },
-      { title: "Prozesse analysieren", text: "Wir gehen gemeinsam Abteilung für Abteilung durch und finden die Aufgaben, bei denen KI am meisten Zeit spart." },
-      { title: "Agenten arbeiten lassen", text: "Ihre Agenten übernehmen wiederkehrende Aufgaben. Wichtige Schritte geben weiterhin Sie frei." },
+      { title: "Apps verbinden", text: "Postfach, Ablage, CRM und Buchhaltung verbinden Sie mit wenigen Klicks. Aus Ihren Dokumenten, E-Mails und Ihrer Website entsteht das Firmenwissen, auf das alle Agenten zugreifen." },
+      { title: "Jobs festlegen", text: "Sagen Sie dem Agenten im Chat, was er regelmäßig erledigen soll. Daraus wird ein Job, der nach Zeitplan läuft oder sobald eine neue E-Mail oder Datei ankommt." },
+      { title: "Agenten arbeiten lassen", text: "Die Agenten erledigen ihre Jobs und legen Ihnen vor, was hinausgehen soll. Sie geben frei, ändern oder lehnen ab." },
     ],
   },
 
@@ -119,7 +119,7 @@ export const de = {
     title: "Kennt Ihr Unternehmen.\nErledigt die Arbeit.",
     answers: {
       title: "Antworten mit Quellen.",
-      text: "Stellen Sie jede Frage zu Ihrem Unternehmen. Jede Antwort verweist auf die Datei, E-Mail oder den Datensatz, aus dem sie stammt.",
+      text: "Fragen Sie alles zu Ihrem Unternehmen. Unter jeder Antwort steht, aus welcher Datei, E-Mail oder welchem Datensatz sie stammt.",
       q: "Welche Zahlungsziele haben wir mit Becker & Sohn vereinbart?",
       steps: [["googledrive", "Google Drive durchsucht", "14 Dateien"], ["gmail", "Verlängerung gelesen", "6 E-Mails"], ["datev", "Rechnungen in DATEV geprüft", "2 Belege"]],
       answered: "Aus 3 Quellen beantwortet",
@@ -129,65 +129,65 @@ export const de = {
     },
     agents: {
       title: "Ein Agent für jede Abteilung.",
-      text: "Acht Agenten, einer pro Abteilung. Jeder bringt die Skills für seine Aufgaben mit.",
+      text: "Jeder Agent hat seinen Tonfall, seine Regeln und sein Abteilungswissen. Die Zentrale behält den Überblick und gibt Aufträge an den passenden Agenten weiter.",
       running: "Aktiv",
-      skills: "Skills",
+      skills: "Jobs",
       counts: [18, 14, 16, 15, 17, 12, 10, 11],
     },
     models: {
-      title: "Freie Modellwahl.",
-      text: "Claude, GPT, Gemini oder Mistral: Sie wählen für jede Aufgabe das Modell, dem Sie vertrauen. Auf Wunsch läuft es in Europa oder auf Ihren eigenen Servern.",
-      label: "Modell für diesen Skill",
-      more: "+ weitere Modelle",
+      title: "Das passende Modell für jeden Agenten.",
+      text: "Jeder Agent bekommt das Modell, das zu seiner Arbeit passt, dazu bis zu drei Ersatzmodelle. Fällt ein Anbieter aus, arbeitet der Agent mit dem nächsten weiter.",
+      label: "Modell für den Finanz-Agenten",
+      more: "+ bis zu 3 Ersatzmodelle",
       runs: "Ausführungen diesen Monat",
       runsCount: "1.284",
     },
     spend: {
       title: "Volle Kostenkontrolle.",
-      text: "Legen Sie ein Monatsbudget fest und sehen Sie jederzeit, was jede Abteilung verbraucht.",
+      text: "Sie legen ein Monatsbudget fest und sehen in Euro, was jede Abteilung verbraucht. Ist das Budget aufgebraucht, halten die Agenten an.",
       of: "von 600 € diesen Monat",
       pause: "Bei Limit pausieren",
     },
     skills: {
-      title: "Skills auf einem Baum.",
-      text: "Jede Aufgabe ist ein Skill. Wählen Sie ihn aus der Bibliothek oder beschreiben Sie ihn in eigenen Worten.",
-      tag: "Vertrieb · Neuer Skill",
-      name: "Nach jedem Termin nachfassen",
-      rows: [["WENN", "Ein Kundentermin endet"], ["DANN", "Follow-up aus dem Protokoll entwerfen"], ["UND", "Zur Freigabe an Slack schicken"]],
+      title: "Jobs in Ihren Worten.",
+      text: "Beschreiben Sie im Chat, was erledigt werden soll. Der Agent macht daraus einen Job und fragt nach, wann er laufen soll.",
+      tag: "Vertrieb · Neuer Job",
+      name: "Fällige Follow-ups",
+      rows: [["WANN", "Jeden Werktag um 8 Uhr"], ["DANN", "Offene Kontakte prüfen, Nachfass-Mails entwerfen"], ["UND", "Jede Mail einzeln zur Freigabe vorlegen"]],
     },
-    dashboards: {
-      title: "Dashboards, die live bleiben.",
-      text: "Lassen Sie sich eine Übersicht Ihrer Zahlen erstellen und behalten Sie sie. Sie aktualisiert sich automatisch aus Ihren Tools.",
-      live: "Live",
-      k1: { label: "Offene Leistungen", note: "12 Rechnungen versandbereit" },
-      k2: { label: "Zahlungseingang, 30 Tage", note: "aus DATEV und Stripe" },
+    briefing: {
+      title: "Ein Tagesbriefing für jeden.",
+      text: "Jeden Morgen sieht jede Person, was die Agenten erledigt haben, was auf Freigabe wartet und welche Termine und E-Mails anstehen. Auf Wunsch kommt das Briefing per E-Mail.",
+      from: "Tagesbriefing",
+      time: "Di, 7:30",
+      hello: "Guten Morgen, Sam.",
+      rows: [["Freigaben warten auf Sie", "3"], ["Läufe über Nacht erledigt", "12"], ["Termine heute", "2"], ["Wichtige E-Mails", "5"], ["Besprechung von gestern zusammengefasst", "1"]],
     },
     private: {
-      title: "Private Verbindungen.",
-      text: "Verbinden Sie Ihr eigenes Postfach, Ihren Kalender oder Ihre Ablage. Was der Agent dort liest, sehen nur Sie.",
-      connecting: "Verbinde …",
-      only: "Nur Sie",
-      team: "Ganzes Team",
-      rows: [["gmail", "sam@ihrefirma.de", "only"], ["outlook", "Postfach und Kalender", "only"], ["onedrive", "Ihre Dateien", "only"], ["sharepoint", "Firmenseiten", "team"], ["teams", "Öffentliche Kanäle", "team"]],
+      title: "Jede App nur für die Richtigen.",
+      text: "Pro App legen Sie fest, wer sie nutzen darf: alle, nur Admins oder einzelne Abteilungen. Private Chats sieht nur, wer sie führt.",
+      connecting: "Wird eingerichtet …",
+      rows: [["gmail", "info@ihrefirma.de", "Alle", "all"], ["hubspot", "CRM", "Vertrieb", "lock"], ["datev", "Buchhaltung", "Finanzen", "lock"], ["stripe", "Zahlungen", "Nur Admins", "lock"], ["linkedin", "Unternehmensseite", "Marketing", "lock"]],
     },
-    mcp: {
-      title: "Auch in Claude oder ChatGPT.",
-      text: `Über MCP steht Ihr gesamtes Firmenwissen direkt in dem Assistenten bereit, den Sie ohnehin nutzen.`,
-      connected: "Verbunden über MCP",
-      q: "Was hat der Vertrieb diese Woche abgeschlossen?",
-      searching: "Durchsucht Ihr Unternehmen",
-      a: "Zwei Abschlüsse: Müller GmbH Phase 2 über 48.600 € und Studio Lumen über 12.400 €. Beide sind in HubSpot als gewonnen markiert.",
-      chips: [["hubspot", "HubSpot · Gewonnen"], ["gmail", "Gmail · 2 Verläufe"]],
-      reply: "Im Assistenten antworten",
+    providers: {
+      title: "Jeder KI-Anbieter. Auch lokale KI.",
+      text: "Claude, GPT, Gemini, Mistral oder ein offenes Modell auf Ihrem eigenen Server: Sie binden sich an keinen Anbieter. Mit lokaler KI verlassen Ihre Daten das Haus nicht.",
+      cloud: "Cloud-Anbieter",
+      local: "Ihr Server",
+      cloudRows: [["claude", "Anthropic"], ["openai", "OpenAI"], ["gemini", "Google"], ["mistral", "Mistral AI"]],
+      localRows: ["Llama", "Qwen", "Gemma", "Mistral"],
+      localSub: "Offenes Modell, läuft bei Ihnen",
+      cloudNote: "Anbieter wechseln Sie pro Agent",
+      localNote: "Keine Daten nach außen",
     },
   },
 
   team: {
     eyebrow: "Agenten",
     title: "Lernen Sie Ihr Team kennen.",
-    sub: "So sieht ein typisches Team aus: ein Agent pro Abteilung, das mit Ihrem Unternehmen wächst. Wählen Sie eine Abteilung und eine Aufgabe und schauen Sie zu.",
+    sub: "Ein Agent pro Abteilung, jeder mit eigenen Jobs. Wählen Sie eine Abteilung und einen Job und sehen Sie zu, wie der Agent arbeitet.",
     startWith: "Starten mit",
-    teamsOnTree: "Teams auf dem Baum",
+    jobsToRun: "Jobs zum Ausführen",
     worksWith: "Arbeitet mit",
     used: "Genutzt",
     working: "Arbeitet …",
@@ -196,7 +196,7 @@ export const de = {
     user: "SL",
     depts: {
       sales: {
-        teams: [["Zielkunden", 4], ["Recherche", 5], ["Ansprache", 4], ["Nachfassen", 3]],
+        more: ["Leads aus Anfragen anlegen", "Angebote nachfassen", "CRM aktuell halten", "Gesprächsnotizen zusammenfassen"],
         tools: ["hubspot", "linkedin", "gmail", "googlesheets"],
         jobs: [
           { title: "Zielkundenliste erstellen", prompt: "Finde Handwerksbetriebe in Hamburg mit 20 bis 80 Mitarbeitenden.", steps: [["linkedin", "LinkedIn und Firmenregister durchsucht", "214 Firmen"], ["hubspot", "Mit Ihrem Idealkunden abgeglichen", "48 Treffer"]], a: "48 Betriebe passen zu Ihrem Idealkunden [1], bei 31 ist die Geschäftsführung namentlich bekannt [2].", result: "Zielkundenliste fertig", lines: ["48 Firmen, 31 mit Ansprechpartner", "In HubSpot gespeichert · Q4-Ziele"] },
@@ -205,7 +205,7 @@ export const de = {
         ],
       },
       marketing: {
-        teams: [["Inhalte", 5], ["Social Media", 4], ["Newsletter", 3], ["SEO", 2]],
+        more: ["LinkedIn-Post schreiben", "Kundenstimmen sammeln", "Website-Texte prüfen", "Themen für Beiträge finden"],
         tools: ["linkedin", "mailchimp", "googleanalytics", "meta"],
         jobs: [
           { title: "Beiträge für die Woche planen", prompt: "Plane fünf LinkedIn-Beiträge zu unserer neuen Fallstudie.", steps: [["googledrive", "Fallstudie und Kundenzitate gelesen", "3 Dokumente"], ["linkedin", "Beste Posting-Zeiten ermittelt", "90 Tage"]], a: "Fünf Beiträge mit unterschiedlichem Einstieg sind entworfen [1], terminiert auf die Zeiten mit der höchsten Reichweite [2].", result: "5 Beiträge eingeplant", lines: ["Mo bis Fr, jeweils 8:30 Uhr", "Warten auf Ihre Freigabe"] },
@@ -214,7 +214,7 @@ export const de = {
         ],
       },
       service: {
-        teams: [["Anfragen", 5], ["Tickets", 4], ["Wissen", 3], ["Bewertungen", 2]],
+        more: ["E-Mails vorsortieren", "Rückrufe planen", "FAQ aktuell halten", "Beschwerden weitergeben"],
         tools: ["zendesk", "gmail", "whatsapp", "notion"],
         jobs: [
           { title: "Neue Tickets beantworten", prompt: "Beantworte die neuen Tickets aus der Nacht.", steps: [["zendesk", "Neue Tickets gelesen", "23 Tickets"], ["notion", "Passende Antworten im Wissen gefunden", "18 Treffer"]], a: "18 Tickets haben eine fertige Antwort aus Ihrer Wissensbasis [1]. Fünf brauchen einen Menschen und sind dem Team zugewiesen [2].", result: "18 Antworten vorbereitet", lines: ["5 Tickets ans Team übergeben", "Ø Antwortzeit: 4 Minuten"] },
@@ -223,7 +223,7 @@ export const de = {
         ],
       },
       operations: {
-        teams: [["Projekte", 4], ["Termine", 4], ["Material", 3], ["Qualität", 4]],
+        more: ["Termine abstimmen", "Material nachbestellen", "Protokolle verteilen", "Fristen im Blick behalten"],
         tools: ["asana", "googlecalendar", "slack", "googlesheets"],
         jobs: [
           { title: "Neues Projekt anlegen", prompt: "Lege das Projekt für die Müller GmbH an.", steps: [["asana", "Projektvorlage angewendet", "12 Aufgaben"], ["googlecalendar", "Auftakttermin gebucht", "Di, 10 Uhr"]], a: "Das Projekt steht mit allen Aufgaben und Zuständigkeiten [1]. Der Auftakttermin ist im Kalender aller Beteiligten [2].", result: "Projekt startklar", lines: ["12 Aufgaben verteilt", "Auftakt: Dienstag, 10 Uhr"] },
@@ -232,7 +232,7 @@ export const de = {
         ],
       },
       finance: {
-        teams: [["Zahlungseingang", 4], ["Berichte", 3], ["Buchhaltung", 4], ["Liquidität", 2]],
+        more: ["Zahlungseingänge prüfen", "Belege zuordnen", "Rechnungen erstellen", "Liquidität planen"],
         tools: ["datev", "stripe", "gmail", "googlesheets"],
         jobs: [
           { title: "Offene Rechnungen anmahnen", prompt: "Mahne alle Rechnungen an, die über 30 Tage offen sind.", steps: [["datev", "Offene Posten in DATEV geprüft", "14 Rechnungen"], ["gmail", "Frühere Erinnerungen gelesen", "6 Verläufe"]], a: "Sechs Rechnungen sind über 30 Tage offen, zusammen 21.300 € [1]. Die Erinnerungen sind in Ihrem Ton formuliert und gehen von Ihrem Postfach aus [2].", result: "6 Mahnungen vorbereitet", lines: ["21.300 € offen", "Versand aus Ihrem Postfach"] },
@@ -241,7 +241,7 @@ export const de = {
         ],
       },
       admin: {
-        teams: [["Dokumente", 4], ["Verträge", 3], ["Fristen", 3], ["Post", 2]],
+        more: ["Verträge ablegen", "An Fristen erinnern", "Formulare ausfüllen", "Post verteilen"],
         tools: ["googledrive", "docusign", "outlook", "notion"],
         jobs: [
           { title: "Eingangspost sortieren", prompt: "Sortiere die eingescannte Post von heute.", steps: [["googledrive", "Scans gelesen und erkannt", "27 Dokumente"], ["outlook", "An zuständige Personen verteilt", "6 Personen"]], a: "Alle 27 Dokumente sind erkannt und abgelegt [1]. Zwei Schreiben haben eine Frist und stehen oben auf Ihrer Liste [2].", result: "Post verteilt", lines: ["2 Fristen markiert", "Abgelegt nach Ihrem Ordnersystem"] },
@@ -250,7 +250,7 @@ export const de = {
         ],
       },
       people: {
-        teams: [["Bewerbungen", 3], ["Onboarding", 3], ["Abwesenheiten", 2], ["Wissen", 2]],
+        more: ["Stellenanzeigen schreiben", "Bewerbern antworten", "Urlaub eintragen", "Zeugnisse entwerfen"],
         tools: ["personio", "gmail", "googlecalendar", "notion"],
         jobs: [
           { title: "Bewerbungen vorsortieren", prompt: "Sortiere die Bewerbungen für die Projektleitung vor.", steps: [["personio", "Bewerbungen gelesen", "37 Bewerbungen"], ["notion", "Mit dem Anforderungsprofil abgeglichen", "1 Profil"]], a: "Neun Bewerbungen erfüllen alle Muss-Kriterien [1]. Für jede gibt es eine kurze Zusammenfassung mit Stärken und offenen Fragen [2].", result: "9 Kandidaten vorgeschlagen", lines: ["Zusammenfassungen in Personio", "Entscheidung bleibt bei Ihnen"] },
@@ -259,7 +259,7 @@ export const de = {
         ],
       },
       insights: {
-        teams: [["Kennzahlen", 3], ["Berichte", 3], ["Markt", 3], ["Wettbewerb", 2]],
+        more: ["Kennzahlen täglich melden", "Umfragen auswerten", "Marktpreise beobachten", "Monatsbericht erstellen"],
         tools: ["googleanalytics", "googlesheets", "hubspot", "postgresql"],
         jobs: [
           { title: "Wochenbericht für die Geschäftsführung", prompt: "Erstelle den Wochenbericht für die Geschäftsführung.", steps: [["hubspot", "Pipeline und Abschlüsse geladen", "42 Deals"], ["googlesheets", "Kennzahlen zusammengeführt", "4 Quellen"]], a: "Umsatz liegt 8 % über Plan [1], die Pipeline ist um 60.000 € gewachsen [2]. Auffällig: Die Antwortzeit im Service ist gestiegen [3].", result: "Wochenbericht fertig", lines: ["1 Seite, 6 Kennzahlen", "Per E-Mail um 8 Uhr"] },
@@ -273,7 +273,7 @@ export const de = {
   integrations: {
     eyebrow: "Integrationen",
     title: "Verbindet sich mit Ihren Tools.",
-    sub: "Nach Einsatzbereich sortiert. Fehlt Ihr Tool, bauen wir die Anbindung.",
+    sub: "Nach Einsatzbereich sortiert. Fehlt eine App, binden Sie sie als eigenen Connector an oder wir übernehmen das für Sie.",
     all: "Alle",
     cats: {
       project: "Projekte", finance: "Finanzen", mail: "E-Mail", comms: "Kommunikation", crm: "CRM & Service",
@@ -293,8 +293,8 @@ export const de = {
     name: "Ali Alizadeh",
     role: "Gründer",
     bio: [
-      "Ali Alizadeh hat solvomind in Hamburg gegründet und begleitet jedes Projekt persönlich, von der ersten Analyse bis zum laufenden Betrieb.",
-      "Sie haben damit einen Ansprechpartner, der Ihr Unternehmen kennt, die Lösung selbst entwickelt und auch danach erreichbar bleibt.",
+      "Ali Alizadeh hat Solvomind in Hamburg gegründet und begleitet jedes Projekt selbst, von der ersten Analyse bis zum laufenden Betrieb.",
+      "Sie haben einen Ansprechpartner, der Ihr Unternehmen kennt, die Lösung selbst entwickelt und auch danach erreichbar bleibt.",
     ],
     principles: {
       eyebrow: "Prinzipien",
@@ -314,7 +314,7 @@ export const de = {
     title: "Ihre Daten bleiben Ihre Daten.",
     items: [
       ["Kein Training mit Ihren Daten", "Ihre Inhalte werden nie zum Trainieren von KI-Modellen verwendet."],
-      ["Privat pro Person", "Persönliche Verbindungen sieht nur die Person, der sie gehören."],
+      ["Getrennt pro Unternehmen", "Jedes Unternehmen hat sein eigenes Firmenwissen, getrennt von allen anderen."],
       ["DSGVO & EU-Verarbeitung", "Verarbeitung nach europäischen Datenschutzstandards, auf Wunsch in Ihrer eigenen Umgebung."],
       ["Ein Mensch gibt frei", "Wichtige Schritte bestätigt immer jemand aus Ihrem Team."],
     ],
@@ -324,30 +324,120 @@ export const de = {
     eyebrow: "FAQ",
     title: "Häufige Fragen.",
     items: [
-      [`Was ist ${PRODUCT}?`, `${PRODUCT} ist das KI-Gehirn Ihres Unternehmens. Es bündelt Ihr Firmenwissen aus Dokumenten, E-Mails, Ablage, Buchhaltung und CRM an einem Ort und belegt jede Antwort mit einer Quelle. Darauf arbeitet ein Team aus KI-Agenten: Jede Abteilung bekommt eigene Agenten mit genau den Aufgaben, die Sie festlegen, vom Beantworten von Anfragen bis zum Vorbereiten von Angeboten. Das System merkt sich, was getan wird, und lernt Ihr Unternehmen dadurch mit der Zeit immer besser kennen.`],
-      ["Wie lange dauert die Umsetzung?", "Das hängt von der Größe des Projekts ab. Vereinbaren Sie einfach ein kostenloses Erstgespräch: Wir schauen uns Ihr Vorhaben an und sagen Ihnen danach, wie lange die Umsetzung realistisch dauert."],
-      ["Funktioniert das mit unserer Software?", "In den meisten Fällen ja. Wir binden CRM, Kalender, Buchhaltung, Telefonanlagen und interne Datenbanken an. Fehlt eine Anbindung, bauen wir sie."],
-      ["Brauchen wir technisches Vorwissen?", "Nein. Konzeption, Entwicklung und Einrichtung übernehmen wir. Sie kennen Ihre Abläufe, um den Rest kümmern wir uns."],
-      ["Wie sicher sind unsere Daten?", "Sie entscheiden, wo Ihre Daten verarbeitet werden: Auf Wunsch setzen wir lokale KI-Modelle ein, die auf Ihren eigenen Servern laufen, oder europäische Cloud-Dienste. Wir arbeiten DSGVO-konform, jeder Zugriff bleibt nachvollziehbar, und Ihre Daten werden nie zum Training von KI-Modellen verwendet."],
-      ["Was kostet das?", "Das Erstgespräch ist kostenlos. Danach erhalten Sie für jeden Schritt ein festes Angebot, ohne Abo und ohne versteckte Kosten."],
+      [`Was ist ${PRODUCT}?`, `${PRODUCT} ist ein Betriebssystem für KI-Agenten in Ihrem Unternehmen. Es sammelt Ihr Firmenwissen aus Dokumenten, E-Mails und Ihrer Website an einem Ort und belegt jede Antwort mit einer Quelle. Jede Abteilung bekommt einen eigenen Agenten, der seine Jobs nach Zeitplan erledigt oder sobald eine neue E-Mail oder Datei ankommt.`],
+      ["Welche KI steckt dahinter?", `Das entscheiden Sie. ${PRODUCT} arbeitet mit Claude, GPT, Gemini, Mistral und weiteren Anbietern, auch mit offenen Modellen auf Ihrem eigenen Server. Pro Agent wählen Sie ein Modell und bis zu drei Ersatzmodelle.`],
+      ["Was dürfen die Agenten ohne mich?", "Lesen, suchen und Entwürfe schreiben. Alles, was etwas verändert oder Ihr Haus verlässt, etwa eine E-Mail, ein Beitrag oder ein Eintrag im CRM, legt der Agent Ihnen vorher zur Freigabe vor. Jobs mit Zeitplan fragen immer."],
+      ["Wie behalte ich die Kosten im Griff?", "Unter jeder Antwort steht, was sie gekostet hat, in Euro. Für das ganze Unternehmen und für einzelne Agenten legen Sie ein Monatsbudget fest. Ist es aufgebraucht, halten die Agenten an."],
+      ["Was passiert mit unseren Daten?", "Ihre Daten werden nie zum Training von KI-Modellen verwendet. Jedes Unternehmen hat sein eigenes, getrenntes Firmenwissen. Wer alles im Haus behalten will, betreibt Solvo OS mit Solvomind Enterprise auf dem eigenen Server."],
+      ["Brauchen wir technisches Vorwissen?", `Nein. Agenten und Jobs legen Sie im Chat an, in ganz normalen Sätzen. Wenn Sie bei der Einrichtung Hilfe möchten, übernimmt ${COMPANY} das für Sie.`],
     ],
     more: "Noch Fragen?",
     moreCta: "Schreiben Sie uns",
   },
 
   final: {
-    title: `Bereit für Ihren eigenen ${PRODUCT}?`,
-    sub: "Wir finden gemeinsam heraus, welche Aufgaben sich in Ihrem Unternehmen sinnvoll automatisieren lassen.",
-    cta: "Kostenloses Erstgespräch",
+    title: `Bereit für Ihr eigenes ${PRODUCT}?`,
+    sub: `In 15 Minuten zeigen wir Ihnen ${PRODUCT} und schauen gemeinsam, welche Jobs Ihre Agenten als Erstes übernehmen könnten.`,
+    cta: "Demo buchen",
     cta2: "Nachricht schreiben",
-    foot: "Unverbindlich · 15 Minuten · Individuelle Empfehlungen",
+    foot: "Kostenlos · 15 Minuten · per Video",
   },
 
   contact: {
-    eyebrow: "Termin",
+    eyebrow: "Demo",
     title: "Wählen Sie einen passenden Termin.",
-    sub: "15 Minuten per Video, kostenlos und unverbindlich. Nach der Buchung erhalten Sie sofort eine Bestätigung mit dem Link zum Gespräch.",
+    sub: "15 Minuten per Video, kostenlos und unverbindlich. Nach der Buchung bekommen Sie sofort eine Bestätigung mit dem Link zum Gespräch.",
     alt: "Kein passender Termin dabei? Schreiben Sie uns direkt:",
+  },
+
+  origin: {
+    eyebrow: "Wer dahinter steht",
+    title: `${PRODUCT} kommt von ${COMPANY}.`,
+    text: [
+      `${COMPANY} ist eine KI-Agentur aus Hamburg. Wir richten für Unternehmen KI-Automatisierungen ein, zum Beispiel für E-Mails, Kundenanfragen, Termine und Akquise. ${PRODUCT} setzen wir selbst jeden Tag ein, in Marketing, Vertrieb und Buchhaltung.`,
+      `Sie möchten ${PRODUCT} auf Ihrem eigenen Server und mit Ihrer eigenen KI betreiben oder brauchen eine Lösung nach Maß? Dafür gibt es ${COMPANY} Enterprise.`,
+    ],
+    cta: `Zu ${COMPANY} Enterprise`,
+  },
+
+  reviews: {
+    eyebrow: "Kundenstimmen",
+    title: "Was Kunden über die Zusammenarbeit sagen.",
+    count: "{n} Bewertungen bei Google",
+    source: "Google-Bewertung",
+    view: "Ansehen",
+    all: "Alle Bewertungen bei Google",
+    notice: "Aus Google Maps, sortiert nach Relevanz. Google überprüft Bewertungen nicht.",
+    open: "„",
+    close: "“",
+  },
+
+  enterprise: {
+    meta: {
+      title: `${COMPANY} Enterprise: KI-Agentur für Unternehmen aus Hamburg`,
+      description: `${COMPANY} analysiert Ihre Abläufe und baut KI-Agenten und Automatisierungen, die mit Ihren Systemen arbeiten. Auf Wunsch läuft ${PRODUCT} auf Ihrem eigenen Server mit Ihrer KI.`,
+    },
+    nav: {
+      links: [
+        { href: "#leistungen", label: "Leistungen" },
+        { href: "#ablauf", label: "Ablauf" },
+        { href: "#kundenstimmen", label: "Kundenstimmen" },
+        { href: "#ueber-uns", label: "Über uns" },
+        { href: "#faq", label: "FAQ" },
+      ],
+      cta: "Erstgespräch buchen",
+      switch: { href: "/de", label: PRODUCT },
+    },
+    hero: {
+      eyebrow: `${COMPANY} Enterprise`,
+      titleA: "KI, die in Ihre Abläufe passt.",
+      titleB: "Geplant und gebaut mit Ihrem Team.",
+      sub: `${COMPANY} ist eine KI-Agentur aus Hamburg. Wir schauen uns an, wo in Ihrem Unternehmen Zeit verloren geht, und bauen KI-Agenten und Automatisierungen, die mit Ihren vorhandenen Systemen arbeiten.`,
+      cta: "Kostenloses Erstgespräch",
+      cta2: "Leistungen ansehen",
+    },
+    services: {
+      eyebrow: "Leistungen",
+      title: "Was wir für Sie übernehmen.",
+      sub: "Von der ersten Analyse bis zum laufenden Betrieb, mit einem festen Ansprechpartner.",
+      items: [
+        ["Prozess-Analyse", "Wir gehen Ihre Abläufe Abteilung für Abteilung durch und zeigen Ihnen, wo KI wirklich Zeit spart und wo sie sich nicht lohnt.", "Abläufe · Systeme · Prioritäten"],
+        ["Agenten und Automatisierungen nach Maß", "Wir bauen die Lösung um die Tools herum, die Sie schon nutzen. Ihr Team muss nichts Neues lernen, um davon zu profitieren.", "E-Mail · Kundenanfragen · Termine · Akquise"],
+        [`${PRODUCT} auf Ihrem Server`, `${PRODUCT} läuft auf Ihrer eigenen Infrastruktur und mit der KI, die Sie wählen, auch mit offenen Modellen ohne Cloud. Ihre Daten verlassen das Haus nicht.`, "Eigener Server · Eigene KI · Eigenes Firmenwissen"],
+        ["Einführung und Betreuung", "Wir richten alles ein, zeigen Ihrem Team, wie es damit arbeitet, und bleiben ansprechbar, wenn neue Aufgaben dazukommen.", "Einrichtung · Schulung · Weiterentwicklung"],
+      ],
+    },
+    method: {
+      eyebrow: "Ablauf",
+      title: "Vom ersten Gespräch bis zum laufenden Betrieb.",
+      steps: [
+        ["Erstgespräch", "15 Minuten, kostenlos", "Sie erzählen, wo es hakt. Wir sagen Ihnen offen, ob und wie KI dabei hilft."],
+        ["Analyse", "", "Wir schauen uns Ihre Abläufe und Systeme an und legen gemeinsam fest, woran wir den Erfolg messen."],
+        ["Umsetzung", "", "Wir bauen die Lösung in Ihre Systeme ein und testen sie gemeinsam mit Ihrem Team."],
+        ["Betrieb", "", "Ihr Team arbeitet mit der Lösung. Kommt eine neue Aufgabe dazu, entwickeln wir sie weiter."],
+      ],
+      cta: "Erstgespräch buchen",
+    },
+    faq: {
+      eyebrow: "FAQ",
+      title: "Häufige Fragen.",
+      items: [
+        [`Was ist der Unterschied zu ${PRODUCT}?`, `${PRODUCT} ist unser Produkt, das Sie selbst einrichten und nutzen. Mit ${COMPANY} Enterprise bauen wir für Sie: eigene Automatisierungen, Anbindungen an Ihre Systeme oder ${PRODUCT} auf Ihrem eigenen Server.`],
+        ["Wie lange dauert die Umsetzung?", "Das hängt vom Umfang ab. Im kostenlosen Erstgespräch schauen wir uns Ihr Vorhaben an und sagen Ihnen danach, wie lange es realistisch dauert."],
+        ["Funktioniert das mit unserer Software?", "In den meisten Fällen ja. Wir binden CRM, Kalender, Buchhaltung, Telefonanlagen und interne Datenbanken an. Fehlt eine Anbindung, bauen wir sie."],
+        ["Brauchen wir technisches Vorwissen?", "Nein. Konzeption, Entwicklung und Einrichtung übernehmen wir. Sie kennen Ihre Abläufe, um den Rest kümmern wir uns."],
+        ["Wie sicher sind unsere Daten?", "Sie entscheiden, wo Ihre Daten verarbeitet werden: mit lokalen KI-Modellen auf Ihren eigenen Servern oder bei europäischen Cloud-Diensten. Jeder Zugriff bleibt nachvollziehbar, und Ihre Daten werden nie zum Training von KI-Modellen verwendet."],
+        ["Was kostet das?", "Das Erstgespräch ist kostenlos. Danach bekommen Sie für jeden Schritt ein festes Angebot, ohne versteckte Kosten."],
+      ],
+      more: "Noch Fragen?",
+      moreCta: "Schreiben Sie uns",
+    },
+    contact: {
+      eyebrow: "Erstgespräch",
+      title: "Lassen Sie uns über Ihre Abläufe sprechen.",
+      sub: "15 Minuten per Video, kostenlos und unverbindlich. Nach der Buchung bekommen Sie sofort eine Bestätigung mit dem Link zum Gespräch.",
+      alt: "Kein passender Termin dabei? Schreiben Sie uns direkt:",
+    },
   },
 
   consent: {
@@ -362,14 +452,14 @@ export const de = {
   },
 
   footer: {
-    claim: "Firmenwissen und ein Team aus KI-Agenten. Persönlich umgesetzt und DSGVO-konform.",
-    product: "Plattform",
-    company: "Unternehmen",
+    claim: `${PRODUCT}: Firmenwissen und ein KI-Agent für jede Abteilung. Ein Produkt von ${COMPANY}, der KI-Agentur aus Hamburg.`,
+    product: PRODUCT,
+    company: COMPANY,
     legal: "Rechtliches",
     follow: "Folgen",
     links: {
-      how: "So funktioniert's", integrations: "Integrationen", agents: "Agenten",
-      about: "Über uns", faq: "FAQ", contact: "Kontakt", imprint: "Impressum", privacy: "Datenschutz",
+      platform: "Plattform", how: "So funktioniert's", integrations: "Integrationen", agents: "Agenten",
+      enterprise: "Enterprise-Beratung", about: "Über uns", faq: "FAQ", contact: "Kontakt", imprint: "Impressum", privacy: "Datenschutz",
       guide: "Guides",
     },
     rights: "Alle Rechte vorbehalten.",

@@ -284,18 +284,16 @@ h1, h2, h3, .font-display {
   scale: 1.1;
 }
 
-/* Pixel-Avatare */
-@keyframes pxBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.45px); } }
-@keyframes pxHop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.9px); } }
-@keyframes pxBlink { 0%, 92%, 100% { opacity: 1; } 94%, 97% { opacity: 0; } }
-@keyframes pxStepA { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
-@keyframes pxStepB { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
-.px-av .px-body { animation: pxBob 2.6s ease-in-out infinite; }
-.px-av .px-eyes { animation: pxBlink 4.2s steps(1) infinite; }
-.px-av .px-leg-b { opacity: 0; }
-.px-working .px-body { animation: pxHop .42s ease-in-out infinite; }
-.px-working .px-leg-a { animation: pxStepA .42s steps(1) infinite; }
-.px-working .px-leg-b { animation: pxStepB .42s steps(1) infinite; }
+/* Pixel-Avatare: schweben über ihrem Schatten und blinzeln, beim Arbeiten schneller (gleich wie in Solvo OS) */
+@keyframes pxFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.45px); } }
+@keyframes pxFloatFast { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.6px); } }
+@keyframes pxShadow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.82); opacity: .6; } }
+@keyframes pxBlink { 0%, 93%, 98%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.12); } }
+.px-av .px-body { animation: pxFloat 3s ease-in-out var(--px-d, 0s) infinite; }
+.px-av .px-shadow { animation: pxShadow 3s ease-in-out var(--px-d, 0s) infinite; transform-box: fill-box; transform-origin: center; }
+.px-av .px-eyes { animation: pxBlink 4.2s ease-in-out var(--px-d, 0s) infinite; transform-box: fill-box; transform-origin: center; }
+.px-working .px-body { animation: pxFloatFast .9s ease-in-out infinite; }
+.px-working .px-shadow { animation-duration: .9s; animation-delay: 0s; }
 
 /* ---------- Reduzierte Bewegung ---------- */
 @media (prefers-reduced-motion: reduce) {
