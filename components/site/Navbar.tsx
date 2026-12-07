@@ -4,15 +4,15 @@ import { useEffect, useState } from "react";
 import { Menu, X, Globe } from "lucide-react";
 import type { Dict, Locale } from "@/lib/i18n";
 import { LogoLockup } from "@/components/Logo";
-import { PRODUCT } from "@/lib/site";
+import { COMPANY } from "@/lib/site";
 
 /**
  * `base` setzt ein Präfix vor die Anker-Links (z. B. "/de" auf Unterseiten),
  * damit „Plattform“ & Co. zurück auf die Startseite führen.
- * `brand`/`home`: Produktseite zeigt „Solvo OS“, die Enterprise-Seite „Solvomind“.
+ * Logo ist immer die Firma Solvomind (Alis Wunsch 07.12.2026). `home`: wohin das Logo führt.
  * `t.switch` führt zur jeweils anderen Seite (Produkt ↔ Enterprise).
  */
-export default function Navbar({ t, locale, base = "", brand = PRODUCT, home, path = "" }: { t: Dict["nav"]; locale: Locale; base?: string; brand?: string; home?: string; path?: string }) {
+export default function Navbar({ t, locale, base = "", home, path = "" }: { t: Dict["nav"]; locale: Locale; base?: string; home?: string; path?: string }) {
   const [open, setOpen] = useState(false);
   const link = (h: string) => (h.startsWith("#") ? `${base}${h}` : h);
   const [scrolled, setScrolled] = useState(false);
@@ -40,8 +40,8 @@ export default function Navbar({ t, locale, base = "", brand = PRODUCT, home, pa
         {t.skip}
       </a>
       <nav className="relative mx-auto flex h-16 w-[min(100%-32px,1176px)] items-center justify-between gap-4">
-        <a href={home ?? `/${locale}`} aria-label={brand} className="inline-flex items-center">
-          <LogoLockup small name={brand} />
+        <a href={home ?? `/${locale}`} aria-label={COMPANY} className="inline-flex items-center">
+          <LogoLockup small name={COMPANY} />
         </a>
 
         <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center whitespace-nowrap text-[14px] font-medium text-fg/70 lg:flex">

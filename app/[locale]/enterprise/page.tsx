@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getDict, type Locale } from "@/lib/i18n";
-import { COMPANY } from "@/lib/site";
 import Navbar from "@/components/site/Navbar";
 import { EnterpriseHero, Services, Method, ReviewsSection } from "@/components/site/Enterprise";
 import { Founder, FAQ } from "@/components/site/Sections";
@@ -32,7 +31,7 @@ export default async function EnterprisePage({ params }: { params: Promise<{ loc
   const l = locale as Locale;
   return (
     <>
-      <Navbar t={{ ...t.nav, ...e.nav }} locale={l} brand={COMPANY} home={`/${l}/enterprise`} path="/enterprise" />
+      <Navbar t={{ ...t.nav, ...e.nav }} locale={l} home={`/${l}/enterprise`} path="/enterprise" />
       <main id="main">
         <EnterpriseHero t={e.hero} r={t.reviews} locale={l} />
         <Services t={e.services} />
