@@ -109,6 +109,21 @@ export const de = {
 
   band: { label: "Arbeitet mit den Tools, die Sie schon nutzen" },
 
+  compare: {
+    eyebrow: `Ohne und mit ${PRODUCT}`,
+    title: "Alles an einem Ort.\nUnd jeder Agent kennt Sie.",
+    sub: `Ohne ${PRODUCT} ist Ihre Arbeit über viele Websites und KI-Anbieter verteilt, und jede KI fängt wieder bei null an. Mit ${PRODUCT} arbeiten alle Agenten an einem Ort und teilen dasselbe Firmenwissen.`,
+    off: `Ohne ${PRODUCT}`,
+    on: `Mit ${PRODUCT}`,
+    you: "Sie",
+    newChat: "Neuer Chat",
+    agents: "8 Agenten",
+    memory: "Gemeinsames Firmenwissen",
+    facts: ["Wer Sie sind", "Was Ihre Firma macht", "Ihre Dateien und Vorlagen", "Was Sie den Agenten beibringen"],
+    offList: ["Jedes Tool und jede KI in einem eigenen Fenster", "Sie erklären Ihre Firma jedes Mal neu", "Niemand behält den Überblick"],
+    onList: ["Alle Agenten und Tools an einem Ort", "Jeder Agent weiß, wer Sie sind und was Sie machen", "Sie sehen auf einen Blick, wer woran arbeitet"],
+  },
+
   how: {
     eyebrow: "So funktioniert's",
     title: "Verbinden. Jobs festlegen. Arbeiten lassen.",

@@ -4,6 +4,7 @@ import { DEPARTMENTS } from "@/lib/departments";
 import Navbar from "@/components/site/Navbar";
 import Hero from "@/components/site/Hero";
 import LogoBand from "@/components/site/LogoBand";
+import Compare from "@/components/site/Compare";
 import HowItWorks from "@/components/site/HowItWorks";
 import Features from "@/components/site/Features";
 import Team from "@/components/site/Team";
@@ -41,6 +42,7 @@ export default async function SolvoOsPage({ params }: { params: Promise<{ locale
       <main id="main">
         <Hero t={t.hero} depts={t.depts} />
         <LogoBand label={t.band.label} />
+        <Compare t={t.compare} depts={t.depts} />
         <HowItWorks t={t.how} names={DEPARTMENTS.map((d) => t.depts[d.id].name)} />
         <Features t={t.features} depts={t.depts} locale={locale} jobs={DEPARTMENTS.map((d) => t.team.depts[d.id].jobs[0].title)} />
         <Team t={t.team} depts={t.depts} />

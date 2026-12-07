@@ -103,6 +103,21 @@ export const en: typeof de = {
 
   band: { label: "Works with the tools you already use" },
 
+  compare: {
+    eyebrow: `Without and with ${PRODUCT}`,
+    title: "Everything in one place.\nAnd every agent knows you.",
+    sub: `Without ${PRODUCT} your work is spread across many websites and AI providers, and every AI starts from zero. With ${PRODUCT} all agents work in one place and share the same company knowledge.`,
+    off: `Without ${PRODUCT}`,
+    on: `With ${PRODUCT}`,
+    you: "You",
+    newChat: "New chat",
+    agents: "8 agents",
+    memory: "Shared company knowledge",
+    facts: ["Who you are", "What your company does", "Your files and templates", "What you teach the agents"],
+    offList: ["Every tool and every AI in its own window", "You explain your company again and again", "Nobody keeps the overview"],
+    onList: ["All agents and tools in one place", "Every agent knows who you are and what you do", "See at a glance who is working on what"],
+  },
+
   how: {
     eyebrow: "How it works",
     title: "Connect. Set the jobs. Let it run.",
