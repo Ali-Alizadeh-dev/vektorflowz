@@ -245,7 +245,7 @@ export default async function ProzessAuditGuide({ params }: { params: Promise<{ 
               <p className="mx-auto mt-3 max-w-[460px] text-[15.5px] leading-[1.6] text-muted">
                 Im kostenlosen Erstgespräch gehen wir Ihre Abläufe zusammen durch. Danach wissen Sie, womit Sie anfangen können.
               </p>
-              <a href={BOOKING} className="btn btn-primary mt-6">{t.final.cta}</a>
+              <a href={BOOKING} className="btn btn-primary mt-6">Erstgespräch buchen</a>
               <p className="mt-4 text-[0.8rem] text-muted-2">{t.final.foot}</p>
             </div>
           </div>

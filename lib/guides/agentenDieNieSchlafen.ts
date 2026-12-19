@@ -12,7 +12,7 @@
 export const GUIDE_PATH = "/de/guides/agenten-die-nie-schlafen";
 
 export const GUIDE_META = {
-  title: "Agenten, die nie schlafen: Claude arbeitet mit Insomnia weiter, auch wenn der Laptop zu ist | solvomind",
+  title: "Agenten, die nie schlafen: Claude arbeitet mit Insomnia weiter, auch wenn der Laptop zu ist | Solvomind",
   description:
     "Schritt für Schritt: Mit der kostenlosen Mac-App Insomnia arbeitet Claude Code weiter, auch wenn der Deckel zu ist. Installation, passende Aufgaben, ehrliche Grenzen bei Akku, Hitze und Browser.",
 };

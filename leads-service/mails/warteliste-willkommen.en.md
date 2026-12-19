@@ -1,20 +1,20 @@
-Betreff: You are on the Solvo OS waitlist
+Betreff: You are on the Solvomind waitlist
 Vorschau: We will get in touch as soon as you can start.
 
 Hello,
 
-thank you, your address is confirmed. You are now on the Solvo OS waitlist.
+thank you, your address is confirmed. You are now on the Solvomind waitlist.
 
-We will let you know as soon as you can use Solvo OS for your company. Until then, here is everything about Solvo OS:
+We will let you know as soon as you can use Solvomind for your company. Until then, here is everything about Solvomind:
 
-[See Solvo OS]({Produkt-Link})
+[See Solvomind]({Produkt-Link})
 
-Questions, or would you like to see Solvo OS first? Simply reply to this email.
+Questions, or would you like to see Solvomind first? Simply reply to this email.
 
 Best regards
 Ali Alizadeh
-solvomind
+Solvomind
 
 ---
-You are getting this email because you joined the Solvo OS waitlist on solvomind.de. No more emails? [Unsubscribe]({Abmeldelink})
-solvomind · [Legal notice]({Impressum}) · [Privacy]({Datenschutz})
+You are getting this email because you joined the Solvomind waitlist on solvomind.de. No more emails? [Unsubscribe]({Abmeldelink})
+Solvomind · [Legal notice]({Impressum}) · [Privacy]({Datenschutz})

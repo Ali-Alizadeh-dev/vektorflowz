@@ -1,7 +1,7 @@
 import LegalLayout from "@/components/LegalLayout";
 import type { Locale } from "@/lib/i18n";
 
-export const metadata = { title: "Impressum | solvomind" };
+export const metadata = { title: "Impressum | Solvomind" };
 
 export default async function ImpressumPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -15,7 +15,7 @@ export default async function ImpressumPage({ params }: { params: Promise<{ loca
       <p>
         Ali Alizadeh
         <br />
-        solvomind
+        Solvomind
         <br />
         Washingtonallee 35
         <br />
@@ -61,20 +61,6 @@ export default async function ImpressumPage({ params }: { params: Promise<{ loca
         Ali Alizadeh
         <br />
         Washingtonallee 35, 22111 Hamburg
-      </p>
-
-      <h2>EU-Streitschlichtung</h2>
-      <p>
-        Die Europäische Kommission stellt eine Plattform zur
-        Online-Streitbeilegung (OS) bereit:{" "}
-        <a
-          href="https://ec.europa.eu/consumers/odr/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          https://ec.europa.eu/consumers/odr/
-        </a>
-        . Meine E-Mail-Adresse finden Sie oben im Impressum.
       </p>
 
       <h2>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>

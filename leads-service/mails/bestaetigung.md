@@ -11,8 +11,8 @@ Bitte bestätigen Sie noch kurz Ihre E-Mail-Adresse. Danach schicke ich Ihnen ge
 
 Viele Grüße
 Ali Alizadeh
-solvomind
+Solvomind
 
 ---
 Sie haben nichts angefordert? Dann ignorieren Sie diese Mail einfach, Ihre Adresse wird nach {Tage} Tagen gelöscht.
-solvomind · [Impressum]({Impressum}) · [Datenschutz]({Datenschutz})
+Solvomind · [Impressum]({Impressum}) · [Datenschutz]({Datenschutz})

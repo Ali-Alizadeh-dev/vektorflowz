@@ -15,7 +15,7 @@ export type Tool = {
   icon?: SimpleIcon;
   /** … oder ein Kürzel, wenn es kein freies Logo gibt. */
   mono?: { text: string; color: string };
-  /** In Solvo OS vorbereitet, aber noch nicht verbindbar. Nur im Integrations-Raster und dort mit „Geplant“ zeigen. */
+  /** In Solvomind vorbereitet, aber noch nicht verbindbar. Nur im Integrations-Raster und dort mit „Geplant“ zeigen. */
   planned?: boolean;
 };
 
@@ -27,7 +27,7 @@ const m = (id: string, name: string, cat: ToolCategory, text: string, color: str
 });
 
 /**
- * Nur Apps, die Solvo OS wirklich anbietet. Quelle: solveOS
+ * Nur Apps, die Solvomind wirklich anbietet. Quelle: solveOS
  * backend/src/solveos_backend/core/connectors/catalog.py, `APPS` ohne `UNLISTED` (Stand 19.12.2026).
  * Apps, deren feste Anmeldung dort noch fehlt (`SIGNIN`: Google, Slack, HubSpot), stehen hier als `planned`.
  */
@@ -53,7 +53,7 @@ export const TOOLS: Tool[] = [
   { ...t("slack", "chat", siSlack), planned: true },
 ];
 
-/** KI-Logos: Claude für die KI von Solvo, die anderen nur für „Ohne Solvo OS“ im Vergleich. */
+/** KI-Logos: Claude für die KI von Solvomind, die anderen nur für „Ohne Solvomind“ im Vergleich. */
 const MODELS: Tool[] = [
   { id: "claude", name: "Claude", cat: "docs", icon: siClaude },
   { id: "openai", name: "ChatGPT", cat: "docs", icon: siOpenai },

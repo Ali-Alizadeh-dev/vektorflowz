@@ -7,7 +7,7 @@
 export const GUIDE_PATH = "/de/guides/ki-buchhaltung";
 
 export const GUIDE_META = {
-  title: "KI-Buchhaltung mit Lexware oder DATEV: Kostenloser Leitfaden | solvomind",
+  title: "KI-Buchhaltung mit Lexware oder DATEV: Kostenloser Leitfaden | Solvomind",
   description:
     "Schritt für Schritt: Claude per Chrome-Extension auf Ihre Buchhaltung in Lexware oder DATEV loslassen – inklusive Beispiel-Prompt, Sicherheitsregeln und dem Weg zum Agenten, der nachts allein arbeitet.",
 };

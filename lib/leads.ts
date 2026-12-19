@@ -32,12 +32,12 @@ export const INTEREST_OPTIONS = [
 export const WAITLIST = "warteliste";
 
 /**
- * Einwilligung für die Warteliste von Solvo OS, je Sprache. Wird mitgespeichert
+ * Einwilligung für die Warteliste von Solvomind, je Sprache. Wird mitgespeichert
  * wie CONSENT_TEXT; bei inhaltlichen Änderungen die Version hochzählen.
  */
 export const WAITLIST_CONSENT = {
-  de: "[w1] Ja, sagen Sie mir per E-Mail Bescheid, sobald ich Solvo OS nutzen kann. Dafür speichert Solvomind meine E-Mail-Adresse und, falls angegeben, den Firmennamen. Abmeldung jederzeit mit einem Klick.",
-  en: "[w1] Yes, let me know by email as soon as I can use Solvo OS. For this, Solvomind stores my email address and, if given, my company name. Unsubscribe any time with one click.",
+  de: "[w2] Ja, sagen Sie mir per E-Mail Bescheid, sobald ich Solvomind nutzen kann. Dafür speichert Solvomind meine E-Mail-Adresse und, falls angegeben, den Firmennamen. Abmeldung jederzeit mit einem Klick.",
+  en: "[w2] Yes, let me know by email as soon as I can use Solvomind. For this, Solvomind stores my email address and, if given, my company name. Unsubscribe any time with one click.",
 } as const;
 
 /** Sichtbarer Teil der Einwilligung (ohne Versionskennung). */

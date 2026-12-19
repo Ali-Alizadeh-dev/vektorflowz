@@ -1,9 +1,6 @@
 /**
- * Zentrale Angaben der Seite. Produkt- und Firmenname stehen NUR hier – wer sie
- * ändern will, ändert diese eine Zeile.
- * Solvomind = die Firma. Solvo OS = das Produkt (Startseite seit 19.12.2026).
+ * Zentrale Angaben der Seite. Firma und Produkt heißen beide Solvomind (Ali, 20.12.2026).
  */
-export const PRODUCT = "Solvo OS";
 export const COMPANY = "Solvomind";
 
 export const SITE = {

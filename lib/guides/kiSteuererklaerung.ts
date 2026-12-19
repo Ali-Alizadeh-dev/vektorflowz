@@ -7,7 +7,7 @@
 export const GUIDE_PATH = "/de/guides/ki-steuererklaerung";
 
 export const GUIDE_META = {
-  title: "Steuererklärung mit Claude und ELSTER: Kostenloser Leitfaden | solvomind",
+  title: "Steuererklärung mit Claude und ELSTER: Kostenloser Leitfaden | Solvomind",
   description:
     "Schritt für Schritt: Claude sammelt Belege aus Ordner, Postfach und Cloud, stellt die fehlenden Fragen und trägt die Werte in Mein ELSTER ein. Abgeschickt wird erst nach Ihrer Prüfung.",
 };

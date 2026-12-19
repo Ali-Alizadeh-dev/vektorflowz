@@ -137,7 +137,7 @@ export function createDashboard(db, { pendingDays }) {
     const week = count((l) => Date.now() - Date.parse(l.created_at) < 7 * 864e5);
     const talks = count((l) => l.stage === "gespraech" || l.stage === "kunde");
     const rate = total ? Math.round((everConfirmed / total) * 100) : 0;
-    // Warteliste für Solvo OS (Slug „warteliste“ in der Spalte guides)
+    // Warteliste für Solvomind (Slug „warteliste“ in der Spalte guides)
     const onWait = leads.filter((l) => l.status !== "unsubscribed" && l.guides.split(",").includes("warteliste"));
     const waitOk = onWait.filter((l) => l.status === "confirmed").length;
 
@@ -193,7 +193,7 @@ export function createDashboard(db, { pendingDays }) {
         ${kpi("Bestätigt", confirmed, "dürfen angeschrieben werden")}
         ${kpi("Bestätigungsquote", `${rate}&thinsp;%`, `${pending} warten noch auf Bestätigung`)}
         ${kpi("Gespräche", talks, "Vertriebsstatus Gespräch oder Kunde")}
-        ${kpi("Warteliste Solvo OS", waitOk, `bestätigt · ${onWait.length - waitOk} warten noch auf Bestätigung`)}
+        ${kpi("Warteliste Solvomind", waitOk, `bestätigt · ${onWait.length - waitOk} warten noch auf Bestätigung`)}
       </div>
 
       <div class="grid2">

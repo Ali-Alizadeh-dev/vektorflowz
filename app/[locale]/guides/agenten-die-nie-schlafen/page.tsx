@@ -72,7 +72,7 @@ export default async function AgentenDieNieSchlafenGuide({ params }: { params: P
           {/* CTA oben */}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-line bg-surface px-5 py-4">
             <p className="max-w-[440px] text-[14.5px] leading-snug text-muted">
-              <b className="text-fg">Lieber einmal gemeinsam einrichten?</b> Im kostenlosen Erstgespräch richten wir den Ablauf mit Ihnen ein und sagen Ihnen, wo er an Grenzen stößt.
+              <b className="text-fg">Lieber einmal gemeinsam einrichten?</b> Im kostenlosen Erstgespräch besprechen wir den Ablauf mit Ihnen und sagen Ihnen, wo er an Grenzen stößt.
             </p>
             <a href={BOOKING} className="btn btn-light btn-sm">Erstgespräch buchen</a>
           </div>
@@ -299,7 +299,7 @@ export default async function AgentenDieNieSchlafenGuide({ params }: { params: P
                 Im kostenlosen Erstgespräch schauen wir, welche Aufgaben bei Ihnen über Nacht laufen könnten, und sagen Ihnen ehrlich, wann der
                 Laptop reicht und wann sich ein eigener Agent lohnt.
               </p>
-              <a href={BOOKING} className="btn btn-primary mt-6">{t.final.cta}</a>
+              <a href={BOOKING} className="btn btn-primary mt-6">Erstgespräch buchen</a>
               <p className="mt-4 text-[0.8rem] text-muted-2">{t.final.foot}</p>
             </div>
           </div>

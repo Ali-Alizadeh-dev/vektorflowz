@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import type { Dict, Locale } from "@/lib/i18n";
 import Reviews, { RatingBadge } from "./Reviews";
 
-/** „Wer dahinter steht“: Gründer mit Foto und die Google-Bewertungen von Solvomind (aus Projekten, nicht zu Solvo OS). */
+/** „Wer dahinter steht“: Gründer mit Foto und die Google-Bewertungen von Solvomind (aus Projekten, nicht zum Produkt). */
 export default function Origin({ t, r, locale }: { t: Dict["origin"]; r: Dict["reviews"]; locale: Locale }) {
   return (
     <section id="ueber-uns" className="sec sec-paper">

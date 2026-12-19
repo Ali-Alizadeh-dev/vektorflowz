@@ -1,5 +1,5 @@
 /**
- * Lead-Dienst für die Guides und die Warteliste von Solvo OS auf solvomind.de
+ * Lead-Dienst für die Guides und die Warteliste von Solvomind auf solvomind.de
  *
  * Die Warteliste ist ein Eintrag „warteliste“ in der Spalte guides. Dafür gibt es
  * eigene Mails (mails/warteliste-*.md, auch auf Englisch) und eigene Seiten.
@@ -115,7 +115,7 @@ for (const [col, def] of [
 
 const now = () => new Date().toISOString();
 
-/** Slug der Warteliste für Solvo OS (steht wie ein Guide in der Spalte guides). */
+/** Slug der Warteliste für Solvomind (steht wie ein Guide in der Spalte guides). */
 const WAITLIST = "warteliste";
 const latestSlug = (lead) => lead.guides.split(",").filter(Boolean).pop() || "";
 const onWaitlist = (lead) => latestSlug(lead) === WAITLIST;
@@ -233,7 +233,7 @@ function mailVars(lead, guideTitle) {
     Vorname: lead.name,
     "Guide-Titel": guideTitle || lead.guide_title || guideLabel(slug),
     "Guide-Link": guideLink(lead),
-    "Produkt-Link": `${SITE_URL}/${langOf(lead)}/solvo-os`,
+    "Produkt-Link": `${SITE_URL}/${langOf(lead)}`,
     "Bestätigungslink": `${LINK_BASE}/bestaetigen?t=${lead.token}`,
     Abmeldelink: `${LINK_BASE}/abmelden?t=${lead.token}`,
     Terminlink: BOOKING_URL,
@@ -455,12 +455,12 @@ const toGuide = (lead) => `<a class="btn" href="${esc(guideLink(lead))}">Zum Gui
 const WAIT_PAGES = {
   de: {
     confirmTitle: "Warteliste bestätigen",
-    confirmText: (email) => `Ein Klick noch: Damit bestätigen Sie, dass Sie auf die Warteliste für Solvo OS möchten und wir Ihnen dazu an <b>${esc(email)}</b> E-Mails schicken dürfen.`,
+    confirmText: (email) => `Ein Klick noch: Damit bestätigen Sie, dass Sie auf die Warteliste für Solvomind möchten und wir Ihnen dazu an <b>${esc(email)}</b> E-Mails schicken dürfen.`,
     confirmBtn: "Jetzt bestätigen",
     doneTitle: "Sie stehen auf der Warteliste.",
-    doneText: "Danke! Wir sagen Ihnen Bescheid, sobald Sie Solvo OS für Ihr Unternehmen nutzen können.",
+    doneText: "Danke! Wir sagen Ihnen Bescheid, sobald Sie Solvomind für Ihr Unternehmen nutzen können.",
     already: "Schon erledigt. Sie stehen auf der Warteliste.",
-    toProduct: "Zurück zu Solvo OS",
+    toProduct: "Zurück zu Solvomind",
     unsubTitle: "Abmelden",
     unsubText: (email) => `Sie möchten keine E-Mails mehr an <b>${esc(email)}</b> bekommen und nicht mehr auf der Warteliste stehen?`,
     unsubBtn: "Abmelden",
@@ -469,12 +469,12 @@ const WAIT_PAGES = {
   },
   en: {
     confirmTitle: "Confirm the waitlist",
-    confirmText: (email) => `One more click: this confirms that you want to join the Solvo OS waitlist and that we may email you about it at <b>${esc(email)}</b>.`,
+    confirmText: (email) => `One more click: this confirms that you want to join the Solvomind waitlist and that we may email you about it at <b>${esc(email)}</b>.`,
     confirmBtn: "Confirm now",
     doneTitle: "You are on the waitlist.",
-    doneText: "Thank you! We will let you know as soon as you can use Solvo OS for your company.",
+    doneText: "Thank you! We will let you know as soon as you can use Solvomind for your company.",
     already: "Already done. You are on the waitlist.",
-    toProduct: "Back to Solvo OS",
+    toProduct: "Back to Solvomind",
     unsubTitle: "Unsubscribe",
     unsubText: (email) => `You no longer want emails to <b>${esc(email)}</b> and want to leave the waitlist?`,
     unsubBtn: "Unsubscribe",
@@ -482,7 +482,7 @@ const WAIT_PAGES = {
     unsubDoneText: "You will not get any more emails from us.",
   },
 };
-const toProduct = (lead) => `<a class="btn" href="${SITE_URL}/${langOf(lead)}/solvo-os">${WAIT_PAGES[langOf(lead)].toProduct}</a>`;
+const toProduct = (lead) => `<a class="btn" href="${SITE_URL}/${langOf(lead)}">${WAIT_PAGES[langOf(lead)].toProduct}</a>`;
 
 /** Seite nach dem Klick auf Bestätigen bzw. Abmelden. */
 function donePage(kind, lead) {

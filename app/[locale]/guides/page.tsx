@@ -6,7 +6,7 @@ import Navbar from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Closing";
 import { GUIDES, GUIDES_PATH, guideHref } from "@/lib/guides";
 
-const TITLE = "Guides: Kostenlose KI-Leitfäden | solvomind";
+const TITLE = "Guides: Kostenlose KI-Leitfäden | Solvomind";
 const DESCRIPTION = "Kostenlose Leitfäden, Prompts und Vorlagen, mit denen Sie KI in Ihrem Unternehmen selbst ausprobieren können.";
 
 export const metadata: Metadata = {

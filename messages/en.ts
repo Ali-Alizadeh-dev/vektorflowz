@@ -1,11 +1,11 @@
-import { COMPANY, PRODUCT, SITE } from "@/lib/site";
+import { COMPANY, SITE } from "@/lib/site";
 import type { de } from "./de";
 
 /** English copy. Same structure as de.ts (enforced by the type below). */
 export const en: typeof de = {
   meta: {
-    title: `${PRODUCT}: an AI agent for every department | ${COMPANY}`,
-    description: `${PRODUCT} brings your company knowledge together and gives every department its own AI agent. Answers come with a source, and by default nothing goes out without your approval. Made by ${COMPANY} in Hamburg.`,
+    title: `${COMPANY}: an AI agent for every department`,
+    description: `${COMPANY} brings your company knowledge together and gives every department its own AI agent. Answers come with a source, and by default nothing goes out without your approval. Made in Hamburg.`,
     ogLocale: "en_US",
   },
 
@@ -39,7 +39,7 @@ export const en: typeof de = {
   hero: {
     titleA: "Your company keeps working.",
     titleB: "Even after your team clocks out.",
-    sub: `${PRODUCT} gives every department its own AI agent. It knows your company, works inside your apps and runs recurring jobs on a schedule. By default, nothing leaves your business without your approval.`,
+    sub: `${COMPANY} gives every department its own AI agent. It knows your company, works inside your apps and runs recurring jobs on a schedule. By default, nothing leaves your business without your approval.`,
     cta: "Join the waitlist",
     cta2: "How it works",
     try: "Try:",
@@ -48,8 +48,8 @@ export const en: typeof de = {
     searching: "Searching {n} sources",
     meta: "{n} sources · 1.4s",
     asked: "You asked",
-    statusAsking: "Asking",
-    statusThinking: "Thinking",
+    statusAsking: "Asking …",
+    statusThinking: "Thinking …",
     statusAnswering: "Answering …",
     statusDone: "Answered in 1.4s",
     caption: "COMPANY KNOWLEDGE",
@@ -88,11 +88,11 @@ export const en: typeof de = {
   band: { label: "Apps you can connect" },
 
   compare: {
-    eyebrow: `Without and with ${PRODUCT}`,
+    eyebrow: `Without and with ${COMPANY}`,
     title: "Everything in one place.\nAnd every agent knows you.",
-    sub: `Without ${PRODUCT} your work is spread across many websites and AI providers, and every AI starts from zero. With ${PRODUCT} all agents work in one place and share the same company knowledge.`,
-    off: `Without ${PRODUCT}`,
-    on: `With ${PRODUCT}`,
+    sub: `Without ${COMPANY} your work is spread across many websites and AI providers, and every AI starts from zero. With ${COMPANY} all agents work in one place and share the same company knowledge.`,
+    off: `Without ${COMPANY}`,
+    on: `With ${COMPANY}`,
     greet: "How can I help?",
     context: "Quick context on our company: we are …",
     explained: "Company explained {n}×",
@@ -110,7 +110,7 @@ export const en: typeof de = {
       hello: "Good morning, Sam.",
       lines: "Let's make good use of the morning. One approval is waiting for you – best to look at that first. Tell me what's coming up – I'll pass it to the right agent.",
       question: "What did the agents get done today?",
-      model: "Standard",
+      model: "Balanced",
       waitingHead: "Waiting for you",
       recentHead: "Recently done",
       waitDetail: "waiting for your approval",
@@ -142,12 +142,12 @@ export const en: typeof de = {
       addAgent: "Add agent",
       diagram: "Diagram",
       list: "List",
-      zentrale: "Hub",
-      orchestrator: "Orchestrator",
+      headAgent: "Head agent",
+      leads: "Leads the team",
       metricAgents: "Agents",
       jobsForAll: "Jobs for everyone",
       distributes: "hands out tasks",
-      talk: "Talk to the hub",
+      talk: "Talk to the head agent",
       knowledge: "Company knowledge",
       knowledgeSub: "Every agent reads it",
       look: "View",
@@ -217,11 +217,11 @@ export const en: typeof de = {
     tour: {
       off: ["Without", "Every app in its own window, every AI starts from zero."],
       home: ["Home", "Greets you with what is waiting today and what is already done."],
-      agents: ["Agents", "One agent per department, several working at once. The hub hands out the tasks."],
+      agents: ["Agents", "One agent per department, several working at once. The head agent hands out the tasks."],
       jobs: ["Jobs", "Ten tasks run side by side, on a schedule or as soon as an email arrives."],
       knowledge: ["Knowledge", "Your company stored once. Every agent reads it."],
       apps: ["Apps", "Inbox, notes, tasks and payments are connected instead of open in many windows."],
-      ask: ["Chat", "One question to the hub, and it knows where every department stands."],
+      ask: ["Chat", "One question to the head agent, and it knows where every department stands."],
       approval: ["Approval", "Anything that changes something waits for your click, unless an admin has permanently allowed the action."],
     },
     offList: [
@@ -259,7 +259,7 @@ export const en: typeof de = {
   },
 
   features: {
-    eyebrow: `What ${PRODUCT} does`,
+    eyebrow: `What ${COMPANY} does`,
     title: "Knows your company.\nDoes the work.",
     answers: {
       title: "Answers with sources.",
@@ -273,7 +273,7 @@ export const en: typeof de = {
     },
     agents: {
       title: "An agent for every department.",
-      text: "Each agent has its own tone, rules and department knowledge. A central agent keeps the overview and hands tasks to the right one.",
+      text: "Each agent has its own tone, rules and department knowledge. The head agent keeps the overview and hands tasks to the right one.",
       running: "Running",
       skills: "jobs",
       counts: [18, 14, 16, 15, 17, 12, 10, 11],
@@ -302,7 +302,7 @@ export const en: typeof de = {
     },
     briefing: {
       title: "A daily briefing for everyone.",
-      text: "Every morning each person sees what the agents finished, what is waiting for approval, and which emails matter. It can also arrive by email.",
+      text: "Anyone who switches it on sees each morning what their own jobs finished, what is waiting for approval, and which emails matter. It can also arrive by email.",
       from: "Daily briefing",
       time: "Tue, 7:30",
       hello: "Good morning, Sam.",
@@ -310,13 +310,13 @@ export const en: typeof de = {
     },
     private: {
       title: "Every app for the right people only.",
-      text: "For each app you decide who may use it: everyone, admins only or specific departments. Private chats are visible only to the person who started them.",
+      text: "For each app you decide who may use it: everyone, admins only or specific departments. Chats can only be read by the person who started them.",
       connecting: "Setting up …",
       rows: [["gmail", "info@yourcompany.com", "Everyone", "all"], ["monday", "Projects", "Operations", "lock"], ["paypal", "Payments", "Finance", "lock"], ["stripe", "Invoices", "Admins only", "lock"], ["linkedin", "Posts", "Marketing", "lock"]],
     },
     providers: {
-      title: "AI by Solvo. EU only.",
-      text: `${PRODUCT} comes with its own AI: Claude, via AWS and only in the EU. You don't need your own AI account. Usage is included in the subscription and is deducted in credits.`,
+      title: "AI included. EU only.",
+      text: `${COMPANY} comes with its own AI: Claude, via AWS and only in the EU. You don't need your own AI account. Usage is included in the subscription and is deducted in credits.`,
       badge: "No AI account of your own needed",
       rows: [["Claude", "Via AWS, EU only"], ["Nothing stored", "The AI service keeps none of your content"], ["Included", "Usage in credits"]],
     },
@@ -413,7 +413,7 @@ export const en: typeof de = {
   integrations: {
     eyebrow: "Integrations",
     title: "Connects to your tools.",
-    sub: `These apps connect to ${PRODUCT}. Anything still to come is marked as planned. Outlook and Microsoft 365 are not supported at the moment.`,
+    sub: `These apps connect to ${COMPANY}. Anything still to come is marked as planned. Outlook and Microsoft 365 are not supported at the moment.`,
     all: "All",
     cats: {
       mail: "Email", meetings: "Meetings & calendar", docs: "Files & notes", projects: "Tasks & projects",
@@ -473,13 +473,13 @@ export const en: typeof de = {
         note: "Not a subscription, but a project of its own.",
         cta: "Book a call",
         features: [
-          `${PRODUCT} on server instances you choose`,
+          `${COMPANY} on a server of your choice`,
           "Your own AI models, if you wish",
           "Price by agreement",
         ],
       },
     },
-    waitNote: `${PRODUCT} can't be booked yet. Join the waitlist and we'll let you know as soon as it starts.`,
+    waitNote: `${COMPANY} can't be booked yet. Join the waitlist and we'll let you know as soon as it starts.`,
     calc: {
       title: "What does it cost for your team?",
       label: "People in your company",
@@ -492,7 +492,7 @@ export const en: typeof de = {
     },
     info: [
       ["What are credits?", `Every plan includes credits each month, shared by your whole team. Every answer shows how many it cost. With the Fast level they go further, with Thorough less far. Unused credits do not expire. You can use them for as long as your subscription runs.`],
-      ["What if we run out of credits?", `The AI stops until you top up. You can do that in ${PRODUCT} with an active subscription: 10,000, 25,000, 50,000 or 100,000 credits for €10, €25, €50 or €100, net, plus VAT.`],
+      ["What if we run out of credits?", `The AI stops until you top up. You can do that in ${COMPANY} with an active subscription: 10,000, 25,000, 50,000 or 100,000 credits for €10, €25, €50 or €100, net, plus VAT.`],
       ["Which AI is behind it?", "Claude, via AWS and only in the EU. For each agent you pick one of three levels: Fast, Balanced or Thorough."],
     ] as [string, string][],
   },
@@ -512,27 +512,27 @@ export const en: typeof de = {
     eyebrow: "FAQ",
     title: "Questions, answered.",
     items: [
-      [`What is ${PRODUCT}?`, `With ${PRODUCT}, AI agents work in the background of your company. Each department gets its own agent. It works with your connected apps, such as inbox, notes, tasks and payments, and does the jobs you described to it. You see every step. Anything that leaves your business waits for your approval, unless an admin has permanently allowed the action.`],
+      [`What is ${COMPANY}?`, `With ${COMPANY}, AI agents work in the background of your company. Each department gets its own agent. It works with your connected apps, such as inbox, notes, tasks and payments, and does the jobs you described to it. You see every step. Anything that leaves your business waits for your approval, unless an admin has permanently allowed the action.`],
       ["How does an agent do a job?", "You describe the job in plain sentences, for example: \"Check open invoices every morning and prepare payment reminders.\" The agent then works on a schedule or whenever a new email arrives. It reads your apps, uses your company knowledge and names its sources. It brings the result to you for approval."],
-      ["Which AI does it use?", `AI by Solvo: Claude, via AWS and only in the EU. You don't need your own account or provider. For each agent you pick one of three levels: Fast, Balanced or Thorough.`],
-      ["What can the agents do without me?", "Read, search and write drafts. Anything that changes something or leaves your business, such as an email, a post or a new task, waits for your approval first. An admin can permanently allow individual actions, and the agent then no longer asks for those. Scheduled jobs always ask. Every action is logged."],
+      ["Which AI does it use?", `Claude, via AWS and only in the EU. You don't need your own account or provider. For each agent you pick one of three levels: Fast, Balanced or Thorough.`],
+      ["What can the agents do without me?", "Read, search and write drafts. Anything that changes something or leaves your business, such as an email, a post or a new task, waits for your approval first. An admin can permanently allow individual actions, and the agent then no longer asks for those. Jobs that start on their own always ask. Every action an agent takes is logged."],
       ["Can the agents make mistakes?", "Yes, like any AI. Please check results before you use or approve them. The sources in the answer help with that."],
       ["Where is our data stored?", "In AWS data centres in the EU. For apps you connect, the rules of each provider apply."],
       ["Isn't the AI a US service?", "Claude is made by Anthropic, a US company, but we run it on AWS in the EU. AWS does not pass your content on to Anthropic, does not store it after the answer and does not train AI with it. AWS itself belongs to a US group."],
       ["How is our data protected?", "The connection is encrypted, and disks and backups are encrypted with AES-256. We also encrypt the access to each of your apps individually. Passwords are stored in a way that nobody can read them."],
-      ["Who at Solvo can see our data?", "In our admin area we see company, contact person, subscription and usage, but no chats, files or company knowledge. For maintenance, a small number of people have technical access to the server."],
+      [`Who at ${COMPANY} can see our data?`, "In our admin area we see company, contact person, subscription and usage, but no chats, files or company knowledge. For maintenance, a small number of people have technical access to the server."],
       ["Is our data kept apart from other companies?", "Yes. Every company has its own knowledge database and its own folder for its files."],
-      ["Who can see my chats?", `In ${PRODUCT}, only you. Admins and owners cannot read your chats there either.`],
+      ["Who can see my chats?", "In the app, only you can read your chats. Admins and owners cannot. In the activity log, admins see who worked with which agent and when, and which actions were taken, but not what you wrote. If you rate an answer, admins see your rating and your reason."],
       ["How do I keep costs under control?", "The AI is included in the subscription, with a monthly amount of credits. Every answer shows how many credits it cost. On top, you set a monthly budget for the whole company or for individual agents. Once it is used up, the agents stop."],
-      ["Do we need technical knowledge?", `No. You create agents and jobs in the chat, in plain sentences. If you would like help with setup, ${COMPANY} takes care of it.`],
+      ["Do we need technical knowledge?", `No. You create agents and jobs in the chat, in plain sentences. If you would like help with setup, we are happy to do it for you.`],
     ],
     more: "More questions?",
     moreCta: "Write to us",
   },
 
   final: {
-    title: `Ready for your own ${PRODUCT}?`,
-    sub: `In 15 minutes we show you ${PRODUCT} and look at which jobs your agents could take on first.`,
+    title: "Ready for your own AI agents?",
+    sub: `In 15 minutes we show you ${COMPANY} and look at which jobs your agents could take on first.`,
     cta: "Book a demo",
     cta2: "Send a message",
     foot: "Free · 15 minutes · by video",
@@ -540,8 +540,8 @@ export const en: typeof de = {
 
   waitlist: {
     eyebrow: "Waitlist",
-    title: `Ready for your own ${PRODUCT}?`,
-    sub: `${PRODUCT} is not openly available yet. Join the waitlist and we will let you know as soon as you can use it in your company.`,
+    title: "Ready for your own AI agents?",
+    sub: `${COMPANY} is not openly available yet. Join the waitlist and we will let you know as soon as you can use it in your company.`,
     email: "Email address",
     emailPh: "name@company.com",
     company: "Company",
@@ -559,7 +559,7 @@ export const en: typeof de = {
     sentText: "We have sent an email to {email}. Please confirm your address in it. Only then are you on the waitlist.",
     sentHint: "No email? Please also check your spam folder.",
     doneTitle: "You are on the waitlist.",
-    doneText: `We will let you know as soon as you can use ${PRODUCT}.`,
+    doneText: `We will let you know as soon as you can use ${COMPANY}.`,
     demo: "Rather see it first?",
     demoCta: "Book a demo",
     foot: "No commitment · unsubscribe any time with one click",
@@ -574,10 +574,10 @@ export const en: typeof de = {
 
   origin: {
     eyebrow: "Who is behind it",
-    title: `${PRODUCT} is made by ${COMPANY}.`,
+    title: `Ali Alizadeh is behind ${COMPANY}.`,
     text: [
-      `Ali Alizadeh founded ${COMPANY} in Hamburg and develops ${PRODUCT}. We use it ourselves every day in marketing, sales and accounting.`,
-      `Any questions go straight to Ali, by phone, email or video. That includes running ${PRODUCT} on a server of your own.`,
+      `Ali founded ${COMPANY} in Hamburg and develops it. We use it ourselves too, in marketing, sales and accounting.`,
+      `Any questions go straight to Ali, by email or video. That includes running ${COMPANY} on a server of your own.`,
     ],
     name: "Ali Alizadeh",
     role: "Founder",
@@ -585,7 +585,7 @@ export const en: typeof de = {
   },
 
   reviews: {
-    title: `What clients say about ${COMPANY}`,
+    title: "What clients say about our projects",
     count: "{n} reviews on Google",
     source: "Google review (German)",
     view: "View",
@@ -607,9 +607,9 @@ export const en: typeof de = {
   },
 
   footer: {
-    claim: `${PRODUCT} gives every department its own AI agent. Made by ${COMPANY} in Hamburg.`,
-    product: PRODUCT,
-    company: COMPANY,
+    claim: `${COMPANY} gives every department its own AI agent.`,
+    product: "Product",
+    company: "Company",
     legal: "Legal",
     follow: "Follow",
     links: {

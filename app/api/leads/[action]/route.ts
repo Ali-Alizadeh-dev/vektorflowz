@@ -3,7 +3,7 @@ import { GUIDES } from "@/lib/guides";
 import { CONSENT_TEXT, WAITLIST, WAITLIST_CONSENT } from "@/lib/leads";
 
 /**
- * Leitet Anmeldungen aus dem Guide-Formular und der Warteliste für Solvo OS
+ * Leitet Anmeldungen aus dem Guide-Formular und der Warteliste für Solvomind
  * an den Lead-Dienst auf dem VPS weiter.
  * Das Geheimnis bleibt so auf dem Server, der Browser spricht nur mit solvomind.de.
  *
@@ -118,7 +118,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
       email: str(body.email, 254),
       company: str(body.company, 120),
       guide: WAITLIST,
-      guideTitle: "Warteliste Solvo OS",
+      guideTitle: "Warteliste Solvomind",
       consentText: WAITLIST_CONSENT[lang],
       lang,
       ip: clientIp(req),

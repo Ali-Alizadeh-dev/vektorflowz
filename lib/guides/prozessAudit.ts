@@ -7,7 +7,7 @@
 export const GUIDE_PATH = "/de/guides/ki-prozess-audit";
 
 export const GUIDE_META = {
-  title: "KI-Prozess-Audit: Kostenloser Leitfaden | solvomind",
+  title: "KI-Prozess-Audit: Kostenloser Leitfaden | Solvomind",
   description:
     "Kostenloser Audit-Agent für Claude oder ChatGPT: Er schätzt, welche Abläufe in Ihrem Unternehmen sich am schnellsten automatisieren lassen, und schreibt einen Steckbrief für den besten.",
 };

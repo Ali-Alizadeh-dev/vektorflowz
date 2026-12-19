@@ -1,4 +1,4 @@
-import { COMPANY, PRODUCT, SITE } from "@/lib/site";
+import { COMPANY, SITE } from "@/lib/site";
 
 /**
  * Alle Texte der Startseite (Deutsch). Die englische Fassung in en.ts hat
@@ -9,8 +9,8 @@ import { COMPANY, PRODUCT, SITE } from "@/lib/site";
  */
 export const de = {
   meta: {
-    title: `${PRODUCT}: ein KI-Agent für jede Abteilung | ${COMPANY}`,
-    description: `${PRODUCT} bündelt Ihr Firmenwissen und gibt jeder Abteilung einen eigenen KI-Agenten. Antworten mit Quelle, Versand standardmäßig erst nach Ihrer Freigabe. Ein Produkt von ${COMPANY} aus Hamburg.`,
+    title: `${COMPANY}: ein KI-Agent für jede Abteilung`,
+    description: `${COMPANY} bündelt Ihr Firmenwissen und gibt jeder Abteilung einen eigenen KI-Agenten. Antworten mit Quelle, Versand standardmäßig erst nach Ihrer Freigabe. Aus Hamburg.`,
     ogLocale: "de_DE",
   },
 
@@ -45,7 +45,7 @@ export const de = {
   hero: {
     titleA: "Ihr Unternehmen arbeitet weiter.",
     titleB: "Auch wenn Ihre Mitarbeiter Feierabend haben.",
-    sub: `${PRODUCT} gibt jeder Abteilung einen eigenen KI-Agenten. Er kennt Ihr Firmenwissen, arbeitet in Ihren Apps und erledigt wiederkehrende Jobs nach Zeitplan. Standardmäßig verlässt nichts Ihr Haus ohne Ihre Freigabe.`,
+    sub: `${COMPANY} gibt jeder Abteilung einen eigenen KI-Agenten. Er kennt Ihr Firmenwissen, arbeitet in Ihren Apps und erledigt wiederkehrende Jobs nach Zeitplan. Standardmäßig verlässt nichts Ihr Haus ohne Ihre Freigabe.`,
     cta: "Auf die Warteliste",
     cta2: "So funktioniert's",
     try: "Probieren:",
@@ -94,16 +94,16 @@ export const de = {
   band: { label: "Diese Apps können Sie verbinden" },
 
   compare: {
-    eyebrow: `Ohne und mit ${PRODUCT}`,
+    eyebrow: `Ohne und mit ${COMPANY}`,
     title: "Alles an einem Ort.\nUnd jeder Agent kennt Sie.",
-    sub: `Ohne ${PRODUCT} ist Ihre Arbeit über viele Websites und KI-Anbieter verteilt, und jede KI fängt wieder bei null an. Mit ${PRODUCT} arbeiten alle Agenten an einem Ort und teilen dasselbe Firmenwissen.`,
-    off: `Ohne ${PRODUCT}`,
-    on: `Mit ${PRODUCT}`,
+    sub: `Ohne ${COMPANY} ist Ihre Arbeit über viele Websites und KI-Anbieter verteilt, und jede KI fängt wieder bei null an. Mit ${COMPANY} arbeiten alle Agenten an einem Ort und teilen dasselbe Firmenwissen.`,
+    off: `Ohne ${COMPANY}`,
+    on: `Mit ${COMPANY}`,
     greet: "Wie kann ich helfen?",
     context: "Kurz zu unserer Firma: Wir sind …",
     explained: "Firma {n}× erklärt",
     open: "{n} Fenster offen",
-    // Nachbildung von Solvo OS: Texte wie in der App (Du-Form, siehe solveOS lib/greeting.ts, activity-feed.tsx, agent-chat.tsx)
+    // Nachbildung von Solvomind: Texte wie in der App (Du-Form, siehe solveOS lib/greeting.ts, activity-feed.tsx, agent-chat.tsx)
     so: {
       locale: "de-DE",
       user: "Sam",
@@ -117,7 +117,7 @@ export const de = {
       hello: "Guten Morgen, Sam.",
       lines: "Lass uns den Vormittag gut nutzen. Eine Freigabe wartet auf dich – die schauen wir uns am besten zuerst an. Sag mir, was ansteht – ich gebe es an den passenden Agenten weiter.",
       question: "Was haben die Agenten heute erledigt?",
-      model: "Standard",
+      model: "Ausgewogen",
       waitingHead: "Wartet auf dich",
       recentHead: "Zuletzt erledigt",
       waitDetail: "wartet auf deine Freigabe",
@@ -150,12 +150,12 @@ export const de = {
       addAgent: "Agent anlegen",
       diagram: "Diagramm",
       list: "Liste",
-      zentrale: "Zentrale",
-      orchestrator: "Orchestrator",
+      headAgent: "Head Agent",
+      leads: "Leitet das Team",
       metricAgents: "Agenten",
       jobsForAll: "Jobs für alle",
       distributes: "verteilt Aufträge",
-      talk: "Mit der Zentrale sprechen",
+      talk: "Mit dem Head Agent sprechen",
       knowledge: "Firmenwissen",
       knowledgeSub: "Alle Agenten lesen es",
       look: "Ansehen",
@@ -230,11 +230,11 @@ export const de = {
     tour: {
       off: ["Ohne", "Jede App ein eigenes Fenster, jede KI fängt bei null an."],
       home: ["Startseite", "Begrüßt Sie mit dem, was heute wartet und was schon erledigt ist."],
-      agents: ["Agenten", "Ein Agent pro Abteilung, mehrere arbeiten gleichzeitig. Die Zentrale verteilt die Aufträge."],
+      agents: ["Agenten", "Ein Agent pro Abteilung, mehrere arbeiten gleichzeitig. Der Head Agent verteilt die Aufträge."],
       jobs: ["Jobs", "Zehn Aufgaben laufen nebeneinander, nach Zeitplan oder sobald eine E-Mail ankommt."],
       knowledge: ["Wissen", "Ihre Firma einmal hinterlegt. Alle Agenten lesen es."],
       apps: ["Apps", "Postfach, Notizen, Aufgaben und Zahlungen sind verbunden, statt in vielen Fenstern offen."],
-      ask: ["Chat", "Eine Frage an die Zentrale, und sie kennt den Stand aller Abteilungen."],
+      ask: ["Chat", "Eine Frage an den Head Agent, und er kennt den Stand aller Abteilungen."],
       approval: ["Freigabe", "Was etwas verändert, wartet auf Ihren Klick, außer ein Admin hat die Aktion dauerhaft erlaubt."],
     },
     offList: [
@@ -272,7 +272,7 @@ export const de = {
   },
 
   features: {
-    eyebrow: `Was ${PRODUCT} kann`,
+    eyebrow: `Was ${COMPANY} kann`,
     title: "Kennt Ihr Unternehmen.\nErledigt die Arbeit.",
     answers: {
       title: "Antworten mit Quellen.",
@@ -286,7 +286,7 @@ export const de = {
     },
     agents: {
       title: "Ein Agent für jede Abteilung.",
-      text: "Jeder Agent hat seinen Tonfall, seine Regeln und sein Abteilungswissen. Die Zentrale behält den Überblick und gibt Aufträge an den passenden Agenten weiter.",
+      text: "Jeder Agent hat seinen Tonfall, seine Regeln und sein Abteilungswissen. Der Head Agent behält den Überblick und gibt Aufträge an den passenden Agenten weiter.",
       running: "Aktiv",
       skills: "Jobs",
       counts: [18, 14, 16, 15, 17, 12, 10, 11],
@@ -315,7 +315,7 @@ export const de = {
     },
     briefing: {
       title: "Ein Tagesbriefing für jeden.",
-      text: "Jeden Morgen sieht jede Person, was die Agenten erledigt haben, was auf Freigabe wartet und welche E-Mails wichtig sind. Auf Wunsch kommt das Briefing per E-Mail.",
+      text: "Wer es einschaltet, sieht morgens, was die eigenen Jobs erledigt haben, was auf Freigabe wartet und welche E-Mails wichtig sind. Auf Wunsch kommt das Briefing auch per E-Mail.",
       from: "Tagesbriefing",
       time: "Di, 7:30",
       hello: "Guten Morgen, Sam.",
@@ -323,13 +323,13 @@ export const de = {
     },
     private: {
       title: "Jede App nur für die Richtigen.",
-      text: "Pro App legen Sie fest, wer sie nutzen darf: alle, nur Admins oder einzelne Abteilungen. Private Chats sieht nur, wer sie führt.",
+      text: "Pro App legen Sie fest, wer sie nutzen darf: alle, nur Admins oder einzelne Abteilungen. Chats kann nur lesen, wer sie führt.",
       connecting: "Wird eingerichtet …",
       rows: [["gmail", "info@ihrefirma.de", "Alle", "all"], ["monday", "Projekte", "Betrieb", "lock"], ["paypal", "Zahlungen", "Finanzen", "lock"], ["stripe", "Rechnungen", "Nur Admins", "lock"], ["linkedin", "Beiträge", "Marketing", "lock"]],
     },
     providers: {
-      title: "KI von Solvo. Nur in der EU.",
-      text: `${PRODUCT} bringt seine KI mit: Claude, über AWS nur in der EU. Sie brauchen kein eigenes KI-Konto. Die Nutzung ist im Abo enthalten und geht in Credits von Ihrem Guthaben ab.`,
+      title: "KI inklusive. Nur in der EU.",
+      text: `${COMPANY} bringt seine KI mit: Claude, über AWS nur in der EU. Sie brauchen kein eigenes KI-Konto. Die Nutzung ist im Abo enthalten und geht in Credits von Ihrem Guthaben ab.`,
       badge: "Kein eigenes KI-Konto nötig",
       rows: [["Claude", "Über AWS, nur in der EU"], ["Nichts gespeichert", "Der KI-Dienst behält Ihre Inhalte nicht"], ["Im Abo enthalten", "Verbrauch in Credits"]],
     },
@@ -426,7 +426,7 @@ export const de = {
   integrations: {
     eyebrow: "Integrationen",
     title: "Verbindet sich mit Ihren Tools.",
-    sub: `Diese Apps verbinden Sie mit ${PRODUCT}. Was noch kommt, ist als geplant markiert. Outlook und Microsoft 365 gehen derzeit nicht.`,
+    sub: `Diese Apps verbinden Sie mit ${COMPANY}. Was noch kommt, ist als geplant markiert. Outlook und Microsoft 365 gehen derzeit nicht.`,
     all: "Alle",
     cats: {
       mail: "E-Mail", meetings: "Besprechungen & Kalender", docs: "Dateien & Notizen", projects: "Aufgaben & Projekte",
@@ -488,13 +488,13 @@ export const de = {
         note: "Kein Abo, sondern ein eigenes Projekt.",
         cta: "Gespräch vereinbaren",
         features: [
-          `${PRODUCT} auf Server-Instanzen, die Sie auswählen`,
+          `${COMPANY} auf einem Server Ihrer Wahl`,
           "Auf Wunsch mit eigenen KI-Modellen",
           "Preis nach Vereinbarung",
         ],
       },
     },
-    waitNote: `${PRODUCT} ist noch nicht buchbar. Tragen Sie sich auf die Warteliste ein, dann sagen wir Ihnen Bescheid, sobald es losgeht.`,
+    waitNote: `${COMPANY} ist noch nicht buchbar. Tragen Sie sich auf die Warteliste ein, dann sagen wir Ihnen Bescheid, sobald es losgeht.`,
     calc: {
       title: "Was kostet es für Ihr Team?",
       label: "Personen in Ihrem Unternehmen",
@@ -507,7 +507,7 @@ export const de = {
     },
     info: [
       ["Was ist das KI-Guthaben?", `Jedes Abo enthält jeden Monat Credits, die Ihr ganzes Team gemeinsam nutzt. Unter jeder Antwort steht, wie viele sie gekostet hat. Mit der Stufe Schnell reichen sie weiter, mit Gründlich kürzer. Nicht genutzte Credits verfallen nicht. Sie können sie nutzen, solange Ihr Abo läuft.`],
-      ["Was, wenn die Credits leer sind?", `Dann hält die KI an, bis Sie aufladen. Das geht mit laufendem Abo in ${PRODUCT}: 10.000, 25.000, 50.000 oder 100.000 Credits für 10, 25, 50 oder 100 €, netto, zzgl. MwSt.`],
+      ["Was, wenn die Credits leer sind?", `Dann hält die KI an, bis Sie aufladen. Das geht mit laufendem Abo in ${COMPANY}: 10.000, 25.000, 50.000 oder 100.000 Credits für 10, 25, 50 oder 100 €, netto, zzgl. MwSt.`],
       ["Welche KI steckt dahinter?", "Claude, über AWS nur in der EU. Pro Agent wählen Sie eine von drei Stufen: Schnell, Ausgewogen oder Gründlich."],
     ] as [string, string][],
   },
@@ -527,27 +527,27 @@ export const de = {
     eyebrow: "FAQ",
     title: "Häufige Fragen.",
     items: [
-      [`Was ist ${PRODUCT}?`, `Mit ${PRODUCT} arbeiten in Ihrem Unternehmen KI-Agenten im Hintergrund. Jede Abteilung bekommt einen eigenen Agenten. Er greift auf Ihre verbundenen Apps zu, etwa Postfach, Notizen, Aufgaben und Zahlungen, und erledigt die Jobs, die Sie ihm beschrieben haben. Sie sehen jeden Schritt. Was Ihr Haus verlassen soll, wartet auf Ihre Freigabe, außer ein Admin hat die Aktion dauerhaft erlaubt.`],
+      [`Was ist ${COMPANY}?`, `Mit ${COMPANY} arbeiten in Ihrem Unternehmen KI-Agenten im Hintergrund. Jede Abteilung bekommt einen eigenen Agenten. Er greift auf Ihre verbundenen Apps zu, etwa Postfach, Notizen, Aufgaben und Zahlungen, und erledigt die Jobs, die Sie ihm beschrieben haben. Sie sehen jeden Schritt. Was Ihr Haus verlassen soll, wartet auf Ihre Freigabe, außer ein Admin hat die Aktion dauerhaft erlaubt.`],
       ["Wie erledigt ein Agent einen Job?", "Sie beschreiben den Job in normalen Sätzen, zum Beispiel: „Prüfe jeden Morgen die offenen Rechnungen und bereite Mahnungen vor.“ Der Agent arbeitet dann nach Zeitplan oder sobald eine neue E-Mail ankommt. Er liest in Ihren Apps, nutzt Ihr Firmenwissen und nennt seine Quellen. Das Ergebnis legt er Ihnen zur Freigabe vor."],
-      ["Welche KI steckt dahinter?", `Die KI von Solvo: Claude, über AWS nur in der EU. Sie brauchen dafür kein eigenes Konto und keinen eigenen Anbieter. Pro Agent wählen Sie eine von drei Stufen: Schnell, Ausgewogen oder Gründlich.`],
-      ["Was dürfen die Agenten ohne mich?", "Lesen, suchen und Entwürfe schreiben. Was etwas verändert oder Ihr Haus verlässt, etwa eine E-Mail, ein Beitrag oder eine neue Aufgabe, legt der Agent Ihnen vorher zur Freigabe vor. Ein Admin kann einzelne Aktionen dauerhaft erlauben, dann fragt der Agent dafür nicht mehr. Jobs mit Zeitplan fragen immer. Jede Aktion steht im Protokoll."],
+      ["Welche KI steckt dahinter?", `Claude, über AWS nur in der EU. Sie brauchen dafür kein eigenes Konto und keinen eigenen Anbieter. Pro Agent wählen Sie eine von drei Stufen: Schnell, Ausgewogen oder Gründlich.`],
+      ["Was dürfen die Agenten ohne mich?", "Lesen, suchen und Entwürfe schreiben. Was etwas verändert oder Ihr Haus verlässt, etwa eine E-Mail, ein Beitrag oder eine neue Aufgabe, legt der Agent Ihnen vorher zur Freigabe vor. Ein Admin kann einzelne Aktionen dauerhaft erlauben, dann fragt der Agent dafür nicht mehr. Jobs, die von selbst starten, fragen immer. Jede Aktion eines Agenten steht im Protokoll."],
       ["Können die Agenten Fehler machen?", "Ja, wie jede KI. Prüfen Sie Ergebnisse deshalb, bevor Sie sie verwenden oder freigeben. Die Quellen in der Antwort helfen dabei."],
       ["Wo liegen unsere Daten?", `In Rechenzentren von AWS in der EU. Für Apps, die Sie verbinden, gelten die Regeln der jeweiligen Anbieter.`],
       ["Ist die KI nicht ein US-Dienst?", "Claude kommt von Anthropic, einem US-Unternehmen, läuft bei uns aber bei AWS in der EU. AWS gibt Ihre Inhalte nicht an Anthropic weiter, speichert sie nach der Antwort nicht und trainiert damit keine KI. AWS selbst gehört zu einem US-Konzern."],
       ["Wie sind unsere Daten geschützt?", "Die Verbindung ist verschlüsselt, Festplatten und Sicherungen sind es mit AES-256. Die Zugänge zu Ihren Apps verschlüsseln wir zusätzlich einzeln. Passwörter speichern wir so, dass niemand sie auslesen kann."],
-      ["Wer bei Solvo kann unsere Daten sehen?", "In unserer Verwaltung sehen wir Firma, Ansprechperson, Abo und Verbrauch, aber keine Chats, Dateien und kein Firmenwissen. Für die Wartung haben wenige Personen technischen Zugang zum Server."],
+      [`Wer bei ${COMPANY} kann unsere Daten sehen?`, "In unserer Verwaltung sehen wir Firma, Ansprechperson, Abo und Verbrauch, aber keine Chats, Dateien und kein Firmenwissen. Für die Wartung haben wenige Personen technischen Zugang zum Server."],
       ["Sind unsere Daten von anderen Unternehmen getrennt?", "Ja. Jedes Unternehmen hat eine eigene Wissens-Datenbank und einen eigenen Ordner für seine Dateien."],
-      ["Wer sieht meine Chats?", `In ${PRODUCT} nur Sie. Auch Admins und Inhaber können Ihre Chats dort nicht lesen.`],
+      ["Wer sieht meine Chats?", "Lesen können Sie Ihre Chats in der App nur selbst, auch Admins und Inhaber nicht. Admins sehen im Protokoll, wer wann mit welchem Agenten gearbeitet hat und welche Aktionen es gab, aber nicht, was Sie geschrieben haben. Bewerten Sie eine Antwort, sehen Admins Ihre Bewertung und Begründung."],
       ["Wie behalte ich die Kosten im Griff?", "Die KI ist im Abo enthalten, mit einem Guthaben in Credits. Unter jeder Antwort steht, wie viele Credits sie gekostet hat. Zusätzlich legen Sie ein Monatsbudget fest, für das ganze Unternehmen oder einzelne Agenten. Ist es aufgebraucht, halten die Agenten an."],
-      ["Brauchen wir technisches Vorwissen?", `Nein. Agenten und Jobs legen Sie im Chat an, in ganz normalen Sätzen. Wenn Sie bei der Einrichtung Hilfe möchten, übernimmt ${COMPANY} das für Sie.`],
+      ["Brauchen wir technisches Vorwissen?", `Nein. Agenten und Jobs legen Sie im Chat an, in ganz normalen Sätzen. Wenn Sie bei der Einrichtung Hilfe möchten, übernehmen wir das gern für Sie.`],
     ],
     more: "Noch Fragen?",
     moreCta: "Schreiben Sie uns",
   },
 
   final: {
-    title: `Bereit für Ihr eigenes ${PRODUCT}?`,
-    sub: `In 15 Minuten zeigen wir Ihnen ${PRODUCT} und schauen gemeinsam, welche Jobs Ihre Agenten als Erstes übernehmen könnten.`,
+    title: "Bereit für Ihre eigenen KI-Agenten?",
+    sub: `In 15 Minuten zeigen wir Ihnen ${COMPANY} und schauen gemeinsam, welche Jobs Ihre Agenten als Erstes übernehmen könnten.`,
     cta: "Demo buchen",
     cta2: "Nachricht schreiben",
     foot: "Kostenlos · 15 Minuten · per Video",
@@ -556,8 +556,8 @@ export const de = {
   // Warteliste auf der Produktseite. Der Starttermin steht noch nicht fest, deshalb nichts davon versprechen.
   waitlist: {
     eyebrow: "Warteliste",
-    title: `Bereit für Ihr eigenes ${PRODUCT}?`,
-    sub: `${PRODUCT} ist noch nicht frei verfügbar. Tragen Sie sich ein, dann sagen wir Ihnen Bescheid, sobald Sie es in Ihrem Unternehmen nutzen können.`,
+    title: "Bereit für Ihre eigenen KI-Agenten?",
+    sub: `${COMPANY} ist noch nicht frei verfügbar. Tragen Sie sich ein, dann sagen wir Ihnen Bescheid, sobald Sie es in Ihrem Unternehmen nutzen können.`,
     email: "E-Mail-Adresse",
     emailPh: "name@firma.de",
     company: "Firma",
@@ -575,7 +575,7 @@ export const de = {
     sentText: "Wir haben Ihnen eine E-Mail an {email} geschickt. Bitte bestätigen Sie darin Ihre Adresse. Erst dann stehen Sie auf der Warteliste.",
     sentHint: "Keine Mail da? Schauen Sie auch im Spam-Ordner nach.",
     doneTitle: "Sie stehen auf der Warteliste.",
-    doneText: `Wir sagen Ihnen Bescheid, sobald Sie ${PRODUCT} nutzen können.`,
+    doneText: `Wir sagen Ihnen Bescheid, sobald Sie ${COMPANY} nutzen können.`,
     demo: "Lieber vorher sehen?",
     demoCta: "Demo buchen",
     foot: "Unverbindlich · Abmeldung jederzeit mit einem Klick",
@@ -590,10 +590,10 @@ export const de = {
 
   origin: {
     eyebrow: "Wer dahinter steht",
-    title: `${PRODUCT} kommt von ${COMPANY}.`,
+    title: `Hinter ${COMPANY} steht Ali Alizadeh.`,
     text: [
-      `Ali Alizadeh hat ${COMPANY} in Hamburg gegründet und entwickelt ${PRODUCT}. Wir setzen es selbst jeden Tag ein, in Marketing, Vertrieb und Buchhaltung.`,
-      `Bei Fragen sprechen Sie direkt mit Ali, per Telefon, E-Mail oder Video. Auch wenn Sie ${PRODUCT} auf einem eigenen Server betreiben möchten.`,
+      `Ali hat ${COMPANY} in Hamburg gegründet und entwickelt es. Wir nutzen es auch selbst, in Marketing, Vertrieb und Buchhaltung.`,
+      `Bei Fragen sprechen Sie direkt mit Ali, per E-Mail oder Video. Auch wenn Sie ${COMPANY} auf einem eigenen Server betreiben möchten.`,
     ],
     name: "Ali Alizadeh",
     role: "Gründer",
@@ -601,7 +601,7 @@ export const de = {
   },
 
   reviews: {
-    title: `Was Kunden über ${COMPANY} sagen`,
+    title: "Was Kunden über unsere Projekte sagen",
     count: "{n} Bewertungen bei Google",
     source: "Google-Bewertung",
     view: "Ansehen",
@@ -623,9 +623,9 @@ export const de = {
   },
 
   footer: {
-    claim: `${PRODUCT} gibt jeder Abteilung einen eigenen KI-Agenten. Ein Produkt von ${COMPANY} aus Hamburg.`,
-    product: PRODUCT,
-    company: COMPANY,
+    claim: `${COMPANY} gibt jeder Abteilung einen eigenen KI-Agenten.`,
+    product: "Produkt",
+    company: "Unternehmen",
     legal: "Rechtliches",
     follow: "Folgen",
     links: {

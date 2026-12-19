@@ -11,7 +11,7 @@ export function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
   );
 }
 
-/** Full lockup: mark + wordmark. `name` = "Solvomind" (company, default) or "Solvo OS" (product), same mark (DESIGN.md). */
+/** Full lockup: mark + wordmark. */
 export function LogoLockup({ className = "", small = false, name = "Solvomind" }: { className?: string; small?: boolean; name?: string }) {
   return (
     <span className={`inline-flex items-center ${small ? "gap-2.5" : "gap-3"} ${className}`}>

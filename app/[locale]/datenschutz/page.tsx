@@ -1,7 +1,7 @@
 import LegalLayout from "@/components/LegalLayout";
 import type { Locale } from "@/lib/i18n";
 
-export const metadata = { title: "Datenschutzerklärung | solvomind" };
+export const metadata = { title: "Datenschutzerklärung | Solvomind" };
 
 
 export default async function DatenschutzPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -9,7 +9,7 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
   return (
     <LegalLayout title="Datenschutzerklärung" locale={locale as Locale}>
       <p className="text-sm text-muted">
-        Stand: {new Date().toLocaleDateString("de-DE")}
+        Stand: 20.12.2026
       </p>
 
       <h2>1. Verantwortlicher</h2>
@@ -18,7 +18,7 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         anderer nationaler Datenschutzgesetze ist:
         <br />
         <br />
-        Ali Alizadeh · solvomind
+        Ali Alizadeh · Solvomind
         <br />
         Washingtonallee 35
         <br />
@@ -89,8 +89,8 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
       <p>
         Wenn Sie uns per E-Mail Anfragen zukommen lassen, werden Ihre Angaben
         inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks
-        Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei mir
-        gespeichert. Diese Daten gebe ich nicht ohne Ihre Einwilligung weiter.
+        Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns
+        gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
         Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung)
         bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der
         Beantwortung).
@@ -104,19 +104,18 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
 
       <h2>6. Guides, Warteliste und E-Mails</h2>
       <p>
-        Unsere Guides schalten Sie frei, indem Sie Ihre E-Mail-Adresse und
-        optional Ihren Vornamen und Ihre Firma angeben. Damit willigen Sie
+        Unsere Guides schalten Sie frei, indem Sie Ihre E-Mail-Adresse angeben. Damit willigen Sie
         ein, dass wir Ihnen den Guide und gelegentlich E-Mails zu
         KI-Automatisierung schicken, etwa neue Guides, Praxisbeispiele oder
         eine persönliche Nachricht. Rechtsgrundlage ist Ihre Einwilligung
         (Art. 6 Abs. 1 lit. a DSGVO, § 7 Abs. 2 Nr. 2 UWG).
       </p>
       <p>
-        <strong>Warteliste für Solvo OS:</strong> Auf die Warteliste tragen
+        <strong>Warteliste für Solvomind:</strong> Auf die Warteliste tragen
         Sie sich mit Ihrer E-Mail-Adresse und optional Ihrer Firma ein. Mit
         dem Haken im Formular willigen Sie ein, dass wir Ihnen per E-Mail
-        Bescheid geben, sobald Sie Solvo OS nutzen können. Die Zahl der
-        Einträge zeigt uns außerdem, wie groß das Interesse an Solvo OS ist.
+        Bescheid geben, sobald Sie Solvomind nutzen können. Die Zahl der
+        Einträge zeigt uns außerdem, wie groß das Interesse an Solvomind ist.
         Damit unsere E-Mails in Ihrer Sprache ankommen, speichern wir, ob Sie
         sich auf der deutschen oder englischen Seite eingetragen haben.
         Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO,
@@ -273,13 +272,6 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         Diese Datenschutzerklärung ist aktuell gültig. Durch geänderte
         gesetzliche bzw. behördliche Vorgaben kann es notwendig werden, diese
         Datenschutzerklärung anzupassen.
-      </p>
-
-      <p className="text-xs text-muted pt-8">
-        Bitte ersetzen Sie alle in eckigen Klammern markierten Platzhalter
-        durch Ihre tatsächlichen Daten. Diese Vorlage ist keine
-        Rechtsberatung. Wir empfehlen eine abschließende Prüfung durch eine
-        fachkundige Stelle.
       </p>
     </LegalLayout>
   );

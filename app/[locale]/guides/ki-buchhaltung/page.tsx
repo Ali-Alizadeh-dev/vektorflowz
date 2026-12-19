@@ -257,7 +257,7 @@ export default async function KiBuchhaltungGuide({ params }: { params: Promise<{
                 Im kostenlosen Erstgespräch gehen wir Ihren Belegweg durch und sagen Ihnen ehrlich, was sich als Agent lohnt – und was Sie besser
                 im Browser lassen.
               </p>
-              <a href={BOOKING} className="btn btn-primary mt-6">{t.final.cta}</a>
+              <a href={BOOKING} className="btn btn-primary mt-6">Erstgespräch buchen</a>
               <p className="mt-4 text-[0.8rem] text-muted-2">{t.final.foot}</p>
             </div>
           </div>

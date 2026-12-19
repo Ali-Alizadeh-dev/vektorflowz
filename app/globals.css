@@ -284,7 +284,7 @@ h1, h2, h3, .font-display {
   scale: 1.1;
 }
 
-/* Pixel-Avatare: schweben über ihrem Schatten und blinzeln, beim Arbeiten schneller (gleich wie in Solvo OS) */
+/* Pixel-Avatare: schweben über ihrem Schatten und blinzeln, beim Arbeiten schneller (gleich wie in Solvomind) */
 @keyframes pxFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.45px); } }
 @keyframes pxFloatFast { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.6px); } }
 @keyframes pxShadow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.82); opacity: .6; } }
@@ -295,7 +295,7 @@ h1, h2, h3, .font-display {
 .px-working .px-body { animation: pxFloatFast .9s ease-in-out infinite; }
 .px-working .px-shadow { animation-duration: .9s; animation-delay: 0s; }
 
-/* ---------- Ohne / Mit Solvo OS (components/site/Compare.tsx) ---------- */
+/* ---------- Ohne / Mit Solvomind (components/site/Compare.tsx) ---------- */
 /* Schalter mit gleitendem Knopf */
 .cmp-toggle { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface-2); }
 .cmp-toggle button { position: relative; z-index: 1; height: 38px; padding-inline: 20px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; transition: color .35s ease; }
@@ -449,7 +449,7 @@ h1, h2, h3, .font-display {
   .cmp-dock-badge { top: -5px; right: -5px; min-width: 16px; height: 16px; font-size: 9.5px; }
 }
 
-/* Mit: Nachbildung der Startseite von Solvo OS, dunkle Ansicht
+/* Mit: Nachbildung der Startseite von Solvomind, dunkle Ansicht
    (Farben aus solveOS frontend/src/app/globals.css `.dark`, Maße und Rundungen aus DESIGN.md) */
 .cmp-so {
   --so-bg: #171b22; --so-card: #1b2029; --so-sec: #232934; --so-muted: #20252e; --so-mfg: #a3a8af;

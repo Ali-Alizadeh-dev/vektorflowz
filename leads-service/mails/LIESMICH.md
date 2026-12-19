@@ -7,7 +7,7 @@ Jede Datei hier ist eine Mail. Text einfach ändern, dann auf den Server bringen
 |---|---|---|
 | `bestaetigung.md` | der Lead | direkt nach dem Eintragen im Guide |
 | `willkommen.md` | der Lead | direkt nach dem Klick auf „Bestätigen“ |
-| `warteliste-bestaetigung.md` | wer sich auf die Warteliste für Solvo OS einträgt | direkt nach dem Eintragen |
+| `warteliste-bestaetigung.md` | wer sich auf die Warteliste für Solvomind einträgt | direkt nach dem Eintragen |
 | `warteliste-willkommen.md` | dieselbe Person | nach dem Klick auf „Bestätigen“ (oder sofort, wenn die Adresse schon bestätigt war) |
 
 Für die englische Seite gibt es die beiden Warteliste-Mails noch einmal mit der Endung `.en.md`.
@@ -29,7 +29,7 @@ Für die englische Seite gibt es die beiden Warteliste-Mails noch einmal mit der
 | `{Vorname}` | Vorname (kann leer sein) |
 | `{Guide-Titel}` | z. B. „KI-Buchhaltung“ |
 | `{Guide-Link}` | Adresse des Guides |
-| `{Produkt-Link}` | Seite von Solvo OS in der Sprache der Person |
+| `{Produkt-Link}` | Seite von Solvomind in der Sprache der Person |
 | `{Bestätigungslink}` | Link zum Bestätigen (nur in bestaetigung.md sinnvoll) |
 | `{Abmeldelink}` | Link zum Abmelden |
 | `{Terminlink}` | Cal.com-Buchungsseite |

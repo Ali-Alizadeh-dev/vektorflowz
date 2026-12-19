@@ -26,9 +26,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /**
- * Startseite = Solvo OS (Alis Entscheidung 19.12.2026: das Produkt steht vorn, die frühere Agentur-Seite ist weg).
+ * Startseite = Solvomind (Alis Entscheidung 19.12.2026: das Produkt steht vorn, die frühere Agentur-Seite ist weg).
  * Titel und Beschreibung kommen aus dem Layout (t.meta).
- * Hauptknopf überall: Warteliste (#warteliste), solange Solvo OS noch nicht frei verfügbar ist.
+ * Hauptknopf überall: Warteliste (#warteliste), solange Solvomind noch nicht frei verfügbar ist.
  */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

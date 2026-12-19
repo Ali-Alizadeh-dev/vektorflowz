@@ -12,15 +12,15 @@ import { LogoMark } from "@/components/Logo";
 import { DEPARTMENTS, type DeptId } from "@/lib/departments";
 import { fmt, type Dict } from "@/lib/i18n";
 import { useActive, useLoop, useReducedMotion } from "@/lib/motion";
-import { PRODUCT } from "@/lib/site";
+import { COMPANY } from "@/lib/site";
 import PixelAvatar from "./PixelAvatar";
 import { SectionHead, ToolLogo } from "./ui";
 
 /*
- * Ohne / Mit Solvo OS (Alis Wünsche 07.12.2026: Idee nach skilltreeos.ai „The hard way“; premium wie der Rest
- * der Seite; ohne = eine Maus öffnet und klickt viele Fenster; mit = Solvo OS so, wie es wirklich aussieht).
+ * Ohne / Mit Solvomind (Alis Wünsche 07.12.2026: Idee nach skilltreeos.ai „The hard way“; premium wie der Rest
+ * der Seite; ohne = eine Maus öffnet und klickt viele Fenster; mit = Solvomind so, wie es wirklich aussieht).
  *
- * „Mit“ ist eine Nachbildung der echten Startseite von Solvo OS in der dunklen Ansicht. Quellen im Repo solveOS:
+ * „Mit“ ist eine Nachbildung der echten Startseite von Solvomind in der dunklen Ansicht. Quellen im Repo solveOS:
  * frontend/src/app/globals.css (.dark: Farben), DESIGN.md (IBM Plex Sans, Rundungen), app-shell.tsx (Kopfzeile, Dock),
  * orchestrator-home.tsx (Team links, Chat Mitte, Tagesbriefing rechts, Knöpfe oben), lib/greeting.ts (Begrüßung),
  * activity-feed.tsx („Wartet auf dich“, „Zuletzt erledigt“), agent-chat.tsx (Nachrichten, Freigabe-Karte, Stempel),
@@ -65,7 +65,7 @@ const SEQ: { open?: string; focus?: string }[] = [
 ];
 const AI_COUNT = WINS.filter((w) => w.kind === "ai").length;
 
-// Solvo OS: Dock-Symbole wie in app-shell.tsx (Chat, Agenten, Jobs, Wissen, Apps, Protokoll, Kosten, Einstellungen)
+// Solvomind: Dock-Symbole wie in app-shell.tsx (Chat, Agenten, Jobs, Wissen, Apps, Protokoll, Kosten, Einstellungen)
 const SO_DOCK = [MessageSquare, Users, ListChecks, BookOpen, Plug, History, Gauge, Settings];
 // Die ersten fünf Dock-Symbole führen zu den Seiten des Rundgangs
 const VIEWS = ["chat", "agents", "jobs", "knowledge", "apps"] as const;
@@ -92,7 +92,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
   const [count, setCount] = useState(0); // wie oft die Firma schon erklärt wurde
   const [cur, setCur] = useState({ x: 0, y: 0, show: false });
   const [clicks, setClicks] = useState(0);
-  // Solvo OS: 0 Startseite, 1 Frage wird getippt, 2 abgeschickt, 3 Antwort, 4 freigegeben
+  // Solvomind: 0 Startseite, 1 Frage wird getippt, 2 abgeschickt, 3 Antwort, 4 freigegeben
   const [phase, setPhase] = useState(0);
   const [ask, setAsk] = useState("");
   const [lines, setLines] = useState(0);
@@ -163,7 +163,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
 
   /*
    * Ohne: die Maus öffnet ein Fenster nach dem anderen und tippt in jede KI dieselbe Erklärung.
-   * Mit: Solvo OS begrüßt, die Maus fragt die Zentrale, die Antwort kennt alle Abteilungen,
+   * Mit: Solvomind begrüßt, die Maus fragt die Zentrale, die Antwort kennt alle Abteilungen,
    * und eine Freigabe wird mit einem Klick erteilt.
    * Automatisch im Wechsel; nach einem Klick auf den Schalter bleibt der gewählte Zustand stehen.
    */
@@ -412,12 +412,12 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                 ))}
               </div>
 
-              {/* ---------- Mit: Solvo OS, wie es wirklich aussieht ---------- */}
+              {/* ---------- Mit: Solvomind, wie es wirklich aussieht ---------- */}
               <div className={`cmp-so ${plex.className}`}>
                 <header className="so-top">
                   <span className="so-logo">
                     <LogoMark className="h-[24px] w-auto" />
-                    <b>{PRODUCT}</b>
+                    <b>{COMPANY}</b>
                   </span>
                   <nav className="so-dock">
                     {SO_DOCK.map((Icon, i) => (
@@ -598,8 +598,8 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                         <div className="so-node-head">
                           <PixelAvatar i={ZENTRALE} size={mobile ? 28 : 36} glow={false} />
                           <span className="min-w-0 flex-1">
-                            <b>{s.zentrale}</b>
-                            <small>{s.orchestrator} · {s.company}</small>
+                            <b>{s.headAgent}</b>
+                            <small>{s.leads} · {s.company}</small>
                           </span>
                           <Pill tone="idle" label={s.ready} />
                         </div>

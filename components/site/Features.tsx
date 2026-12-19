@@ -136,8 +136,8 @@ function AgentsCard({ t, depts, jobs }: { t: F["agents"]; depts: Depts; jobs: st
   );
 }
 
-/* Stufen der KI von Solvo (Schnell, Ausgewogen, Gründlich): Auswahl wandert, darunter Verteilung der Ausführungen.
-   Quelle: solveOS SOLVEOS.md („Modellstufe … alles über die KI von Solvo“), agent-model-dialog.tsx */
+/* Stufen der KI von Solvomind (Schnell, Ausgewogen, Gründlich): Auswahl wandert, darunter Verteilung der Ausführungen.
+   Quelle: solveOS SOLVEOS.md („Modellstufe … alles über die KI von Solvomind“), agent-model-dialog.tsx */
 function ModelsCard({ t }: { t: F["models"] }) {
   const [ref, active] = useActive<HTMLDivElement>();
   const [sel, setSel] = useState(1);
@@ -361,7 +361,7 @@ function PrivateCard({ t }: { t: F["private"] }) {
   );
 }
 
-/* KI von Solvo: Claude über AWS nur in der EU, Speicherung beim Modell „none“, Verbrauch vom Guthaben.
+/* KI von Solvomind: Claude über AWS nur in der EU, Speicherung beim Modell „none“, Verbrauch vom Guthaben.
    Quelle: solveOS SOLVEOS.md (Entscheidungen „Claude und DSGVO“, „Preis“, 17.12.2026), KOSTEN.md („So wird abgerechnet“) */
 function ProvidersCard({ t }: { t: F["providers"] }) {
   const [ref, active] = useActive<HTMLDivElement>();

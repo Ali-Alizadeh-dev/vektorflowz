@@ -11,7 +11,7 @@
 export const GUIDE_PATH = "/de/guides/ki-angebote";
 
 export const GUIDE_META = {
-  title: "Angebote mit Claude und Vexa schreiben lassen: Kostenloser Leitfaden | solvomind",
+  title: "Angebote mit Claude und Vexa schreiben lassen: Kostenloser Leitfaden | Solvomind",
   description:
     "Schritt für Schritt: Vexa zeichnet Ihr Kundengespräch auf, Claude kennt Ihre Preise und Ihren Angebotsaufbau und legt nach dem Termin einen fertigen Entwurf in Ihren Ordner. Sie prüfen und senden.",
 };

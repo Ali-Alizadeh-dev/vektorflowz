@@ -7,7 +7,7 @@ import { fmt } from "@/lib/i18n";
 import { SectionHead } from "./ui";
 
 /**
- * Preise für Solvo OS (Vorgabe Ali, 18.12.2026; Aufbau pro Unternehmen mit
+ * Preise für Solvomind (Vorgabe Ali, 18.12.2026; Aufbau pro Unternehmen mit
  * Personen nach dem Vorbild skilltreeos.ai/pricing).
  * Jährlich = 2 Monate geschenkt (10 × Monatspreis). Alle Preise netto zzgl. MwSt.
  * Credits verfallen nicht, auch die aus dem Abo nicht (Ali, 19.12.2026).
@@ -20,7 +20,7 @@ const PLANS = {
 /** KI-Guthaben in Euro, das jede weitere Person pro Monat mitbringt (auch `credit` oben ist in Euro). */
 const EXTRA_CREDIT = 3;
 /**
- * Guthaben zeigen wir in Credits (Ali, 19.12.2026, ersetzt Tokens). Gleicher Wert wie in Solvo OS
+ * Guthaben zeigen wir in Credits (Ali, 19.12.2026, ersetzt Tokens). Gleicher Wert wie in Solvomind
  * (solveOS backend/src/solveos_backend/core/usage/credits.py, KOSTEN.md).
  */
 const CREDITS_PER_EUR = 1_000;

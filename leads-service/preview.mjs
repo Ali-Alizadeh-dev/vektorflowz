@@ -6,7 +6,7 @@ const vars = {
   Vorname: "Thomas",
   "Guide-Titel": "KI-Buchhaltung",
   "Guide-Link": "https://www.solvomind.de/de/guides/ki-buchhaltung",
-  "Produkt-Link": "https://www.solvomind.de/de/solvo-os",
+  "Produkt-Link": "https://www.solvomind.de/de",
   "Bestätigungslink": "https://www.solvomind.de/api/leads/bestaetigen?t=BEISPIEL",
   Abmeldelink: "https://www.solvomind.de/api/leads/abmelden?t=BEISPIEL",
   Terminlink: "https://cal.com/ali-alizadeh-tahbua/erstgespraech",

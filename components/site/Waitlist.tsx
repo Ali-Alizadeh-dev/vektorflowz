@@ -8,8 +8,8 @@ import { waitlistConsentLabel } from "@/lib/leads";
 import BrainCanvas from "./BrainCanvas";
 
 /**
- * Warteliste für Solvo OS (Wunsch vom 07.12.2026: Interesse messen, bevor
- * Solvo OS in die Cloud kommt). Ersetzt auf der Produktseite den Schlussblock.
+ * Warteliste für Solvomind (Wunsch vom 07.12.2026: Interesse messen, bevor
+ * Solvomind in die Cloud kommt). Ersetzt auf der Produktseite den Schlussblock.
  *
  * Läuft über den bestehenden Lead-Dienst (leads-service/, Slug „warteliste“):
  * Double-Opt-in per Bestätigungsmail, Einwilligungstext wird mitgespeichert,
