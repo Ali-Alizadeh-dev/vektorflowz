@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { IBM_Plex_Sans } from "next/font/google";
 import {
   ArrowRight, ArrowUp, Bell, BookOpen, Brain, Building2, CalendarClock, Check, ChevronDown, ChevronRight, Clock, Cpu, Folder,
-  FolderOpen, Gauge, GraduationCap, History, ListChecks, ListPlus, ListTree, Mail, Maximize2, MessageSquare, Mic, Minus,
+  FolderOpen, Gauge, GraduationCap, History, ListChecks, ListPlus, ListTree, Mail, Maximize2, MessageSquare, Minus,
   MoreHorizontal, Network, Paperclip, Plug, Plus, RefreshCw, Search, Settings, Settings2, ShieldCheck, SquarePen, Sunrise,
   Upload, Users, Wrench, X, Zap,
 } from "lucide-react";
@@ -38,30 +38,30 @@ const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "
 const DIM = { d: { w: 1136, h: 620 }, m: { w: 400, h: 640 } } as const;
 
 type Box = readonly [x: number, y: number, w: number, h: number];
-type Kind = "ai" | "mail" | "sheet" | "crm" | "chat";
+type Kind = "ai" | "mail" | "sheet" | "board" | "chat";
 const WINS: { id: string; url: string; kind: Kind; d: Box; m: Box }[] = [
   { id: "openai", url: "chatgpt.com", kind: "ai", d: [60, 70, 400, 236], m: [14, 56, 300, 186] },
   { id: "gmail", url: "mail.google.com", kind: "mail", d: [520, 52, 430, 266], m: [86, 118, 300, 196] },
-  { id: "googlesheets", url: "docs.google.com", kind: "sheet", d: [700, 250, 410, 250], m: [14, 236, 296, 180] },
+  { id: "notion", url: "notion.com", kind: "sheet", d: [700, 250, 410, 250], m: [14, 236, 296, 180] },
   { id: "claude", url: "claude.ai", kind: "ai", d: [210, 252, 400, 236], m: [90, 290, 296, 186] },
-  { id: "hubspot", url: "app.hubspot.com", kind: "crm", d: [560, 300, 380, 222], m: [14, 378, 290, 176] },
+  { id: "monday", url: "monday.com", kind: "board", d: [560, 300, 380, 222], m: [14, 378, 290, 176] },
   { id: "gemini", url: "gemini.google.com", kind: "ai", d: [360, 128, 400, 236], m: [60, 168, 300, 186] },
-  { id: "slack", url: "app.slack.com", kind: "chat", d: [840, 92, 276, 210], m: [120, 398, 266, 160] },
+  { id: "linkedin", url: "linkedin.com", kind: "chat", d: [840, 92, 276, 210], m: [120, 398, 266, 160] },
 ];
 const WIN = Object.fromEntries(WINS.map((w) => [w.id, w]));
-const DOCK = ["openai", "claude", "gemini", "gmail", "googlesheets", "hubspot", "slack", "datev", "notion"];
-const BADGE: Record<string, number> = { gmail: 12, slack: 5 };
+const DOCK = ["openai", "claude", "gemini", "gmail", "notion", "monday", "linkedin", "stripe", "paypal"];
+const BADGE: Record<string, number> = { gmail: 12, linkedin: 5 };
 // Was die Maus nacheinander tut: Fenster aus dem Dock öffnen oder ein offenes nach vorn holen
 const SEQ: { open?: string; focus?: string }[] = [
   { open: "openai" },
   { open: "gmail" },
-  { open: "googlesheets" },
+  { open: "notion" },
   { open: "claude" },
   { focus: "gmail" },
-  { open: "hubspot" },
+  { open: "monday" },
   { open: "gemini" },
-  { open: "slack" },
-  { focus: "googlesheets" },
+  { open: "linkedin" },
+  { focus: "notion" },
 ];
 const AI_COUNT = WINS.filter((w) => w.kind === "ai").length;
 
@@ -396,7 +396,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                       )}
                       {w.kind === "mail" && <MailBody />}
                       {w.kind === "sheet" && <SheetBody />}
-                      {w.kind === "crm" && <CrmBody />}
+                      {w.kind === "board" && <BoardBody />}
                       {w.kind === "chat" && <ChatBody />}
                     </div>
                   </div>
@@ -472,7 +472,6 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                         </span>
                         <span className="so-input-bar">
                           <span className="so-model"><Cpu size={13} />{s.model}<ChevronDown size={13} /></span>
-                          <Mic size={15} />
                           <Paperclip size={15} />
                           <span ref={reg("send")} className={`so-send ${ask ? "ready" : ""}`}><ArrowUp size={15} strokeWidth={2.2} /></span>
                         </span>
@@ -704,7 +703,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                               <small>{depts[j.dept as DeptId].agent} · {depts[j.dept as DeptId].name}</small>
                             </span>
                           </span>
-                          <span className="so-start">{j.kind === "email" ? <Mail size={13} /> : j.kind === "folder" ? <FolderOpen size={13} /> : <CalendarClock size={13} />}<span>{j.start}</span></span>
+                          <span className="so-start">{j.kind === "email" ? <Mail size={13} /> : <CalendarClock size={13} />}<span>{j.start}</span></span>
                           <span className="so-last">
                             <em className={`so-badge ${j.status}`}>{stat[j.status]}</em>
                             <code>{s.today} {j.last}</code>
@@ -890,7 +889,7 @@ function FeedRow({ i, title, meta, action, done = false }: { i: number; title: s
   );
 }
 
-/* Fensterinhalte als ruhige Skizzen: Postfach, Tabelle, CRM-Pipeline, Team-Chat */
+/* Fensterinhalte als ruhige Skizzen: Postfach, Tabelle, Aufgaben-Board, Nachrichten */
 const Sk = ({ w, c = "" }: { w: string; c?: string }) => <i className={`cmp-sk ${c}`} style={{ width: w }} />;
 
 function MailBody() {
@@ -928,7 +927,7 @@ function SheetBody() {
   );
 }
 
-function CrmBody() {
+function BoardBody() {
   return (
     <div className="cmp-crm">
       {[3, 2, 2].map((n, c) => (

@@ -9,11 +9,10 @@ import { COMPANY } from "@/lib/site";
 /**
  * `base` setzt ein Präfix vor die Anker-Links (z. B. "/de" auf Unterseiten),
  * damit „Plattform“ & Co. zurück auf die Startseite führen.
- * Logo ist immer die Firma Solvomind (Alis Wunsch 07.12.2026). `home`: wohin das Logo führt.
- * `t.switch` (nur auf der Startseite und den Guides) führt zur Produktseite Solvo OS.
- * `ctaHref`: Ziel des Knopfs rechts (Produktseite: die Warteliste).
+ * Logo ist immer die Firma Solvomind (Alis Wunsch 07.12.2026) und führt zur Startseite.
+ * Der Knopf rechts führt zur Warteliste.
  */
-export default function Navbar({ t, locale, base = "", home, path = "", ctaHref = "#kontakt" }: { t: Omit<Dict["nav"], "switch"> & { switch?: Dict["nav"]["switch"] }; locale: Locale; base?: string; home?: string; path?: string; ctaHref?: string }) {
+export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; locale: Locale; base?: string }) {
   const [open, setOpen] = useState(false);
   const link = (h: string) => (h.startsWith("#") ? `${base}${h}` : h);
   const [scrolled, setScrolled] = useState(false);
@@ -41,7 +40,7 @@ export default function Navbar({ t, locale, base = "", home, path = "", ctaHref 
         {t.skip}
       </a>
       <nav className="relative mx-auto flex h-16 w-[min(100%-32px,1176px)] items-center justify-between gap-4">
-        <a href={home ?? `/${locale}`} aria-label={COMPANY} className="inline-flex items-center">
+        <a href={`/${locale}`} aria-label={COMPANY} className="inline-flex items-center">
           <LogoLockup small name={COMPANY} />
         </a>
 
@@ -56,16 +55,8 @@ export default function Navbar({ t, locale, base = "", home, path = "", ctaHref 
         </ul>
 
         <div className="flex items-center gap-1.5">
-          {t.switch && (
-            <a
-              href={t.switch.href}
-              className="hidden h-9 items-center rounded-full border border-line px-3.5 text-[13px] font-semibold text-fg/80 transition-colors hover:border-line-2 hover:text-fg md:inline-flex"
-            >
-              {t.switch.label}
-            </a>
-          )}
           <a
-            href={`/${other}${path}`}
+            href={`/${other}`}
             hrefLang={other}
             aria-label={`${t.language}: ${other.toUpperCase()}`}
             className="hidden h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-muted transition-colors hover:bg-white/5 hover:text-fg sm:inline-flex"
@@ -73,7 +64,7 @@ export default function Navbar({ t, locale, base = "", home, path = "", ctaHref 
             <Globe size={14} strokeWidth={2} aria-hidden />
             {other.toUpperCase()}
           </a>
-          <a href={link(ctaHref)} className="btn btn-light btn-sm hidden sm:inline-flex">
+          <a href={link("#warteliste")} className="btn btn-light btn-sm hidden sm:inline-flex">
             {t.cta}
           </a>
           <button
@@ -105,22 +96,15 @@ export default function Navbar({ t, locale, base = "", home, path = "", ctaHref 
             </li>
           ))}
           <li className="mx-4 my-2 h-px bg-line" />
-          {t.switch && (
-            <li>
-              <a href={t.switch.href} className="block rounded-xl px-4 py-3 text-[1.05rem] font-medium hover:bg-white/5">
-                {t.switch.label}
-              </a>
-            </li>
-          )}
           <li>
-            <a href={`/${other}${path}`} hrefLang={other} className="flex items-center justify-between rounded-xl px-4 py-3 text-[1.05rem] font-medium hover:bg-white/5">
+            <a href={`/${other}`} hrefLang={other} className="flex items-center justify-between rounded-xl px-4 py-3 text-[1.05rem] font-medium hover:bg-white/5">
               <span className="inline-flex items-center gap-3"><Globe size={17} aria-hidden /> {t.language}</span>
               <span className="text-muted">{locale.toUpperCase()} → {other.toUpperCase()}</span>
             </a>
           </li>
         </ul>
         <div className="border-t border-line p-4">
-          <a href={link(ctaHref)} onClick={() => setOpen(false)} className="btn btn-primary w-full">
+          <a href={link("#warteliste")} onClick={() => setOpen(false)} className="btn btn-primary w-full">
             {t.cta}
           </a>
         </div>

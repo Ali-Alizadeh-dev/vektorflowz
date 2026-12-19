@@ -5,7 +5,8 @@ const nextConfig = {
     return [
       // Guide umbenannt: „KI-Nachtschicht“ heißt jetzt „Agenten, die nie schlafen“.
       { source: "/de/guides/ki-nachtschicht", destination: "/de/guides/agenten-die-nie-schlafen", permanent: true },
-      // Startseite ist jetzt die Agentur (07.12.2026), die frühere Seite /enterprise gibt es nicht mehr.
+      // Startseite ist seit 19.12.2026 Solvo OS. Frühere Produktseite /solvo-os und frühere Seite /enterprise führen dorthin.
+      { source: "/:locale(de|en)/solvo-os", destination: "/:locale", permanent: true },
       { source: "/:locale(de|en)/enterprise", destination: "/:locale", permanent: true },
     ];
   },

@@ -1,34 +1,56 @@
+import type { Metadata } from "next";
 import { getDict, type Locale } from "@/lib/i18n";
+import { DEPARTMENTS } from "@/lib/departments";
 import Navbar from "@/components/site/Navbar";
-import { AgencyHero, Services, ProductTeaser, Method, ReviewsSection } from "@/components/site/Agency";
-import { Founder, FAQ } from "@/components/site/Sections";
+import Hero from "@/components/site/Hero";
+import LogoBand from "@/components/site/LogoBand";
+import Compare from "@/components/site/Compare";
+import HowItWorks from "@/components/site/HowItWorks";
+import Features from "@/components/site/Features";
+import Team from "@/components/site/Team";
+import Integrations from "@/components/site/Integrations";
+import Pricing from "@/components/site/Pricing";
+import Origin from "@/components/site/Origin";
+import { DataSafety, FAQ } from "@/components/site/Sections";
+import Waitlist from "@/components/site/Waitlist";
 import { Contact, Footer } from "@/components/site/Closing";
 import { RevealObserver } from "@/components/site/ui";
 
 // Google-Bewertungen höchstens alle 6 Stunden neu laden (Kostenbremse, lib/reviews.ts)
 export const revalidate = 21600;
 
+// Nur hier, nicht im Layout: sonst zeigten Impressum und Datenschutz auf die Startseite
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: { canonical: `/${locale}`, languages: { de: "/de", en: "/en", "x-default": "/de" } } };
+}
+
 /**
- * Startseite = Solvomind, die KI-Agentur (Alis Entscheidung 07.12.2026: die Agentur steht im Vordergrund).
- * Das Produkt Solvo OS hat seine eigene Seite unter /[locale]/solvo-os. Titel und Beschreibung kommen aus dem Layout (t.meta).
+ * Startseite = Solvo OS (Alis Entscheidung 19.12.2026: das Produkt steht vorn, die frühere Agentur-Seite ist weg).
+ * Titel und Beschreibung kommen aus dem Layout (t.meta).
+ * Hauptknopf überall: Warteliste (#warteliste), solange Solvo OS noch nicht frei verfügbar ist.
  */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = getDict(locale);
-  const a = t.agency;
   const l = locale as Locale;
   return (
     <>
       <Navbar t={t.nav} locale={l} />
       <main id="main">
-        <AgencyHero t={a.hero} r={t.reviews} locale={l} />
-        <Services t={a.services} />
-        <ProductTeaser t={a.product} locale={l} />
-        <Method t={a.method} />
-        <ReviewsSection t={t.reviews} locale={l} />
-        <Founder t={t.founder} />
-        <FAQ t={a.faq} />
-        <Contact t={a.contact} c={t.consent} locale={l} />
+        <Hero t={t.hero} depts={t.depts} />
+        <LogoBand label={t.band.label} />
+        <Compare t={t.compare} depts={t.depts} how={t.how} />
+        <HowItWorks t={t.how} names={DEPARTMENTS.map((d) => t.depts[d.id].name)} />
+        <Features t={t.features} depts={t.depts} locale={locale} jobs={DEPARTMENTS.map((d) => t.team.depts[d.id].jobs[0].title)} />
+        <Team t={t.team} depts={t.depts} />
+        <Integrations t={t.integrations} />
+        <Pricing t={t.pricing} locale={l} />
+        <Origin t={t.origin} r={t.reviews} locale={l} />
+        <DataSafety t={t.data} />
+        <FAQ t={t.faq} />
+        <Waitlist t={t.waitlist} locale={l} />
+        <Contact t={t.contact} c={t.consent} locale={l} />
       </main>
       <Footer t={t.footer} locale={l} />
       <RevealObserver />

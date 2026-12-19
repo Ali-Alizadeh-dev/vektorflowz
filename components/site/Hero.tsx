@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowUp, FileText, Sparkles } from "lucide-react";
+import { ArrowUp, Sparkles } from "lucide-react";
 import type { BrainScene } from "@/lib/brainScene";
 import { DEPARTMENTS, deptIndex, type DeptId } from "@/lib/departments";
 import { fmt, type Dict } from "@/lib/i18n";
@@ -11,8 +11,8 @@ import PixelAvatar from "./PixelAvatar";
 import { Answer, ToolLogo, wordCount } from "./ui";
 
 const RING = [
-  "gmail", "slack", "hubspot", "googledrive", "datev", "notion", "zendesk", "stripe",
-  "linkedin", "mailchimp", "outlook", "asana", "googleanalytics", "personio", "whatsapp", "googlesheets",
+  "gmail", "notion", "stripe", "ionos", "monday", "linkedin", "strato",
+  "paypal", "miro", "gmx", "fireflies", "todoist", "webde", "wix",
 ];
 
 type Phase = "idle" | "asking" | "thinking" | "answering" | "done";
@@ -140,7 +140,7 @@ export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts
       <div className="mt-3.5 flex min-h-[96px] flex-col items-start gap-1.5 border-t border-line pt-3">
         {demo.sources.slice(0, reduced ? demo.sources.length : srcShown).map(([id, label], k) => (
           <span key={`${run}-${k}`} className="t-in inline-flex h-[26px] items-center gap-1.5 rounded-full border border-line bg-surface-2 pl-[7px] pr-[9px] text-[12px] font-medium" style={{ animationDelay: `${k * 0.08}s` }}>
-            {id === "file" ? <FileText size={14} /> : <ToolLogo id={id} size={14} />} {label}
+            <ToolLogo id={id} size={14} /> {label}
           </span>
         ))}
       </div>

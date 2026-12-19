@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "../globals.css";
 import { LOCALES, getDict, isLocale } from "@/lib/i18n";
-import { SITE } from "@/lib/site";
+import { COMPANY, SITE } from "@/lib/site";
 import ConsentBanner from "@/components/site/ConsentBanner";
 
 // Selbst gehostet über next/font – keine Anfrage an Google-Server (DSGVO).
@@ -23,10 +23,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: t.meta.title,
     description: t.meta.description,
     authors: [{ name: "Ali Alizadeh" }],
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { de: "/de", en: "/en", "x-default": "/de" },
-    },
     icons: {
       icon: [
         { url: "/icon.svg", type: "image/svg+xml" },
@@ -35,7 +31,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       ],
       apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
     },
-    openGraph: { title: t.meta.title, description: t.meta.description, locale: t.meta.ogLocale, type: "website" },
+    openGraph: { title: t.meta.title, description: t.meta.description, locale: t.meta.ogLocale, type: "website", siteName: COMPANY, images: [{ url: `/og-${locale}.png`, width: 1200, height: 630, alt: t.meta.title }] },
+    twitter: { card: "summary_large_image" },
   };
 }
 

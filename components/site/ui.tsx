@@ -2,7 +2,7 @@
 
 import { useEffect, Fragment } from "react";
 import {
-  Target, Megaphone, Headphones, Workflow, Wallet, FileText, Users, TrendingUp,
+  Target, Megaphone, Headphones, Workflow, Wallet, FileText, Globe, Users, TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 import { DEPARTMENTS } from "@/lib/departments";
@@ -66,8 +66,10 @@ export function AgentOrb({ i, size = 40, state = "idle" }: { i: number; size?: n
   return <PixelAvatar i={i} size={size} state={state} glow={state === "working"} />;
 }
 
-/** Tool-Logo: offizielles Icon aus simple-icons oder farbiges Kürzel. */
+/** Tool-Logo: offizielles Icon aus simple-icons oder farbiges Kürzel. „file“ = Datei im Firmenwissen, „web“ = gelesene Webseite. */
 export function ToolLogo({ id, size = 16 }: { id: string; size?: number }) {
+  if (id === "file") return <FileText size={size} className="flex-none text-fg/80" aria-hidden />;
+  if (id === "web") return <Globe size={size} className="flex-none text-fg/80" aria-hidden />;
   const t = tool(id);
   if (t.icon) {
     return (

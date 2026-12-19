@@ -1,14 +1,15 @@
 /**
  * Zentrale Angaben der Seite. Produkt- und Firmenname stehen NUR hier – wer sie
  * ändern will, ändert diese eine Zeile.
- * Solvomind = die Firma, KI-Agentur (Startseite). Solvo OS = das Produkt (Seite /solvo-os).
+ * Solvomind = die Firma. Solvo OS = das Produkt (Startseite seit 19.12.2026).
  */
 export const PRODUCT = "Solvo OS";
 export const COMPANY = "Solvomind";
 
 export const SITE = {
   brand: "solvomind",
-  url: "https://solvomind.de",
+  // Mit www, weil die Adresse ohne www dorthin weiterleitet
+  url: "https://www.solvomind.de",
   email: "ali.alizadeh@solvomind.de",
   city: "Hamburg",
   /** Cal.com-Link: „benutzername/termin-slug“ */

@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ArrowUp, Lock, Users as UsersIcon, Server, Cloud, ShieldCheck, CircleCheck, CalendarDays, Mail, FileText } from "lucide-react";
+import { Check, ArrowUp, Lock, Users as UsersIcon, Gauge, Wallet, ShieldCheck, CircleCheck, Mail, FileText } from "lucide-react";
 import { DEPARTMENTS } from "@/lib/departments";
 import type { Dict } from "@/lib/i18n";
-import { MODELS, tool } from "@/lib/tools";
+import { tool } from "@/lib/tools";
 import { useActive, useCountUp, useLoop, useReducedMotion } from "@/lib/motion";
 import { Answer, DeptBadge, DeptIcon, SectionHead, ToolLogo } from "./ui";
 
@@ -136,26 +136,30 @@ function AgentsCard({ t, depts, jobs }: { t: F["agents"]; depts: Depts; jobs: st
   );
 }
 
-/* Freie Modellwahl: Auswahl wandert, darunter Verteilung der Ausführungen */
+/* Stufen der KI von Solvo (Schnell, Ausgewogen, Gründlich): Auswahl wandert, darunter Verteilung der Ausführungen.
+   Quelle: solveOS SOLVEOS.md („Modellstufe … alles über die KI von Solvo“), agent-model-dialog.tsx */
 function ModelsCard({ t }: { t: F["models"] }) {
   const [ref, active] = useActive<HTMLDivElement>();
-  const [sel, setSel] = useState(0);
+  const [sel, setSel] = useState(1);
   useLoop(active, async (sleep) => {
-    for (let i = 0; ; i++) {
-      setSel(i % 4);
+    for (let i = 1; ; i++) {
+      setSel(i % 3);
       await sleep(2600);
     }
   });
-  const share = [54, 26, 12, 8];
-  const colors = ["#D97757", "#10A37F", "#8E75F7", "#FA520F"];
+  const share = [38, 52, 10];
+  const colors = ["#7DD3A8", "#D97757", "#8E75F7"];
   return (
     <div ref={ref}>
       <p className="mb-2 text-[0.72rem] text-muted">{t.label}</p>
       <ul className="space-y-1.5">
-        {MODELS.slice(0, 4).map((m, k) => (
-          <li key={m.id} className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-all duration-300 ${k === sel ? "border-line-2 bg-surface-3" : "border-line bg-surface-2"}`}>
-            <ToolLogo id={m.id} size={16} />
-            <span className="flex-1 text-[0.85rem] font-medium">{m.name}</span>
+        {t.levels.map(([name, sub], k) => (
+          <li key={name} className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-all duration-300 ${k === sel ? "border-line-2 bg-surface-3" : "border-line bg-surface-2"}`}>
+            <Gauge size={16} style={{ color: colors[k] }} />
+            <span className="min-w-0 flex-1">
+              <b className="block truncate text-[0.85rem] font-semibold">{name}</b>
+              <span className="block truncate text-[0.72rem] text-muted">{sub}</span>
+            </span>
             {k === sel && <Check size={15} className="t-in text-accent" />}
           </li>
         ))}
@@ -168,8 +172,8 @@ function ModelsCard({ t }: { t: F["models"] }) {
         ))}
       </div>
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.7rem] text-muted">
-        {MODELS.slice(0, 4).map((m, k) => (
-          <span key={m.id} className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full" style={{ background: colors[k] }} />{m.name} {share[k]} %</span>
+        {t.levels.map(([name], k) => (
+          <span key={name} className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full" style={{ background: colors[k] }} />{name} {share[k]} %</span>
         ))}
       </div>
     </div>
@@ -177,15 +181,16 @@ function ModelsCard({ t }: { t: F["models"] }) {
 }
 
 /* Kostenkontrolle: Betrag zählt hoch, Balken wachsen */
-function SpendCard({ t, depts }: { t: F["spend"]; depts: Depts }) {
+function SpendCard({ t, depts, locale }: { t: F["spend"]; depts: Depts; locale: string }) {
   const [ref, active] = useActive<HTMLDivElement>();
-  const total = useCountUp(397, active);
-  const rows: [keyof Depts, number][] = [["sales", 128], ["marketing", 85], ["finance", 57], ["service", 46], ["operations", 31]];
+  const total = useCountUp(19_850, active);
+  const rows: [keyof Depts, number][] = [["sales", 6_400], ["marketing", 4_250], ["finance", 2_850], ["service", 2_300], ["operations", 1_550]];
+  const nf = new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-GB");
   const [paused, setPaused] = useState(true);
   return (
     <div ref={ref}>
       <div className="flex items-baseline gap-2">
-        <span className="text-[2.4rem] font-semibold tracking-[-0.04em] tabular-nums">{total} €</span>
+        <span className="text-[2.4rem] font-semibold tracking-[-0.04em] tabular-nums">{nf.format(total)}</span>
         <span className="text-[0.85rem] text-muted">{t.of}</span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-3">
@@ -200,10 +205,10 @@ function SpendCard({ t, depts }: { t: F["spend"]; depts: Depts }) {
               <span>
                 <span className="block">{depts[id].name}</span>
                 <span className="mt-1 block h-1 overflow-hidden rounded-full bg-surface-3">
-                  <span className="bar-grow block h-full rounded-full" style={{ width: `${(v / 128) * 100}%`, background: DEPARTMENTS[i].color, ["--d" as string]: `${0.15 + k * 0.08}s` }} />
+                  <span className="bar-grow block h-full rounded-full" style={{ width: `${(v / 6_400) * 100}%`, background: DEPARTMENTS[i].color, ["--d" as string]: `${0.15 + k * 0.08}s` }} />
                 </span>
               </span>
-              <span className="tabular-nums text-muted">{v} €</span>
+              <span className="tabular-nums text-muted">{nf.format(v)}</span>
             </li>
           );
         })}
@@ -285,7 +290,7 @@ function BriefingCard({ t }: { t: F["briefing"] }) {
       await sleep(4200);
     }
   });
-  const icons = [ShieldCheck, CircleCheck, CalendarDays, Mail, FileText];
+  const icons = [ShieldCheck, CircleCheck, Mail, FileText];
   return (
     <div ref={ref} className="panel-2 p-4">
       <div className="flex items-center justify-between text-[0.72rem] text-muted">
@@ -356,57 +361,32 @@ function PrivateCard({ t }: { t: F["private"] }) {
   );
 }
 
-/* Jeder KI-Anbieter, auch lokal: wechselt zwischen Cloud-Anbietern und offenen Modellen auf dem eigenen Server */
+/* KI von Solvo: Claude über AWS nur in der EU, Speicherung beim Modell „none“, Verbrauch vom Guthaben.
+   Quelle: solveOS SOLVEOS.md (Entscheidungen „Claude und DSGVO“, „Preis“, 17.12.2026), KOSTEN.md („So wird abgerechnet“) */
 function ProvidersCard({ t }: { t: F["providers"] }) {
   const [ref, active] = useActive<HTMLDivElement>();
   const reduced = useReducedMotion();
-  const [local, setLocal] = useState(false);
   const [sel, setSel] = useState(0);
   useLoop(active && !reduced, async (sleep) => {
-    for (let i = 0; ; i++) {
-      setLocal(i % 2 === 1);
-      for (let k = 0; k < 4; k++) {
-        setSel(k);
-        await sleep(1100);
-      }
+    for (let k = 0; ; k++) {
+      setSel(k % 3);
+      await sleep(1800);
     }
   });
-  const rows = local
-    ? t.localRows.map((name) => ({ key: name, logo: <ToolLogo id="ollama" size={16} />, name, sub: t.localSub }))
-    : t.cloudRows.map(([id, vendor]) => ({ key: id, logo: <ToolLogo id={id} size={16} />, name: tool(id).name, sub: vendor }));
+  const icons = [<ToolLogo key="c" id="claude" size={16} />, <Lock key="l" size={16} className="text-accent" />, <Wallet key="w" size={16} className="text-accent" />];
   return (
     <div ref={ref}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex rounded-full border border-line bg-surface-2 p-0.5 text-[0.75rem]">
-          {[t.cloud, t.local].map((n, k) => (
-            <button
-              key={n}
-              type="button"
-              onClick={() => setLocal(k === 1)}
-              aria-pressed={local === (k === 1)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 transition-colors ${local === (k === 1) ? "bg-surface-3 text-fg" : "text-muted hover:text-fg"}`}
-            >
-              {k === 0 ? <Cloud size={12} /> : <Server size={12} />}
-              {n}
-            </button>
-          ))}
-        </div>
-        <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.7rem] font-semibold transition-colors ${local ? "border-accent/30 bg-accent/10 text-accent" : "border-line bg-surface-2 text-fg/75"}`}>
-          {local ? <Lock size={11} /> : <span className="live-dot" />}
-          {local ? t.localNote : t.cloudNote}
-        </span>
-      </div>
-      <ul key={String(local)} className="mt-3 space-y-1.5">
-        {rows.map((r, k) => (
-          <li
-            key={r.key}
-            className={`t-in flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-all duration-300 ${k === sel ? "border-line-2 bg-surface-3" : "border-line bg-surface-2"}`}
-            style={{ animationDelay: `${k * 0.05}s` }}
-          >
-            {r.logo}
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-[0.7rem] font-semibold text-accent">
+        <ShieldCheck size={11} />
+        {t.badge}
+      </span>
+      <ul className="mt-3 space-y-1.5">
+        {t.rows.map(([name, sub], k) => (
+          <li key={name} className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-all duration-300 ${k === sel ? "border-line-2 bg-surface-3" : "border-line bg-surface-2"}`}>
+            {icons[k]}
             <span className="min-w-0 flex-1">
-              <b className="block truncate text-[0.85rem] font-semibold">{r.name}</b>
-              <span className="block truncate text-[0.72rem] text-muted">{r.sub}</span>
+              <b className="block truncate text-[0.85rem] font-semibold">{name}</b>
+              <span className="block truncate text-[0.72rem] text-muted">{sub}</span>
             </span>
             {k === sel && <Check size={15} className="t-in text-accent" />}
           </li>
@@ -425,7 +405,7 @@ export default function Features({ t, depts, locale, jobs }: { t: F; depts: Dept
           <Card title={t.answers.title} text={t.answers.text}><AnswersCard t={t.answers} /></Card>
           <Card title={t.agents.title} text={t.agents.text} d={0.08}><AgentsCard t={t.agents} depts={depts} jobs={jobs} /></Card>
           <Card title={t.models.title} text={t.models.text}><ModelsCard t={t.models} /></Card>
-          <Card title={t.spend.title} text={t.spend.text} d={0.08}><SpendCard t={t.spend} depts={depts} /></Card>
+          <Card title={t.spend.title} text={t.spend.text} d={0.08}><SpendCard t={t.spend} depts={depts} locale={locale} /></Card>
           <Card title={t.skills.title} text={t.skills.text}><SkillsCard t={t.skills} /></Card>
           <Card title={t.briefing.title} text={t.briefing.text} d={0.08}><BriefingCard t={t.briefing} /></Card>
           <Card title={t.private.title} text={t.private.text}><PrivateCard t={t.private} /></Card>

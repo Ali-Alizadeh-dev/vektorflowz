@@ -6,15 +6,15 @@ import type { Dict } from "@/lib/i18n";
 import { TOOLS, type ToolCategory } from "@/lib/tools";
 import { SectionHead, ToolTile } from "./ui";
 
-const CATS: ToolCategory[] = ["project", "finance", "mail", "comms", "crm", "storage", "docs", "scheduling", "marketing", "data"];
+const CATS: ToolCategory[] = ["mail", "meetings", "docs", "projects", "sales", "marketing", "chat"];
 
 export default function Integrations({ t }: { t: Dict["integrations"] }) {
   const [cat, setCat] = useState<ToolCategory | "all">("all");
   const [page, setPage] = useState(0);
-  const [per, setPer] = useState(12);
+  const [per, setPer] = useState(20);
 
   useEffect(() => {
-    const on = () => setPer(window.innerWidth < 640 ? 6 : window.innerWidth < 1024 ? 9 : 12);
+    const on = () => setPer(window.innerWidth < 640 ? 7 : window.innerWidth < 1024 ? 12 : 20);
     on();
     window.addEventListener("resize", on);
     return () => window.removeEventListener("resize", on);
@@ -56,10 +56,11 @@ export default function Integrations({ t }: { t: Dict["integrations"] }) {
           {shown.map((x, k) => (
             <div key={x.id} className="panel t-in flex items-center gap-3 !rounded-2xl px-4 py-3.5" style={{ animationDelay: `${k * 0.03}s` }}>
               <ToolTile id={x.id} size={38} logo={18} />
-              <span className="min-w-0">
-                <b className="block truncate text-[0.92rem] font-semibold">{x.name}</b>
+              <span className="min-w-0 flex-1">
+                <b className="block truncate text-[0.92rem] font-semibold">{x.id === "imap" ? t.otherMail : x.name}</b>
                 <span className="block truncate text-[0.76rem] text-muted">{t.cats[x.cat]}</span>
               </span>
+              {x.planned && <span className="flex-none rounded-full border border-line-2 px-2 py-0.5 text-[0.68rem] font-semibold text-muted">{t.planned}</span>}
             </div>
           ))}
         </div>

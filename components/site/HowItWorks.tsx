@@ -8,7 +8,7 @@ import { tool } from "@/lib/tools";
 import { useActive, useLoop, useReducedMotion } from "@/lib/motion";
 import { AgentOrb, SectionHead, ToolLogo } from "./ui";
 
-const CONNECT = ["gmail", "datev", "slack", "googledrive"];
+const CONNECT = ["gmail", "notion", "stripe", "monday"];
 
 /* 1 · Ein Mauszeiger klickt nacheinander auf „Verbinden“, das Logo wandert in den Orbit. */
 function ConnectVisual({ t }: { t: Dict["how"]; names?: string[] }) {
