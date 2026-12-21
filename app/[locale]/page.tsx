@@ -10,7 +10,7 @@ import Features from "@/components/site/Features";
 import Team from "@/components/site/Team";
 import Integrations from "@/components/site/Integrations";
 import Pricing from "@/components/site/Pricing";
-import Origin from "@/components/site/Origin";
+import Origin, { ReviewsSection } from "@/components/site/Origin";
 import { DataSafety, FAQ } from "@/components/site/Sections";
 import Waitlist from "@/components/site/Waitlist";
 import { Contact, Footer } from "@/components/site/Closing";
@@ -46,7 +46,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <Team t={t.team} depts={t.depts} />
         <Integrations t={t.integrations} />
         <Pricing t={t.pricing} locale={l} />
-        <Origin t={t.origin} r={t.reviews} locale={l} />
+        <ReviewsSection r={t.reviews} locale={l} />
+        <Origin t={t.origin} />
         <DataSafety t={t.data} />
         <FAQ t={t.faq} />
         <Waitlist t={t.waitlist} locale={l} />
