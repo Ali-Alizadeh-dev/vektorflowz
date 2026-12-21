@@ -592,8 +592,8 @@ export const de = {
     eyebrow: "Wer dahinter steht",
     title: `Hinter ${COMPANY} steht Ali Alizadeh.`,
     text: [
-      `Ali hat ${COMPANY} in Hamburg gegründet und entwickelt es. Wir nutzen es auch selbst, in Marketing, Vertrieb und Buchhaltung.`,
-      `Bei Fragen sprechen Sie direkt mit Ali, per E-Mail oder Video. Auch wenn Sie ${COMPANY} auf einem eigenen Server betreiben möchten.`,
+      `Ali hat ${COMPANY} in Hamburg gegründet und entwickelt es.`,
+      `Vereinbaren Sie ein Gespräch mit Ali, per E-Mail oder Video: bei Fragen oder wenn Sie ${COMPANY} auf einem eigenen Server betreiben möchten.`,
     ],
     name: "Ali Alizadeh",
     role: "Gründer",

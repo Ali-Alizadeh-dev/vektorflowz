@@ -576,8 +576,8 @@ export const en: typeof de = {
     eyebrow: "Who is behind it",
     title: `Ali Alizadeh is behind ${COMPANY}.`,
     text: [
-      `Ali founded ${COMPANY} in Hamburg and develops it. We use it ourselves too, in marketing, sales and accounting.`,
-      `Any questions go straight to Ali, by email or video. That includes running ${COMPANY} on a server of your own.`,
+      `Ali founded ${COMPANY} in Hamburg and develops it.`,
+      `Book a call with Ali, by email or video: for any questions, or if you want to run ${COMPANY} on a server of your own.`,
     ],
     name: "Ali Alizadeh",
     role: "Founder",
