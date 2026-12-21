@@ -508,7 +508,6 @@ export const de = {
     info: [
       ["Was ist das KI-Guthaben?", `Jedes Abo enthält jeden Monat Credits, die Ihr ganzes Team gemeinsam nutzt. Unter jeder Antwort steht, wie viele sie gekostet hat. Mit der Stufe Schnell reichen sie weiter, mit Gründlich kürzer. Nicht genutzte Credits verfallen nicht. Sie können sie nutzen, solange Ihr Abo läuft.`],
       ["Was, wenn die Credits leer sind?", `Dann hält die KI an, bis Sie aufladen. Das geht mit laufendem Abo in ${COMPANY}: 10.000, 25.000, 50.000 oder 100.000 Credits für 10, 25, 50 oder 100 €, netto, zzgl. MwSt.`],
-      ["Welche KI steckt dahinter?", "Claude, über AWS nur in der EU. Pro Agent wählen Sie eine von drei Stufen: Schnell, Ausgewogen oder Gründlich."],
     ] as [string, string][],
   },
 
@@ -529,7 +528,6 @@ export const de = {
     items: [
       [`Was ist ${COMPANY}?`, `${COMPANY} ist Ihr KI-Dienstleister aus Hamburg. Wir begleiten Unternehmen dabei, KI sicher und sinnvoll im Alltag einzusetzen. Mit unserer eigenen Software betreiben Sie KI-Agenten sicher in Ihrem Unternehmen: Jede Abteilung bekommt einen eigenen Agenten, der Ihr Firmenwissen kennt und in Ihren Apps arbeitet. Wir richten alles gemeinsam mit Ihnen ein und bleiben Ihr fester Ansprechpartner. Was Ihr Haus verlassen soll, wartet auf Ihre Freigabe.`],
       ["Wie erledigt ein Agent einen Job?", "Sie beschreiben den Job in normalen Sätzen, zum Beispiel: „Prüfe jeden Morgen die offenen Rechnungen und bereite Mahnungen vor.“ Der Agent arbeitet dann nach Zeitplan oder sobald eine neue E-Mail ankommt. Er liest in Ihren Apps, nutzt Ihr Firmenwissen und nennt seine Quellen. Das Ergebnis legt er Ihnen zur Freigabe vor."],
-      ["Welche KI steckt dahinter?", `Claude, über AWS nur in der EU. Sie brauchen dafür kein eigenes Konto und keinen eigenen Anbieter. Pro Agent wählen Sie eine von drei Stufen: Schnell, Ausgewogen oder Gründlich.`],
       ["Was dürfen die Agenten ohne mich?", "Lesen, suchen und Entwürfe schreiben. Was etwas verändert oder Ihr Haus verlässt, etwa eine E-Mail, ein Beitrag oder eine neue Aufgabe, legt der Agent Ihnen vorher zur Freigabe vor. Ein Admin kann einzelne Aktionen dauerhaft erlauben, dann fragt der Agent dafür nicht mehr. Jobs, die von selbst starten, fragen immer. Jede Aktion eines Agenten steht im Protokoll."],
       ["Können die Agenten Fehler machen?", "Ja, wie jede KI. Prüfen Sie Ergebnisse deshalb, bevor Sie sie verwenden oder freigeben. Die Quellen in der Antwort helfen dabei."],
       ["Wo liegen unsere Daten?", `In Rechenzentren von AWS in der EU. Für Apps, die Sie verbinden, gelten die Regeln der jeweiligen Anbieter.`],
