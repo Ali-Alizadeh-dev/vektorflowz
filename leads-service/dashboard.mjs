@@ -76,7 +76,7 @@ export function createDashboard(db, { pendingDays }) {
 <style>${CSS}</style></head>
 <body>
 <header class="top"><div class="in">
-  <a href="/leads" class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMTAgMzI4Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMCIgeTE9IjAiIHgyPSIzMTAiIHkyPSIzMjgiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzk3ZDgyZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2I2ZWY1NSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik0xMDAgMEgyOTdBMTMgMTMgMCAwIDEgMzEwIDEzVjg3QTEzIDEzIDAgMCAxIDI5NyAxMDBIMTEwQTEwIDEwIDAgMCAwIDEwMCAxMTBWMTkwLjU1QTkgOSAwIDAgMSA5MC4xMSAxOTkuNTFBMTAwIDEwMCAwIDAgMSAxMDAgMFoiIGZpbGw9InVybCgjcykiLz48cGF0aCBkPSJNMjEwIDMyOEgxM0ExMyAxMyAwIDAgMSAwIDMxNVYyNDFBMTMgMTMgMCAwIDEgMTMgMjI4SDIwMEExMCAxMCAwIDAgMCAyMTAgMjE4VjEzNy40NUE5IDkgMCAwIDEgMjE5Ljg5IDEyOC40OUExMDAgMTAwIDAgMCAxIDIxMCAzMjhaIiBmaWxsPSJ1cmwoI3MpIi8+PC9zdmc+" alt=""> Solvomind <span class="muted">Leads</span></a>
+  <a href="/leads" class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yMDQgLTIwNCA0MDggNDA4Ij48ZyBmaWxsPSIjQTZERDVCIiB0cmFuc2Zvcm09InJvdGF0ZSgtOCkiPjxwYXRoIGQ9Ik0tMTgwLTE4MEgtMjBWMjBIMTgwVjE4MEgtMTgwWiIvPjxwYXRoIGQ9Ik0yMC0xODBIMTgwVi0yMEgyMFoiLz48L2c+PC9zdmc+Cg==" alt=""> Solvomind <span class="muted">Leads</span></a>
   <nav>${nav}<a href="/leads.csv">CSV</a></nav>
 </div></header>
 <main class="in">${inner}</main>

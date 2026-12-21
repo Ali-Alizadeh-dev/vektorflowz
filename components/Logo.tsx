@@ -1,13 +1,12 @@
 /*
- * solvomind mark: an S built from two identical, point-symmetric pieces that
- * interlock without touching – "solvo" and "mind" fitting together.
- * Vector file: public/logo-mark.svg (310×328). Masters and high-res exports
- * live in /brand.
+ * Solvomind mark (Ali, 21.12.2026): a large L and a small square top right,
+ * grid 4 : 1 : 4, rotated 8°, colour #A6DD5B. Same as solveOS logo-mark.svg.
+ * Vector file: public/logo-mark.svg (square). Masters and exports live in /brand.
  */
 export function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- tiny static SVG, no optimisation needed
-    <img src="/logo-mark.svg" alt="" width={310} height={328} className={`shrink-0 ${className}`} />
+    <img src="/logo-mark.svg" alt="" width={408} height={408} className={`shrink-0 ${className}`} />
   );
 }
 

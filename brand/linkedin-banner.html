@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Solvomind – LinkedIn-Titelbild</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+  /* LinkedIn-Titelbild 1584 × 396. Profilfoto überdeckt unten links –
+     deshalb steht alles Wichtige rechts. */
+  :root {
+    --bg: #090a0c;
+    --fg: #efefed;
+    --muted: #9b9ea5;
+    --accent: #a4e63a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1584px; height: 396px; overflow: hidden; background: var(--bg); }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: var(--fg);
+  }
+  .banner {
+    position: relative;
+    width: 1584px;
+    height: 396px;
+    overflow: hidden;
+    background:
+      radial-gradient(60% 120% at 88% 115%, rgba(164, 230, 58, 0.16), transparent 60%),
+      radial-gradient(45% 90% at 12% -20%, rgba(96, 165, 250, 0.10), transparent 70%),
+      radial-gradient(40% 80% at 50% 50%, rgba(164, 230, 58, 0.035), transparent 70%),
+      var(--bg);
+  }
+  /* feines Punkteraster, nach links ausgeblendet */
+  .grid {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(239, 239, 237, 0.10) 1px, transparent 1.2px);
+    background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 30%, rgba(0,0,0,.7) 75%, rgba(0,0,0,.35) 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 30%, rgba(0,0,0,.7) 75%, rgba(0,0,0,.35) 100%);
+  }
+  /* Sterne wie auf der Website */
+  .stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1px 1px at 28% 72%, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1px 1px at 46% 34%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(1px 1px at 63% 82%, rgba(255,255,255,.3), transparent 60%),
+      radial-gradient(1px 1px at 78% 22%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1px 1px at 88% 58%, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1.5px 1.5px at 6% 52%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(1.5px 1.5px at 54% 8%, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1px 1px at 36% 92%, rgba(255,255,255,.3), transparent 60%),
+      radial-gradient(1px 1px at 94% 90%, rgba(255,255,255,.3), transparent 60%);
+    background-size: 420px 420px;
+    opacity: 0.7;
+  }
+  /* Mondsichel = Feierabend */
+  .moon {
+    position: absolute; top: 40px; right: 92px;
+    width: 30px; height: 30px; border-radius: 50%;
+    box-shadow: -7px 5px 0 0 #efefed;
+    transform: rotate(-12deg);
+    filter: drop-shadow(0 0 10px rgba(239,239,237,.25));
+    opacity: .9;
+  }
+
+  .content {
+    position: absolute;
+    left: 560px;
+    top: 0; bottom: 0;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-bottom: 6px;
+  }
+  .lockup { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+  .lockup img { height: 38px; width: auto; filter: drop-shadow(0 6px 22px rgba(164,230,58,.35)); }
+  .lockup span { font-weight: 600; font-size: 31px; letter-spacing: -0.03em; line-height: 1; transform: translateY(-0.03em); }
+
+  h1 {
+    font-weight: 700;
+    font-size: 47px;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+  h1 .soft { color: var(--fg); opacity: .62; }
+  h1 em { font-style: normal; color: var(--accent); }
+
+  /* Pixel-Agenten arbeiten weiter */
+  .agents {
+    display: flex; align-items: flex-end; gap: 14px;
+    margin-top: 30px; height: 24px;
+  }
+  .agents svg { display: block; }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="grid"></div>
+  <div class="stars"></div>
+  <div class="moon"></div>
+
+  <div class="content">
+    <div class="lockup">
+      <img src="../public/logo-mark.svg" alt="">
+      <span>Solvomind</span>
+    </div>
+    <h1>
+      <span class="soft">Sie gehen in den Feierabend<span style="margin-left:-0.06em">,</span></span><br>
+      und Ihr Unternehmen <em>arbeitet weiter.</em>
+    </h1>
+    <div class="agents" id="agents"></div>
+  </div>
+</div>
+
+<script>
+  // Pixel-Figuren der Website (components/site/PixelAvatar.tsx), in Laufpose.
+  const SPRITES = [
+    { rows: ["..h.....h..", "...#...#...", "..#######..", ".##hh#####.", ".##ee#ee##.", "###########", "#.#######.#", "..#.....#..", ".##.....##."], legs: "..##...##.." },
+    { rows: [".#.......#.", ".##.....##.", ".#hh######.", "##ee###ee##", "###########", ".###hhh###.", "..#######..", "...#...#...", "..##...##.."], legs: "...##.##..." },
+    { rows: ["...#####...", "..#hhhh##..", ".#########.", "h##ee#ee##h", "h#########h", ".#########.", ".#########.", ".##.###.##.", ".#...#...#."], legs: "..#.#.#.#.." },
+    { rows: ["....#h#....", "..#######..", ".##hh####..", ".##e###e##.", ".#########.", "###.....###", "#.#######.#", "..#.....#..", "..##...##.."], legs: ".##.....##." },
+    { rows: ["...#...#...", "....#.#....", "..#######..", ".#hh#####h.", "##e#####e##", "###########", "#.#.###.#.#", "..#######..", ".#.#...#.#."], legs: "#.#.....#.#" },
+    { rows: ["..######...", "..#hhh###..", "..######h#.", "..#e###e#..", "..#######..", "..#.....#..", "..#######..", "..#######..", "..#.#.#.#.."], legs: "...#.#.#..." },
+    { rows: ["...#####...", ".###hh####.", "###########", "###########", "..#ee#ee#..", "..#######..", "...#####...", "..#.....#..", ".##.....##."], legs: "..##...##.." },
+    { rows: ["...#####...", "..##hh###..", ".#########.", ".##ee#ee##.", ".#########.", "..#######..", ".#.#.#.#.#.", "#.#.#.#.#.#", ".#...#...#."], legs: "#...#.#...#" },
+  ];
+  const COLORS = ["#F5A524", "#F472B6", "#60A5FA", "#34D399", "#A4E63A", "#A78BFA", "#FB7185", "#2DD4BF"];
+
+  function mix(hex, amt) { // mit Weiß aufhellen
+    const n = parseInt(hex.slice(1), 16);
+    const r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    const m = v => Math.round(v + (255 - v) * amt);
+    return `rgb(${m(r)},${m(g)},${m(b)})`;
+  }
+
+  const wrap = document.getElementById("agents");
+  SPRITES.forEach((s, i) => {
+    const c = COLORS[i];
+    const size = 24;
+    const lift = i % 2 ? -3 : 0; // abwechselnd im Sprung = in Bewegung
+    let rects = "";
+    s.rows.slice(0, 8).forEach((row, y) => [...row].forEach((ch, x) => {
+      if (ch === "#") rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`;
+      if (ch === "h") rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${mix(c, .55)}"/>`;
+      if (ch === "e") rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="#0b0d10"/>`;
+    }));
+    const legs = i % 2 ? s.legs : s.rows[8];
+    [...legs].forEach((ch, x) => { if (ch === "#") rects += `<rect x="${x}" y="8" width="1.02" height="1.02" fill="${c}"/>`; });
+    wrap.insertAdjacentHTML("beforeend",
+      `<svg viewBox="-1 -1 13 11" width="${size}" height="${size}" shape-rendering="crispEdges"
+            style="transform:translateY(${lift}px);filter:drop-shadow(0 0 4px ${c}99)">${rects}</svg>`);
+  });
+</script>
+</body>
+</html>
