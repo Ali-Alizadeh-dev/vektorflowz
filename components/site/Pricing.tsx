@@ -15,7 +15,7 @@ import { SectionHead } from "./ui";
  */
 const PLANS = {
   starter: { price: 80, included: 1, max: 4, extra: 12, credit: 25 },
-  team: { price: 140, included: 5, max: 50, extra: 10, credit: 45 },
+  team: { price: 140, included: 5, max: 10, extra: 10, credit: 45 },
 } as const;
 /** KI-Guthaben in Euro, das jede weitere Person pro Monat mitbringt (auch `credit` oben ist in Euro). */
 const EXTRA_CREDIT = 3;

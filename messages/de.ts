@@ -500,10 +500,10 @@ export const de = {
       label: "Personen in Ihrem Unternehmen",
       one: "1 Person",
       many: "{n} Personen",
-      over: "Mehr als 50",
+      over: "Mehr als 10",
       plan: "Passendes Abo: {plan}",
       credit: "Inklusive KI-Guthaben: {credit} im Monat",
-      custom: "Für mehr als 50 Personen machen wir Ihnen ein eigenes Angebot.",
+      custom: "Für mehr als 10 Personen machen wir Ihnen ein eigenes Angebot.",
     },
     info: [
       ["Was ist das KI-Guthaben?", `Jedes Abo enthält jeden Monat Credits, die Ihr ganzes Team gemeinsam nutzt. Unter jeder Antwort steht, wie viele sie gekostet hat. Mit der Stufe Schnell reichen sie weiter, mit Gründlich kürzer. Nicht genutzte Credits verfallen nicht. Sie können sie nutzen, solange Ihr Abo läuft.`],

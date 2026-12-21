@@ -485,10 +485,10 @@ export const en: typeof de = {
       label: "People in your company",
       one: "1 person",
       many: "{n} people",
-      over: "More than 50",
+      over: "More than 10",
       plan: "Matching plan: {plan}",
       credit: "Includes {credit} for the AI per month",
-      custom: "For more than 50 people, we'll make you an offer of its own.",
+      custom: "For more than 10 people, we'll make you an offer of its own.",
     },
     info: [
       ["What are credits?", `Every plan includes credits each month, shared by your whole team. Every answer shows how many it cost. With the Fast level they go further, with Thorough less far. Unused credits do not expire. You can use them for as long as your subscription runs.`],
