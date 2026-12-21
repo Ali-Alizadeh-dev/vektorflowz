@@ -91,7 +91,7 @@ export const de = {
     ],
   },
 
-  band: { label: "Diese Apps können Sie verbinden" },
+  band: { label: "Sie können jede App, die Ihnen einfällt, mit Solvomind nutzen. Zum Beispiel:" },
 
   compare: {
     eyebrow: `Ohne und mit ${COMPANY}`,

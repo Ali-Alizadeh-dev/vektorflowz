@@ -85,7 +85,7 @@ export const en: typeof de = {
     ],
   },
 
-  band: { label: "Apps you can connect" },
+  band: { label: "You can use any app you can think of with Solvomind. For example:" },
 
   compare: {
     eyebrow: `Without and with ${COMPANY}`,
