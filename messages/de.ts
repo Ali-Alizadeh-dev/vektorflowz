@@ -544,7 +544,7 @@ export const de = {
   },
 
   final: {
-    title: "Bereit für Ihre eigenen KI-Agenten?",
+    title: "Bereit, Ihr Unternehmen mit eigenen KI-Agenten zu verändern?",
     sub: `In 15 Minuten zeigen wir Ihnen ${COMPANY} und schauen gemeinsam, welche Jobs Ihre Agenten als Erstes übernehmen könnten.`,
     cta: "Demo buchen",
     cta2: "Nachricht schreiben",
@@ -554,8 +554,8 @@ export const de = {
   // Warteliste auf der Produktseite. Der Starttermin steht noch nicht fest, deshalb nichts davon versprechen.
   waitlist: {
     eyebrow: "Warteliste",
-    title: "Bereit für Ihre eigenen KI-Agenten?",
-    sub: `${COMPANY} ist noch nicht frei verfügbar. Tragen Sie sich ein, dann sagen wir Ihnen Bescheid, sobald Sie es in Ihrem Unternehmen nutzen können.`,
+    title: "Bereit, Ihr Unternehmen mit eigenen KI-Agenten zu verändern?",
+    sub: `Während andere noch überlegen, arbeiten Ihre Agenten schon. Unsere Software ist noch nicht frei verfügbar. Wer auf der Warteliste steht, erfährt als Erstes, wann es losgeht.`,
     email: "E-Mail-Adresse",
     emailPh: "name@firma.de",
     company: "Firma",
@@ -573,7 +573,7 @@ export const de = {
     sentText: "Wir haben Ihnen eine E-Mail an {email} geschickt. Bitte bestätigen Sie darin Ihre Adresse. Erst dann stehen Sie auf der Warteliste.",
     sentHint: "Keine Mail da? Schauen Sie auch im Spam-Ordner nach.",
     doneTitle: "Sie stehen auf der Warteliste.",
-    doneText: `Wir sagen Ihnen Bescheid, sobald Sie ${COMPANY} nutzen können.`,
+    doneText: "Wir sagen Ihnen Bescheid, sobald Sie unsere Software nutzen können.",
     demo: "Lieber vorher sehen?",
     demoCta: "Demo buchen",
     foot: "Unverbindlich · Abmeldung jederzeit mit einem Klick",

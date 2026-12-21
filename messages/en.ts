@@ -530,7 +530,7 @@ export const en: typeof de = {
   },
 
   final: {
-    title: "Ready for your own AI agents?",
+    title: "Ready to transform your company with your own AI agents?",
     sub: `In 15 minutes we show you ${COMPANY} and look at which jobs your agents could take on first.`,
     cta: "Book a demo",
     cta2: "Send a message",
@@ -539,8 +539,8 @@ export const en: typeof de = {
 
   waitlist: {
     eyebrow: "Waitlist",
-    title: "Ready for your own AI agents?",
-    sub: `${COMPANY} is not openly available yet. Join the waitlist and we will let you know as soon as you can use it in your company.`,
+    title: "Ready to transform your company with your own AI agents?",
+    sub: `While others are still thinking about it, your agents are already at work. Our software is not openly available yet. Everyone on the waitlist is the first to know when it starts.`,
     email: "Email address",
     emailPh: "name@company.com",
     company: "Company",
@@ -558,7 +558,7 @@ export const en: typeof de = {
     sentText: "We have sent an email to {email}. Please confirm your address in it. Only then are you on the waitlist.",
     sentHint: "No email? Please also check your spam folder.",
     doneTitle: "You are on the waitlist.",
-    doneText: `We will let you know as soon as you can use ${COMPANY}.`,
+    doneText: "We will let you know as soon as you can use our software.",
     demo: "Rather see it first?",
     demoCta: "Book a demo",
     foot: "No commitment · unsubscribe any time with one click",
