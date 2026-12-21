@@ -45,7 +45,7 @@ export const de = {
   hero: {
     titleA: "Ihr Unternehmen arbeitet weiter.",
     titleB: "Auch wenn Ihre Mitarbeiter Feierabend haben.",
-    sub: `${COMPANY} gibt jeder Abteilung einen eigenen KI-Agenten. Er kennt Ihr Firmenwissen, arbeitet in Ihren Apps und erledigt wiederkehrende Jobs nach Zeitplan. Standardmäßig verlässt nichts Ihr Haus ohne Ihre Freigabe.`,
+    sub: `Bei ${COMPANY} hat Ihr Unternehmen für jede Abteilung einen eigenständigen KI-Agenten. Er kennt Ihr Firmenwissen, arbeitet in Ihren Apps und erledigt wiederkehrende Jobs nach Zeitplan. Standardmäßig verlässt nichts Ihr Haus ohne Ihre Freigabe.`,
     cta: "Auf die Warteliste",
     cta2: "So funktioniert's",
     try: "Probieren:",

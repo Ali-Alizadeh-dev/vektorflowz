@@ -39,7 +39,7 @@ export const en: typeof de = {
   hero: {
     titleA: "Your company keeps working.",
     titleB: "Even after your team clocks out.",
-    sub: `${COMPANY} gives every department its own AI agent. It knows your company, works inside your apps and runs recurring jobs on a schedule. By default, nothing leaves your business without your approval.`,
+    sub: `With ${COMPANY}, your company has an independent AI agent for every department. It knows your company, works inside your apps and runs recurring jobs on a schedule. By default, nothing leaves your business without your approval.`,
     cta: "Join the waitlist",
     cta2: "How it works",
     try: "Try:",
