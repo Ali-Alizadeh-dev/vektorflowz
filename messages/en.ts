@@ -479,7 +479,7 @@ export const en: typeof de = {
         ],
       },
     },
-    waitNote: `${COMPANY} can't be booked yet. Join the waitlist and we'll let you know as soon as it starts.`,
+    waitNote: `Our software can't be booked yet. Join the waitlist and we'll let you know as soon as it starts.`,
     calc: {
       title: "What does it cost for your team?",
       label: "People in your company",

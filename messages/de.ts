@@ -494,7 +494,7 @@ export const de = {
         ],
       },
     },
-    waitNote: `${COMPANY} ist noch nicht buchbar. Tragen Sie sich auf die Warteliste ein, dann sagen wir Ihnen Bescheid, sobald es losgeht.`,
+    waitNote: `Unsere Software ist noch nicht buchbar. Tragen Sie sich auf die Warteliste ein, dann sagen wir Ihnen Bescheid, sobald es losgeht.`,
     calc: {
       title: "Was kostet es für Ihr Team?",
       label: "Personen in Ihrem Unternehmen",
