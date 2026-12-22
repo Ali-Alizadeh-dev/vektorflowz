@@ -32,8 +32,8 @@ export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; local
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
-        scrolled || open ? "border-line bg-overlay backdrop-blur-xl" : "border-transparent bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[border-color] duration-300 ${
+        scrolled || open ? "glass-bar border-line" : "border-transparent bg-transparent"
       }`}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 btn btn-light btn-sm">
@@ -84,10 +84,9 @@ export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; local
 
       {/* Mobiles Menü: Karte unter der Pill-Navbar */}
       <div
-        // Geschlossen: komplett ausblenden. Ein unsichtbares Element mit
-        // backdrop-blur würde in Chromium sonst die Seite darunter weichzeichnen.
-        className={`mx-auto mb-3 w-[min(100%-24px,1176px)] origin-top overflow-hidden rounded-[22px] border border-line-2 bg-surface-2 lg:hidden ${
-          open ? "block backdrop-blur-xl animate-[tIn_.2s_var(--ease)_both]" : "hidden"
+        // Deckend: Die Leiste darüber ist schon Glas, Glas in Glas verwischt in Chromium nichts mehr.
+        className={`mx-auto mb-3 w-[min(100%-24px,1176px)] origin-top overflow-hidden rounded-[22px] border border-line-2 bg-[#161a22] lg:hidden ${
+          open ? "block animate-[tIn_.2s_var(--ease)_both]" : "hidden"
         }`}
       >
         <ul className="p-3">

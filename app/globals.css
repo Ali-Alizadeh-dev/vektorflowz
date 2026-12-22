@@ -8,13 +8,21 @@
      --accent: Schrift und Symbole auf Dunkel, --accent-fill: gefüllte Knöpfe mit weißer Schrift (4,9:1). */
   --canvas: #08090b;
   --bg: #0b0c0e;
-  --surface: #121316;
-  --surface-2: #17191c;
-  --surface-3: #1f2125;
+  /* Glas (Ali, 22.12.2026): Flächen sind durchscheinend und liegen über ruhigem blauem Licht (body::before).
+     Werte wie der Glas-Stil der App (solveOS globals.css, nach glisse 1.0.1, github.com/0kzh/glisse, MIT). */
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.05);
+  --surface-3: rgba(255, 255, 255, 0.095);
+  --glass: rgba(20, 24, 33, 0.56);
+  --glass-float: rgba(20, 23, 30, 0.62);
+  --glass-sheen: linear-gradient(155deg, rgba(255,255,255,.085), rgba(255,255,255,.02) 38%, rgba(255,255,255,.035));
+  --glass-rim: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -1px 0 rgba(255,255,255,.03);
+  --glass-drop: 0 30px 60px -36px rgba(0,0,0,.85);
+  --glass-filter: blur(20px) saturate(1.5);
+  --field: rgba(4, 6, 10, 0.38);
   --fg: #efefed;
-  --muted: #9b9ea5;
-  --muted-2: #858992;
-  --overlay: rgba(11, 12, 14, 0.86);
+  --muted: #adb1ba;
+  --muted-2: #9a9faa;
   --warn: #f5a524;
   --line: rgba(239, 239, 237, 0.075);
   --line-2: rgba(239, 239, 237, 0.13);
@@ -43,8 +51,22 @@ html {
   overflow-x: clip;
 }
 
+/* Licht hinter dem Glas: steht fest, die Flächen gleiten beim Scrollen darüber. Eigene Ebene statt
+   background-attachment: fixed, das ruckelt auf dem iPhone. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 70% at 94% 2%, rgba(43,102,246,.34), transparent 72%),
+    radial-gradient(56% 62% at 2% 84%, rgba(64,108,212,.23), transparent 72%),
+    var(--bg);
+}
+
 body {
-  background: var(--bg);
   color: var(--fg);
   letter-spacing: -0.012em;
   text-rendering: optimizeLegibility;
@@ -72,7 +94,7 @@ h1, h2, h3, .font-display {
 
 .sec { position: relative; padding-block: 120px; }
 @media (max-width: 768px) { .sec { padding-block: 72px; } }
-.sec-paper { background: #0e0f12; }
+.sec-paper { background: rgba(255,255,255,.018); }
 /* Folgt eine Section mit gleichem Hintergrund direkt, entfällt ihr oberer Abstand (wie im Original). */
 .sec.flush { padding-top: 0; }
 /* Kleine Beschriftung über Listen und Demos, bewusst ohne Großbuchstaben und Sperrung */
@@ -94,15 +116,39 @@ p { text-wrap: pretty; }
   max-width: 760px;
 }
 
+/* Glas-Fläche: getönt, Lichtschein oben links, feine Lichtkante. Ohne backdrop-filter: Dahinter liegt nur weiches Licht,
+   Verwischen sähe man nicht, es würde aber bei jeder laufenden Demo neu gerechnet. */
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--glass-sheen), var(--glass);
+  border: 1px solid var(--line-2);
   border-radius: var(--r-lg);
+  box-shadow: var(--glass-rim), var(--glass-drop);
 }
 .panel-2 {
   background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+/* Mattes Glas, wo wirklich etwas dahinter liegt: Kopfleiste, Menü, Cookie-Hinweis, Demo ganz oben */
+.glass-float {
+  background: var(--glass-sheen), var(--glass-float);
+  box-shadow: var(--glass-rim), var(--glass-drop);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+/* Leiste über die ganze Breite: ohne Lichtschein, sonst wirkt sie grau */
+.glass-bar {
+  background: rgba(11, 13, 19, .58);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-float, .glass-bar { background: #14171d; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --surface: #121316; --surface-2: #17191c; --surface-3: #1f2125; --glass: #121316; --glass-float: #14171d; --field: #0b0c0e; --glass-filter: none; }
+  .glass-bar { background: #0b0c0e; }
 }
 
 .btn {
@@ -120,10 +166,10 @@ p { text-wrap: pretty; }
   transition: background-color .18s, border-color .18s, color .18s, transform .2s var(--ease), box-shadow .2s;
 }
 .btn:active { transform: scale(0.98); }
-.btn-primary { background: var(--accent-fill); color: var(--on-accent); }
+.btn-primary { background: var(--accent-fill); color: var(--on-accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); }
 .btn-primary:hover { background: var(--accent-fill-hover); }
-.btn-ghost { border: 1px solid var(--line-2); color: var(--fg); background: rgba(255,255,255,.02); }
-.btn-ghost:hover { border-color: rgba(241,244,246,.3); background: rgba(255,255,255,.05); }
+.btn-ghost { border: 1px solid var(--line-2); color: var(--fg); background: rgba(255,255,255,.055); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.btn-ghost:hover { border-color: rgba(241,244,246,.3); background: rgba(255,255,255,.1); }
 .btn-light { background: var(--fg); color: var(--bg); }
 .btn-light:hover { background: #fff; }
 .btn-sm { height: 36px; padding-inline: 16px; font-size: 14px; }
@@ -210,7 +256,7 @@ p { text-wrap: pretty; }
 
 /* ---------- Ohne / Mit Solvomind (components/site/Compare.tsx) ---------- */
 /* Schalter mit gleitendem Knopf */
-.cmp-toggle { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface-2); }
+.cmp-toggle { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface-2); box-shadow: var(--glass-rim); }
 .cmp-toggle button { position: relative; z-index: 1; height: 38px; padding-inline: 20px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; transition: color .35s ease; }
 .cmp-toggle button:hover { color: var(--fg); }
 .cmp-toggle button[aria-pressed="true"] { color: var(--bg); }
@@ -222,9 +268,9 @@ p { text-wrap: pretty; }
 /* Bildschirm: Rahmen wie ein Gerät, innen die Bühne (feste Maße, per scale eingepasst) */
 .cmp-device {
   position: relative; padding: 9px; border-radius: 28px;
-  background: #17191c;
+  background: var(--glass-sheen), var(--glass);
   border: 1px solid var(--line-2);
-  box-shadow: 0 40px 80px -50px rgba(0,0,0,.9);
+  box-shadow: var(--glass-rim), 0 40px 80px -50px rgba(0,0,0,.9);
 }
 .cmp-screen {
   position: relative; overflow: hidden; border-radius: 20px; aspect-ratio: 1136 / 620;

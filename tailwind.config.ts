@@ -19,7 +19,7 @@ const config: Config = {
         "muted-2": "var(--muted-2)",
         line: "var(--line)",
         "line-2": "var(--line-2)",
-        overlay: "var(--overlay)",
+        field: "var(--field)",
         warn: "var(--warn)",
         accent: "var(--accent)",
         "accent-fill": "var(--accent-fill)",

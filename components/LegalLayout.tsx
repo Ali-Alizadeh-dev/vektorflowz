@@ -15,7 +15,7 @@ export default function LegalLayout({
   return (
     <>
       <main className="min-h-screen bg-bg">
-        <header className="sticky top-0 z-10 border-b border-line bg-[rgba(18,22,27,0.8)] backdrop-blur-md">
+        <header className="sticky top-0 z-10 border-b border-line glass-bar">
           <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5 text-sm md:px-8">
             <a href={`/${locale}`} className="inline-flex items-center gap-2 text-muted transition-colors hover:text-fg">
               <span aria-hidden>←</span> {t.legal.back}
