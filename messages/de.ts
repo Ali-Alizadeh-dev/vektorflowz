@@ -407,7 +407,7 @@ export const de = {
   },
 
   // Preise (Ali, 18.12.2026). Buchen geht noch nicht: Knöpfe führen zur Warteliste.
-  // Kleinunternehmen (Ali, 22.12.2026): keine MwSt. ausweisen, § 19 UStG. Endet das, hier und in den AGB (Ziffer 5) ändern.
+  // Kleinunternehmen (Ali, 22.12.2026): keine MwSt. ausweisen, § 19 UStG. Endet das, hier und in en.ts ändern; die AGB (Ziffer 5) passen für beide Fälle.
   // KI-Guthaben in Credits, 1.000 Credits = 1 €, kein Verfall (Ali, 19.12.2026).
   pricing: {
     title: "Ein Abo für Ihr ganzes Unternehmen.",

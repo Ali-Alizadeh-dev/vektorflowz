@@ -108,11 +108,9 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         </table>
       </div>
       <p>
-        (1) Für unsere Leistungen gilt die Steuerbefreiung für Kleinunternehmer (§ 19
-        UStG). Wir berechnen deshalb keine Umsatzsteuer. Entfällt die Befreiung, kommt
-        zu den Preisen die gesetzliche Umsatzsteuer hinzu. Darüber informieren wir vorher,
-        sobald es absehbar ist. Maßgeblich ist der Preis, der bei der Bestellung angezeigt
-        wird.
+        (1) Zu den Preisen kommt die gesetzliche Umsatzsteuer hinzu, soweit sie anfällt.
+        Fällt sie erst während der Laufzeit an, informieren wir vorher, sobald es absehbar
+        ist. Maßgeblich ist der Preis, der bei der Bestellung angezeigt wird.
       </p>
       <p>
         (2) Ein Wechsel in ein größeres Abo und weitere Personen gelten sofort, der
