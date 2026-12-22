@@ -131,7 +131,7 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         (2) Der Verbrauch einer Anfrage hängt von ihrer Länge, der gewählten Stufe und
         den genutzten Funktionen ab. Er berechnet sich aus dem Preis des KI-Anbieters,
         umgerechnet in Euro zum Tageskurs der Europäischen Zentralbank, zuzüglich
-        20 %. Solvomind zeigt den Verbrauch an. Der Kunde kann ein Monatsbudget
+        30 %. Solvomind zeigt den Verbrauch an. Der Kunde kann ein Monatsbudget
         festlegen.
       </p>
       <p>
