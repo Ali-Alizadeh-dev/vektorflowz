@@ -108,8 +108,10 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         </table>
       </div>
       <p>
-        (1) Alle Preise sind Nettopreise. Umsatzsteuer kommt hinzu, soweit sie
-        gesetzlich anfällt. Maßgeblich ist der Preis, der bei der Bestellung angezeigt
+        (1) Für unsere Leistungen gilt die Steuerbefreiung für Kleinunternehmer (§ 19
+        UStG). Wir berechnen deshalb keine Umsatzsteuer. Entfällt die Befreiung, kommt
+        zu den Preisen die gesetzliche Umsatzsteuer hinzu. Darüber informieren wir vorher,
+        sobald es absehbar ist. Maßgeblich ist der Preis, der bei der Bestellung angezeigt
         wird.
       </p>
       <p>
@@ -122,7 +124,7 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
       <h2>6. Credits</h2>
       <p>
         (1) Die Nutzung der KI wird in Credits abgerechnet. 1.000 Credits entsprechen
-        1 € netto. Credits gelten nur innerhalb von Solvomind für das Unternehmen, dem
+        1 €. Credits gelten nur innerhalb von Solvomind für das Unternehmen, dem
         sie gutgeschrieben sind. Sie sind nicht übertragbar und kein Zahlungsmittel.
       </p>
       <p>

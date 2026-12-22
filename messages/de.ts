@@ -407,7 +407,8 @@ export const de = {
   },
 
   // Preise (Ali, 18.12.2026). Buchen geht noch nicht: Knöpfe führen zur Warteliste.
-  // KI-Guthaben in Credits, 1.000 Credits = 1 € netto, kein Verfall (Ali, 19.12.2026).
+  // Kleinunternehmen (Ali, 22.12.2026): keine MwSt. ausweisen, § 19 UStG. Endet das, hier und in den AGB (Ziffer 5) ändern.
+  // KI-Guthaben in Credits, 1.000 Credits = 1 €, kein Verfall (Ali, 19.12.2026).
   pricing: {
     title: "Ein Abo für Ihr ganzes Unternehmen.",
     sub: "Sie zahlen pro Unternehmen, nicht pro Agent. Weitere Personen kommen für einen kleinen Aufpreis dazu. KI-Guthaben ist jeden Monat dabei.",
@@ -417,8 +418,8 @@ export const de = {
     yearlyHint: "Jährlich zahlen: 2 Monate geschenkt",
     perMonth: "pro Monat",
     perYear: "pro Jahr",
-    vat: "Netto, zzgl. MwSt. Nur für Unternehmen.",
-    yearlyNote: "Statt {full}. Netto, zzgl. MwSt. Nur für Unternehmen.",
+    vat: "Keine MwSt. (§ 19 UStG). Nur für Unternehmen.",
+    yearlyNote: "Statt {full}. Keine MwSt. (§ 19 UStG). Nur für Unternehmen.",
     recommended: "Empfohlen",
     cta: "Auf die Warteliste",
     credits: "{n} Credits",
@@ -470,7 +471,7 @@ export const de = {
     },
     info: [
       ["Was ist das KI-Guthaben?", `Jedes Abo enthält jeden Monat Credits, die Ihr ganzes Team gemeinsam nutzt. Unter jeder Antwort steht, wie viele sie gekostet hat. Mit der Stufe Schnell reichen sie weiter, mit Gründlich kürzer. Nicht genutzte Credits verfallen nicht. Sie können sie nutzen, solange Ihr Abo läuft.`],
-      ["Was, wenn die Credits leer sind?", `Dann hält die KI an, bis Sie aufladen. Das geht mit laufendem Abo in ${COMPANY}: 10.000, 25.000, 50.000 oder 100.000 Credits für 10, 25, 50 oder 100 €, netto, zzgl. MwSt.`],
+      ["Was, wenn die Credits leer sind?", `Dann hält die KI an, bis Sie aufladen. Das geht mit laufendem Abo in ${COMPANY}: 10.000, 25.000, 50.000 oder 100.000 Credits für 10, 25, 50 oder 100 €.`],
     ] as [string, string][],
   },
 
