@@ -339,9 +339,9 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
   return (
     <section id="vergleich" className="sec">
       <div className="wrap">
-        <SectionHead eyebrow={t.eyebrow} title={t.title} sub={t.sub} />
+        <SectionHead title={t.title} sub={t.sub} />
 
-        <div className="rv mt-10 flex justify-center">
+        <div className="rv mt-9 flex">
           <div className="cmp-toggle" data-on={on ? "1" : "0"} role="group">
             <span className="cmp-toggle-thumb" aria-hidden />
             {[false, true].map((v) => (
@@ -835,28 +835,12 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
           </div>
         </div>
 
-        <p className="rv mt-4 flex min-h-[56px] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center text-[15px] leading-[1.5] text-muted" aria-hidden>
-          <b key={`b-${capKey}`} className={`t-in inline-flex h-7 items-center rounded-full px-3 text-[12px] font-semibold uppercase tracking-[0.12em] ${on ? "bg-accent/10 text-accent" : "bg-[#fb7185]/10 text-[#fb7185]"}`}>
+        <p className="rv mt-4 flex min-h-[56px] flex-wrap items-baseline gap-x-3 gap-y-1 text-[16px] leading-[1.5] text-muted" aria-hidden>
+          <b key={`b-${capKey}`} className="t-in font-semibold text-fg">
             {cap[0]}
           </b>
           <span key={`s-${capKey}`} className="t-in">{cap[1]}</span>
         </p>
-
-        <div className="rv mt-2 grid gap-3 md:grid-cols-2">
-          {[false, true].map((v) => (
-            <div key={String(v)} className={`panel p-5 transition-[opacity,border-color] duration-500 md:p-6 ${on === v ? "!border-line-2 opacity-100" : "opacity-55"}`}>
-              <b className={`inline-flex h-7 items-center rounded-full px-3 text-[12px] font-semibold uppercase tracking-[0.12em] ${v ? "bg-accent/10 text-accent" : "bg-[#fb7185]/10 text-[#fb7185]"}`}>{v ? t.on : t.off}</b>
-              <ul className="mt-4 space-y-3 text-[14.5px] leading-[1.5] text-muted">
-                {(v ? t.onList : t.offList).map(([lead, text]) => (
-                  <li key={lead} className="flex gap-2.5">
-                    {v ? <Check size={16} className="mt-[3px] flex-none text-accent" /> : <X size={16} className="mt-[3px] flex-none text-[#fb7185]" />}
-                    <span><b className="font-semibold text-fg">{lead}</b> {text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

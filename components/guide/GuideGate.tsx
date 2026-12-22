@@ -154,9 +154,8 @@ function GateForm({ guide, onUnlock }: { guide: string; onUnlock: (email: string
       aria-labelledby={`${id}-h`}
       className="relative -mt-6 overflow-hidden rounded-[18px] border border-line-2 bg-surface px-5 py-6 md:px-7 md:py-7"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_100%_at_0%_0%,rgba(164,230,58,0.10),transparent_60%)]" />
       <div className="relative">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+        <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted">
           <Lock size={12} aria-hidden /> Kostenlos
         </span>
         <h2 id={`${id}-h`} className="mt-3 text-[22px] font-bold leading-tight tracking-[-0.025em]">
@@ -232,7 +231,7 @@ function ThankYou({ email, answerRef, confirmed, booking }: { email: string; ans
   return (
     <section
       aria-live="polite"
-      className="mb-2 mt-14 rounded-[18px] border border-[rgba(164,230,58,0.35)] bg-[linear-gradient(135deg,rgba(164,230,58,0.08),transparent_60%)] px-5 py-6 md:px-7"
+      className="mb-2 mt-14 rounded-[18px] border border-[rgba(91,140,255,0.35)] bg-surface px-5 py-6 md:px-7"
     >
       <p className="flex items-center gap-2 text-[17px] font-semibold">
         <Check size={18} className="text-accent" aria-hidden /> {confirmed ? "Willkommen zurück. Viel Spaß beim Lesen." : "Freigeschaltet. Viel Spaß beim Lesen."}

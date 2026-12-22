@@ -50,16 +50,12 @@ export default async function AgentenDieNieSchlafenGuide({ params }: { params: P
 
           {/* Titel */}
           <header className="relative mt-5 overflow-hidden rounded-[18px] border border-line bg-surface px-6 pb-8 pt-6 md:px-8">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_120%_at_0%_0%,rgba(164,230,58,0.16),transparent_60%),repeating-linear-gradient(0deg,rgba(255,255,255,0.03)_0_1px,transparent_1px_26px),repeating-linear-gradient(90deg,rgba(255,255,255,0.03)_0_1px,transparent_1px_26px)]"
-            />
-            <div className="relative flex justify-between text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+            <div className="relative flex justify-between text-[13px] font-medium text-muted">
               <span>Leitfaden</span>
               <span>Agenten</span>
             </div>
-            <h1 className="relative mt-6 text-[clamp(1.9rem,1.2rem+2.4vw,2.6rem)] font-bold leading-[1.1] tracking-[-0.035em]">
-              Claude arbeitet weiter, <span className="text-accent">auch wenn der Laptop zu ist.</span>
+            <h1 className="relative mt-6 text-[clamp(1.9rem,1.2rem+2.4vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.035em]">
+              Claude arbeitet weiter, <span className="text-muted">auch wenn der Laptop zu ist.</span>
             </h1>
           </header>
 
@@ -79,7 +75,7 @@ export default async function AgentenDieNieSchlafenGuide({ params }: { params: P
 
           {/* Was drin ist */}
           <div className="mt-4 rounded-[18px] border border-line bg-surface px-5 py-5">
-            <span className="eyebrow !text-[11px] !text-muted-2">Was drin ist</span>
+            <span className="eyebrow !text-muted-2">Was drin ist</span>
             <ul className="mt-3 space-y-2 text-[15px]">
               {[
                 "Was Insomnia macht und was beim Zuklappen passiert",
@@ -119,7 +115,7 @@ export default async function AgentenDieNieSchlafenGuide({ params }: { params: P
             <ul className="mt-4 space-y-2.5">
               {PREP.map((x) => (
                 <li key={x} className="flex gap-2.5 text-[16px] leading-[1.6] text-fg/85">
-                  <span className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-accent" aria-hidden />
+                  <span className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-accent-fill" aria-hidden />
                   {x}
                 </li>
               ))}
@@ -196,7 +192,7 @@ export default async function AgentenDieNieSchlafenGuide({ params }: { params: P
             <ul className="mt-4 space-y-2.5">
               {TASKS.map((x) => (
                 <li key={x} className="flex gap-2.5 text-[16px] leading-[1.6] text-fg/85">
-                  <span className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-accent" aria-hidden />
+                  <span className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-accent-fill" aria-hidden />
                   {x}
                 </li>
               ))}
@@ -209,7 +205,7 @@ export default async function AgentenDieNieSchlafenGuide({ params }: { params: P
             </p>
 
             {/* CTA Mitte */}
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-line bg-[linear-gradient(135deg,rgba(164,230,58,0.08),transparent_60%)] px-5 py-5">
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-line bg-surface px-5 py-5">
               <p className="max-w-[440px] text-[14.5px] leading-snug text-muted">
                 <b className="text-fg">Keine Lust auf Einrichten?</b> Wir installieren Insomnia mit Ihnen, legen die Rechte fest und richten den ersten Lauf über Nacht für Ihre Aufgabe ein.
               </p>
@@ -225,7 +221,7 @@ export default async function AgentenDieNieSchlafenGuide({ params }: { params: P
             </p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div className="rounded-[18px] border border-line bg-surface p-5">
-                <span className="eyebrow !text-[11px] !text-accent">Übernimmt die KI</span>
+                <span className="eyebrow !text-accent">Übernimmt die KI</span>
                 <ul className="mt-3 space-y-2.5">
                   {SPLIT.ai.map((x) => (
                     <li key={x} className="flex gap-2.5 text-[15px] leading-[1.5] text-fg/85">
@@ -236,7 +232,7 @@ export default async function AgentenDieNieSchlafenGuide({ params }: { params: P
                 </ul>
               </div>
               <div className="rounded-[18px] border border-line bg-surface p-5">
-                <span className="eyebrow !text-[11px] !text-muted-2">Bleibt beim Menschen</span>
+                <span className="eyebrow !text-muted-2">Bleibt beim Menschen</span>
                 <ul className="mt-3 space-y-2.5">
                   {SPLIT.human.map((x) => (
                     <li key={x} className="flex gap-2.5 text-[15px] leading-[1.5] text-fg/85">
@@ -262,7 +258,7 @@ export default async function AgentenDieNieSchlafenGuide({ params }: { params: P
               {CHECKLIST.map((x) => (
                 <li key={x}>
                   <label className="flex cursor-pointer items-center gap-3 text-[15.5px] text-fg/85">
-                    <input type="checkbox" className="peer h-[17px] w-[17px] flex-none accent-[#a4e63a]" />
+                    <input type="checkbox" className="peer h-[17px] w-[17px] flex-none accent-[#7ea6ff]" />
                     <span className="peer-checked:text-muted-2 peer-checked:line-through">{x}</span>
                   </label>
                 </li>
@@ -290,7 +286,6 @@ export default async function AgentenDieNieSchlafenGuide({ params }: { params: P
 
           {/* CTA unten */}
           <div className="relative mt-10 overflow-hidden rounded-[18px] border border-line bg-surface px-6 py-10 text-center">
-            <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_50%_0%,rgba(164,230,58,0.14),transparent_70%)]" />
             <div className="relative">
               <h2 className="text-[clamp(1.6rem,1.1rem+1.6vw,2.1rem)] font-bold leading-[1.15] tracking-[-0.03em]">
                 Soll die Arbeit erledigt sein, <span className="text-accent">bevor Sie im Büro sind?</span>
@@ -300,7 +295,7 @@ export default async function AgentenDieNieSchlafenGuide({ params }: { params: P
                 Laptop reicht und wann sich ein eigener Agent lohnt.
               </p>
               <a href={BOOKING} className="btn btn-primary mt-6">Erstgespräch buchen</a>
-              <p className="mt-4 text-[0.8rem] text-muted-2">{t.final.foot}</p>
+              <p className="mt-4 text-[0.8rem] text-muted-2">{t.hero.note}</p>
             </div>
           </div>
         </article>

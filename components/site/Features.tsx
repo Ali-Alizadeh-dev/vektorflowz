@@ -6,22 +6,10 @@ import { DEPARTMENTS } from "@/lib/departments";
 import type { Dict } from "@/lib/i18n";
 import { tool } from "@/lib/tools";
 import { useActive, useCountUp, useLoop, useReducedMotion } from "@/lib/motion";
-import { Answer, DeptBadge, DeptIcon, SectionHead, ToolLogo } from "./ui";
+import { AgentOrb, Answer, SectionHead, ToolLogo } from "./ui";
 
 type F = Dict["features"];
 type Depts = Dict["depts"];
-
-function Card({ title, text, children, d = 0, className = "" }: { title: string; text: string; children: React.ReactNode; d?: number; className?: string }) {
-  return (
-    <article className={`panel rv flex flex-col overflow-hidden ${className}`} style={{ ["--d" as string]: `${d}s` }}>
-      <div className="p-6 pb-0 md:p-[30px] md:pb-0">
-        <h3 className="card-title">{title}</h3>
-        <p className="card-text mt-2.5">{text}</p>
-      </div>
-      <div className="relative mt-6 flex-1 px-6 pb-6 md:px-[30px] md:pb-[30px]">{children}</div>
-    </article>
-  );
-}
 
 /* Antworten mit Quellen: Frage → Suchschritte → Antwort → Quellenliste */
 function AnswersCard({ t }: { t: F["answers"] }) {
@@ -42,14 +30,14 @@ function AnswersCard({ t }: { t: F["answers"] }) {
     }
   });
   return (
-    <div ref={ref} className="flex h-[470px] flex-col">
+    <div ref={ref} className="flex min-h-[430px] flex-col">
       <div className="flex-1 space-y-3 overflow-hidden">
         {step >= 1 && <div className="t-in ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-surface-3 px-4 py-2.5 text-[0.88rem]">{t.q}</div>}
         {step >= 2 && (
           <ul className="space-y-1.5">
             {t.steps.map(([id, label, n], k) =>
               step >= 2 + k ? (
-                <li key={k} className="t-in flex items-center gap-2.5 text-[0.8rem] text-fg/80">
+                <li key={k} className="t-in flex items-center gap-2.5 text-[0.86rem] text-fg/80">
                   <ToolLogo id={id} size={13} />
                   <span className="flex-1">{label}</span>
                   <span className="text-muted-2">{n}</span>
@@ -61,14 +49,14 @@ function AnswersCard({ t }: { t: F["answers"] }) {
         )}
         {step >= 5 && (
           <div key={run}>
-            <p className="t-in flex items-center gap-2 text-[0.72rem] text-muted"><span className="live-dot" /> {t.answered}</p>
+            <p className="t-in flex items-center gap-2 text-[0.82rem] text-muted">{t.answered}</p>
             <p className="mt-2 text-[0.92rem] leading-relaxed"><Answer text={t.a} animate={!reduced} step={0.03} /></p>
           </div>
         )}
         {step >= 6 && (
           <ol className="space-y-1.5">
             {t.sources.map(([a, b], k) => (
-              <li key={k} className="t-in panel-2 flex items-center gap-3 !rounded-lg px-3 py-2 text-[0.78rem]" style={{ animationDelay: `${k * 0.08}s` }}>
+              <li key={k} className="t-in panel-2 flex items-center gap-3 !rounded-lg px-3 py-2 text-[0.85rem]" style={{ animationDelay: `${k * 0.08}s` }}>
                 <span className="src !m-0">{k + 1}</span>
                 <span className="flex-1 truncate">{a}</span>
                 <span className="text-muted-2">{b}</span>
@@ -85,50 +73,30 @@ function AnswersCard({ t }: { t: F["answers"] }) {
   );
 }
 
-/* Ein Agent für jede Abteilung: Rad + Liste, der aktive Agent wechselt */
+/* Ein Agent für jede Abteilung: der arbeitende Agent wechselt */
 function AgentsCard({ t, depts, jobs }: { t: F["agents"]; depts: Depts; jobs: string[] }) {
   const [ref, active] = useActive<HTMLDivElement>();
+  const reduced = useReducedMotion();
   const [cur, setCur] = useState(4);
-  useLoop(active, async (sleep) => {
+  useLoop(active && !reduced, async (sleep) => {
     for (let i = 4; ; i++) {
       setCur(i % 8);
-      await sleep(2300);
+      await sleep(3200);
     }
   });
   const ids = Object.keys(depts) as (keyof Depts)[];
   return (
-    <div ref={ref} className="flex h-[470px] items-center gap-4">
-      <div className="relative h-[220px] w-[220px] flex-none max-sm:hidden">
-        {DEPARTMENTS.map((d, k) => {
-          const a = -Math.PI / 2 + (k / 8) * Math.PI * 2;
-          return (
-            <span key={d.id} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: 110 + Math.cos(a) * 88, top: 110 + Math.sin(a) * 88 }}>
-              <DeptBadge i={k} size={34} active={k === cur} />
-            </span>
-          );
-        })}
-        <div className="absolute inset-0 grid place-items-center text-center">
-          <div>
-            <b className="block text-[0.62rem] font-semibold tracking-[0.2em] transition-colors" style={{ color: DEPARTMENTS[cur].color }}>{depts[ids[cur]].name.toUpperCase()}</b>
-            <span className="mt-1 inline-flex items-center gap-1.5 text-[0.7rem] text-muted"><span className="live-dot" style={{ ["--c" as string]: DEPARTMENTS[cur].color }} />{t.running}</span>
-          </div>
-        </div>
-      </div>
-      <ul className="flex-1 space-y-1.5">
+    <div ref={ref}>
+      <ul className="grid gap-x-8 sm:grid-cols-2">
         {ids.map((id, k) => (
-          <li
-            key={id}
-            className="flex items-center gap-2.5 rounded-xl border px-3 py-1.5 transition-all duration-300"
-            style={{ borderColor: k === cur ? `color-mix(in srgb, ${DEPARTMENTS[k].color} 50%, transparent)` : "var(--line)", background: k === cur ? `color-mix(in srgb, ${DEPARTMENTS[k].color} 8%, var(--surface-2))` : "var(--surface-2)" }}
-          >
-            <span style={{ color: DEPARTMENTS[k].color }}><DeptIcon i={k} size={14} /></span>
+          <li key={id} className="flex h-[76px] items-center gap-4 border-t border-line">
+            <AgentOrb i={k} size={40} state={k === cur ? "working" : "idle"} />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[0.8rem] font-medium">{depts[id].agent}</span>
-              <span className="block truncate text-[0.68rem] text-muted-2">
-                {k === cur ? <span className="t-in inline-block" style={{ color: DEPARTMENTS[k].color }}>{t.running} · {jobs[k]}</span> : `${t.counts[k]} ${t.skills}`}
+              <b className="block truncate text-[15px] font-medium">{depts[id].agent}</b>
+              <span className={`block truncate text-[13.5px] ${k === cur ? "text-accent" : "text-muted-2"}`}>
+                {k === cur ? jobs[k] : `${t.counts[k]} ${t.skills}`}
               </span>
             </span>
-            {k === cur && <span className="live-dot" style={{ ["--c" as string]: DEPARTMENTS[k].color }} />}
           </li>
         ))}
       </ul>
@@ -148,30 +116,30 @@ function ModelsCard({ t }: { t: F["models"] }) {
     }
   });
   const share = [38, 52, 10];
-  const colors = ["#7DD3A8", "#D97757", "#8E75F7"];
+  const colors = ["#c3d5ff", "#7ea6ff", "#2b66f6"];
   return (
     <div ref={ref}>
-      <p className="mb-2 text-[0.72rem] text-muted">{t.label}</p>
+      <p className="mb-2 text-[0.82rem] text-muted">{t.label}</p>
       <ul className="space-y-1.5">
         {t.levels.map(([name, sub], k) => (
-          <li key={name} className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-all duration-300 ${k === sel ? "border-line-2 bg-surface-3" : "border-line bg-surface-2"}`}>
-            <Gauge size={16} style={{ color: colors[k] }} />
+          <li key={name} className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-colors duration-300 ${k === sel ? "border-line-2 bg-surface-3" : "border-line bg-surface-2"}`}>
+            <Gauge size={16} className={k === sel ? "text-accent" : "text-muted-2"} aria-hidden />
             <span className="min-w-0 flex-1">
               <b className="block truncate text-[0.85rem] font-semibold">{name}</b>
-              <span className="block truncate text-[0.72rem] text-muted">{sub}</span>
+              <span className="block truncate text-[0.82rem] text-muted">{sub}</span>
             </span>
             {k === sel && <Check size={15} className="t-in text-accent" />}
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-[0.75rem] text-muted-2">{t.more}</p>
-      <div className="mt-5 flex items-center justify-between text-[0.72rem] text-muted"><span>{t.runs}</span><span className="tabular-nums">{t.runsCount}</span></div>
+      <p className="mt-3 text-[0.82rem] text-muted-2">{t.more}</p>
+      <div className="mt-5 flex items-center justify-between text-[0.82rem] text-muted"><span>{t.runs}</span><span className="tabular-nums">{t.runsCount}</span></div>
       <div className="mt-2 flex h-2 gap-0.5 overflow-hidden rounded-full">
         {share.map((s, k) => (
           <span key={k} className="bar-grow h-full rounded-full" style={{ width: `${s}%`, background: colors[k], ["--d" as string]: `${k * 0.1}s` }} />
         ))}
       </div>
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.7rem] text-muted">
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.86rem] text-muted">
         {t.levels.map(([name], k) => (
           <span key={name} className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full" style={{ background: colors[k] }} />{name} {share[k]} %</span>
         ))}
@@ -194,18 +162,18 @@ function SpendCard({ t, depts, locale }: { t: F["spend"]; depts: Depts; locale: 
         <span className="text-[0.85rem] text-muted">{t.of}</span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-3">
-        <span className="bar-grow block h-full rounded-full bg-accent" style={{ width: "66%" }} />
+        <span className="bar-grow block h-full rounded-full bg-accent-fill" style={{ width: "66%" }} />
       </div>
       <ul className="mt-5 space-y-2.5">
         {rows.map(([id, v], k) => {
           const i = DEPARTMENTS.findIndex((d) => d.id === id);
           return (
-            <li key={id} className="grid grid-cols-[1.2rem_1fr_auto] items-center gap-3 text-[0.8rem]">
-              <span style={{ color: DEPARTMENTS[i].color }}><DeptIcon i={i} size={14} /></span>
+            <li key={id} className="grid grid-cols-[1.6rem_1fr_auto] items-center gap-3 text-[0.86rem]">
+              <AgentOrb i={i} size={24} />
               <span>
                 <span className="block">{depts[id].name}</span>
                 <span className="mt-1 block h-1 overflow-hidden rounded-full bg-surface-3">
-                  <span className="bar-grow block h-full rounded-full" style={{ width: `${(v / 6_400) * 100}%`, background: DEPARTMENTS[i].color, ["--d" as string]: `${0.15 + k * 0.08}s` }} />
+                  <span className="bar-grow block h-full rounded-full" style={{ width: `${(v / 6_400) * 100}%`, background: "var(--accent)", ["--d" as string]: `${0.15 + k * 0.08}s` }} />
                 </span>
               </span>
               <span className="tabular-nums text-muted">{nf.format(v)}</span>
@@ -215,15 +183,15 @@ function SpendCard({ t, depts, locale }: { t: F["spend"]; depts: Depts; locale: 
       </ul>
       <button type="button" onClick={() => setPaused((p) => !p)} className="mt-5 flex w-full items-center justify-between rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-[0.82rem]" aria-pressed={paused}>
         {t.pause}
-        <span className={`relative h-5 w-9 rounded-full transition-colors ${paused ? "bg-accent" : "bg-surface-3"}`}>
-          <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all ${paused ? "left-[18px]" : "left-0.5"}`} />
+        <span className={`relative h-5 w-9 rounded-full transition-colors ${paused ? "bg-accent-fill" : "bg-surface-3"}`}>
+          <span className={`absolute top-0.5 h-4 w-4 left-0.5 rounded-full bg-white transition-transform ${paused ? "translate-x-4" : ""}`} />
         </span>
       </button>
     </div>
   );
 }
 
-/* Jobs in Ihren Worten: kleiner Baum + Job-Karte, deren Zeilen sich füllen */
+/* Jobs in Ihren Worten: Job-Karte, deren Zeilen sich füllen */
 function SkillsCard({ t }: { t: F["skills"] }) {
   const [ref, active] = useActive<HTMLDivElement>();
   const reduced = useReducedMotion();
@@ -239,37 +207,18 @@ function SkillsCard({ t }: { t: F["skills"] }) {
       await sleep(3600);
     }
   });
-  const c = DEPARTMENTS[0].color;
   return (
-    <div ref={ref} className="flex items-center gap-4">
-      <svg viewBox="0 0 140 170" className="h-[170px] w-[120px] flex-none max-sm:hidden" aria-hidden>
-        {[...Array(5)].map((_, k) => {
-          const a = -Math.PI / 2 + (k - 2) * 0.42;
-          const x = 70 + Math.cos(a) * 62, y = 150 + Math.sin(a) * 62;
-          const hot = k === 2 && n > 0;
-          return (
-            <g key={k}>
-              <line x1="70" y1="150" x2={x} y2={y} stroke={hot ? c : "rgba(241,244,246,.16)"} strokeWidth={hot ? 1.6 : 1} style={{ transition: "stroke .4s" }} />
-              {[-0.2, 0, 0.2].map((da, j) => (
-                <circle key={j} cx={x + Math.cos(a + da) * 18} cy={y + Math.sin(a + da) * 18} r={hot && n >= j + 1 ? 3.2 : 2} fill={hot ? c : "rgba(241,244,246,.25)"} style={{ transition: "all .35s" }} />
-              ))}
-            </g>
-          );
-        })}
-        <circle cx="70" cy="150" r="7" fill="#a4e63a" />
-      </svg>
-      <div className="panel-2 flex-1 p-4">
-        <span className="inline-flex items-center gap-2 text-[0.7rem] text-muted"><span className="h-1.5 w-1.5 rounded-full" style={{ background: c }} />{t.tag}</span>
-        <b className="mt-2 block text-[0.95rem] font-semibold">{t.name}</b>
-        <ul className="mt-3 space-y-1.5">
-          {t.rows.map(([k, v], j) => (
-            <li key={k} className={`grid grid-cols-[3.6rem_1fr] items-center gap-2 rounded-lg border px-2.5 py-2 text-[0.78rem] transition-all duration-400 ${j < n ? "border-line-2 bg-surface-3" : "border-line opacity-40"}`}>
-              <span className="text-[0.62rem] font-semibold tracking-[0.14em] text-muted">{k}</span>
-              <span>{v}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div ref={ref} className="panel-2 p-5">
+      <span className="flex items-center gap-3 text-[13.5px] text-muted"><AgentOrb i={0} size={32} state={n < 3 ? "working" : "idle"} />{t.tag}</span>
+      <b className="mt-4 block text-[17px] font-semibold">{t.name}</b>
+      <ul className="mt-4 divide-y divide-line border-t border-line">
+        {t.rows.map(([k, v], j) => (
+          <li key={k} className={`grid grid-cols-[3.4rem_1fr] gap-3 py-3 text-[14.5px] transition-opacity duration-300 ${j < n ? "" : "opacity-30"}`}>
+            <span className="text-muted-2">{k}</span>
+            <span>{v}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -293,7 +242,7 @@ function BriefingCard({ t }: { t: F["briefing"] }) {
   const icons = [ShieldCheck, CircleCheck, Mail, FileText];
   return (
     <div ref={ref} className="panel-2 p-4">
-      <div className="flex items-center justify-between text-[0.72rem] text-muted">
+      <div className="flex items-center justify-between text-[0.82rem] text-muted">
         <span className="inline-flex items-center gap-1.5"><Mail size={12} /> {t.from}</span>
         <span className="tabular-nums">{t.time}</span>
       </div>
@@ -303,7 +252,7 @@ function BriefingCard({ t }: { t: F["briefing"] }) {
           const I = icons[k % icons.length];
           const on = k < n;
           return (
-            <li key={label} className={`flex items-center gap-3 rounded-lg border px-3 py-2 text-[0.8rem] transition-all duration-300 ${on ? "border-line-2 bg-surface-3" : "border-line opacity-40"}`}>
+            <li key={label} className={`flex items-center gap-3 rounded-lg border px-3 py-2 text-[0.86rem] transition-colors duration-300 ${on ? "border-line-2 bg-surface-3" : "border-line opacity-40"}`}>
               <I size={14} className={on ? "text-accent" : "text-muted-2"} />
               <span className="flex-1">{label}</span>
               <span className="tabular-nums font-semibold text-fg/80">{value}</span>
@@ -345,11 +294,11 @@ function PrivateCard({ t }: { t: F["private"] }) {
             <ToolLogo id={id} size={16} />
             <span className="min-w-0 flex-1">
               <b className="block truncate text-[0.82rem] font-semibold">{tool(id).name}</b>
-              <span className="block truncate text-[0.72rem] text-muted">{sub}</span>
+              <span className="block truncate text-[0.82rem] text-muted">{sub}</span>
             </span>
-            {connecting && <span className="inline-flex items-center gap-1.5 text-[0.72rem] text-muted"><span className="spinner" />{t.connecting}</span>}
+            {connecting && <span className="inline-flex items-center gap-1.5 text-[0.82rem] text-muted"><span className="spinner" />{t.connecting}</span>}
             {on && (
-              <span className={`t-in inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[0.7rem] font-semibold ${kind === "lock" ? "bg-accent/12 text-accent" : "bg-surface-3 text-fg/75"}`}>
+              <span className={`t-in inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[0.86rem] font-semibold ${kind === "lock" ? "bg-accent-soft text-accent" : "bg-surface-3 text-fg/75"}`}>
                 {kind === "lock" ? <Lock size={11} /> : <UsersIcon size={11} />}
                 {label}
               </span>
@@ -376,17 +325,17 @@ function ProvidersCard({ t }: { t: F["providers"] }) {
   const icons = [<ToolLogo key="c" id="claude" size={16} />, <Lock key="l" size={16} className="text-accent" />, <Wallet key="w" size={16} className="text-accent" />];
   return (
     <div ref={ref}>
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-[0.7rem] font-semibold text-accent">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 text-[0.85rem] font-medium text-accent">
         <ShieldCheck size={11} />
         {t.badge}
       </span>
       <ul className="mt-3 space-y-1.5">
         {t.rows.map(([name, sub], k) => (
-          <li key={name} className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-all duration-300 ${k === sel ? "border-line-2 bg-surface-3" : "border-line bg-surface-2"}`}>
+          <li key={name} className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-colors duration-300 ${k === sel ? "border-line-2 bg-surface-3" : "border-line bg-surface-2"}`}>
             {icons[k]}
             <span className="min-w-0 flex-1">
               <b className="block truncate text-[0.85rem] font-semibold">{name}</b>
-              <span className="block truncate text-[0.72rem] text-muted">{sub}</span>
+              <span className="block truncate text-[0.82rem] text-muted">{sub}</span>
             </span>
             {k === sel && <Check size={15} className="t-in text-accent" />}
           </li>
@@ -396,22 +345,50 @@ function ProvidersCard({ t }: { t: F["providers"] }) {
   );
 }
 
+/** Links die Liste, rechts immer nur eine Demo. Alle Texte stehen im HTML, ausgeblendete Demos laufen nicht. */
 export default function Features({ t, depts, locale, jobs }: { t: F; depts: Depts; locale: string; jobs: string[] }) {
+  const [sel, setSel] = useState(0);
+  const items = [
+    { ...pickText(t.answers), demo: <AnswersCard t={t.answers} /> },
+    { ...pickText(t.agents), demo: <AgentsCard t={t.agents} depts={depts} jobs={jobs} /> },
+    { ...pickText(t.skills), demo: <SkillsCard t={t.skills} /> },
+    { ...pickText(t.briefing), demo: <BriefingCard t={t.briefing} /> },
+    { ...pickText(t.spend), demo: <SpendCard t={t.spend} depts={depts} locale={locale} /> },
+    { ...pickText(t.models), demo: <ModelsCard t={t.models} /> },
+    { ...pickText(t.private), demo: <PrivateCard t={t.private} /> },
+    { ...pickText(t.providers), demo: <ProvidersCard t={t.providers} /> },
+  ];
   return (
-    <section id="plattform" className="sec flush">
+    <section id="plattform" className="sec">
       <div className="wrap">
-        <SectionHead eyebrow={t.eyebrow} title={t.title} />
-        <div className="head-gap grid gap-5 md:grid-cols-2">
-          <Card title={t.answers.title} text={t.answers.text}><AnswersCard t={t.answers} /></Card>
-          <Card title={t.agents.title} text={t.agents.text} d={0.08}><AgentsCard t={t.agents} depts={depts} jobs={jobs} /></Card>
-          <Card title={t.models.title} text={t.models.text}><ModelsCard t={t.models} /></Card>
-          <Card title={t.spend.title} text={t.spend.text} d={0.08}><SpendCard t={t.spend} depts={depts} locale={locale} /></Card>
-          <Card title={t.skills.title} text={t.skills.text}><SkillsCard t={t.skills} /></Card>
-          <Card title={t.briefing.title} text={t.briefing.text} d={0.08}><BriefingCard t={t.briefing} /></Card>
-          <Card title={t.private.title} text={t.private.text}><PrivateCard t={t.private} /></Card>
-          <Card title={t.providers.title} text={t.providers.text} d={0.08}><ProvidersCard t={t.providers} /></Card>
+        <SectionHead title={t.title} />
+        <div className="rv head-gap grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14">
+          <div className="scroll-x -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:block lg:overflow-visible lg:px-0">
+            {items.map((x, k) => (
+              <button
+                key={x.title}
+                type="button"
+                onClick={() => setSel(k)}
+                aria-pressed={k === sel}
+                className={`h-11 flex-none whitespace-nowrap rounded-full border px-4 text-[14.5px] transition-colors lg:block lg:h-auto lg:w-full lg:whitespace-normal lg:rounded-none lg:border-0 lg:border-b lg:border-line lg:px-0 lg:py-[15px] lg:text-left lg:text-[16.5px] ${k === sel ? "border-line-2 bg-surface-3 font-medium text-fg lg:bg-transparent" : "border-line text-muted hover:text-fg"}`}
+              >
+                {x.title.replace(/\.$/, "")}
+              </button>
+            ))}
+          </div>
+          <div className="panel min-h-[610px] p-6 md:p-9">
+            {items.map((x, k) => (
+              <div key={x.title} hidden={k !== sel}>
+                <h3 className="text-[24px] font-semibold tracking-[-0.025em]">{x.title}</h3>
+                <p className="mt-2.5 max-w-[600px] text-[16px] leading-[1.6] text-muted">{x.text}</p>
+                <div className="mt-8 max-w-[640px]">{x.demo}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
+const pickText = ({ title, text }: { title: string; text: string }) => ({ title, text });

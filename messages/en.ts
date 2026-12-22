@@ -11,14 +11,13 @@ export const en: typeof de = {
 
   nav: {
     links: [
-      { href: "#plattform", label: "Platform" },
       { href: "#ablauf", label: "How it works" },
       { href: "#agenten", label: "Agents" },
-      { href: "#integrationen", label: "Integrations" },
       { href: "#preise", label: "Pricing" },
       { href: "#faq", label: "FAQ" },
     ],
-    cta: "Join the waitlist",
+    cta: "Book a call",
+    cta2: "Waitlist",
     menu: "Open menu",
     close: "Close menu",
     language: "Language",
@@ -39,20 +38,18 @@ export const en: typeof de = {
   hero: {
     titleA: "Your company keeps working.",
     titleB: "Even after your team clocks out.",
-    sub: `With ${COMPANY}, your company has an independent AI agent for every department. It knows your company, works inside your apps and runs recurring jobs on a schedule. By default, nothing leaves your business without your approval.`,
-    cta: "Join the waitlist",
-    cta2: "How it works",
-    try: "Try:",
+    sub: "Every department gets its own AI agent. It knows your company, works inside your apps and by default asks before anything leaves your business.",
+    cta: "Book a call",
+    cta2: "Join the waitlist",
+    note: "Free, 15 minutes by video.",
+    pause: "Pause demo",
+    play: "Play demo",
+    try: "Choose a department",
     placeholder: "Ask your company …",
     send: "Send",
     searching: "Searching {n} sources",
     meta: "{n} sources · 1.4s",
-    asked: "You asked",
-    statusAsking: "Asking …",
-    statusThinking: "Thinking …",
     statusAnswering: "Answering …",
-    statusDone: "Answered in 1.4s",
-    caption: "COMPANY KNOWLEDGE",
     demos: [
       {
         dept: "sales",
@@ -85,10 +82,9 @@ export const en: typeof de = {
     ],
   },
 
-  band: { label: "You can use any app you can think of with Solvomind. For example:" },
+  band: { label: "Works with", all: "All apps" },
 
   compare: {
-    eyebrow: `Without and with ${COMPANY}`,
     title: "Everything in one place.\nAnd every agent knows you.",
     sub: `Without ${COMPANY} your work is spread across many websites and AI providers, and every AI starts from zero. With ${COMPANY} all agents work in one place and share the same company knowledge.`,
     off: `Without ${COMPANY}`,
@@ -224,20 +220,9 @@ export const en: typeof de = {
       ask: ["Chat", "One question to the head agent, and it knows where every department stands."],
       approval: ["Approval", "Anything that changes something waits for your click, unless an admin has permanently allowed the action."],
     },
-    offList: [
-      ["Every AI in its own tab.", "ChatGPT here, Claude there, plus mail, notes and tasks."],
-      ["Starting over every time.", "Each new chat starts from zero, so you explain your company again."],
-      ["No overview.", "Who asked what, which answer is right, where is that file?"],
-    ],
-    onList: [
-      ["One place for everything.", "All agents, your company knowledge and your apps in one window."],
-      ["One memory for every agent.", "Every agent knows who you are and what your company does."],
-      ["The overview at a glance.", "See which agent is working on what right now."],
-    ],
   },
 
   how: {
-    eyebrow: "How it works",
     title: "Connect. Set the jobs. Let it run.",
     connectLabel: "Connect your apps",
     connect: "Connect",
@@ -259,7 +244,6 @@ export const en: typeof de = {
   },
 
   features: {
-    eyebrow: `What ${COMPANY} does`,
     title: "Knows your company.\nDoes the work.",
     answers: {
       title: "Answers with sources.",
@@ -298,7 +282,7 @@ export const en: typeof de = {
       text: "Describe in the chat what needs doing. The agent turns it into a job and asks when it should run.",
       tag: "Sales · New job",
       name: "Due follow-ups",
-      rows: [["WHEN", "Every weekday at 8 am"], ["DO", "Check open contacts, draft follow-up emails"], ["THEN", "Put each email up for approval"]],
+      rows: [["When", "Every weekday at 8 am"], ["Do", "Check open contacts, draft follow-up emails"], ["Then", "Put each email up for approval"]],
     },
     briefing: {
       title: "A daily briefing for everyone.",
@@ -323,11 +307,10 @@ export const en: typeof de = {
   },
 
   team: {
-    eyebrow: "Agents",
     title: "Meet your team.",
     sub: "One agent per department, each with its own jobs. Pick a department and a job, then watch the agent work.",
     startWith: "Start with",
-    jobsToRun: "Jobs to run",
+    files: "Files",
     worksWith: "Works with",
     used: "Used",
     working: "Working …",
@@ -336,7 +319,6 @@ export const en: typeof de = {
     user: "SL",
     depts: {
       sales: {
-        more: ["Turn enquiries into leads", "Chase open quotes", "Keep the customer list current", "Summarise call notes"],
         tools: ["gmail", "monday", "notion", "fireflies"],
         jobs: [
           { title: "Capture new enquiries", prompt: "Capture the new enquiries from the inbox.", steps: [["gmail", "Read new emails", "14 emails"], ["monday", "Prepared the entries", "9 enquiries"]], a: "Nine of the 14 emails are genuine enquiries [1]. Each has an entry ready with contact and request [2].", result: "9 enquiries captured", lines: ["3 of them urgent", "Added to monday.com after your approval"] },
@@ -345,7 +327,6 @@ export const en: typeof de = {
         ],
       },
       marketing: {
-        more: ["Write a LinkedIn post", "Collect customer quotes", "Collect image ideas", "Find post topics"],
         tools: ["linkedin", "notion", "wix", "miro"],
         jobs: [
           { title: "Plan the week's posts", prompt: "Plan five LinkedIn posts about our new case study.", steps: [["file", "Read the case study and client quotes", "3 documents"], ["linkedin", "Prepared the posts", "5 drafts"]], a: "The case study gave us five posts with different hooks [1]. Each one waits for your approval separately [2].", result: "5 posts drafted", lines: ["One for each weekday", "Waiting for your approval"] },
@@ -354,7 +335,6 @@ export const en: typeof de = {
         ],
       },
       service: {
-        more: ["Pre-sort emails", "Schedule call-backs", "Keep the FAQ current", "Escalate complaints"],
         tools: ["gmail", "notion", "wix", "fireflies"],
         jobs: [
           { title: "Answer new enquiries", prompt: "Answer the enquiries that came in overnight.", steps: [["gmail", "Read new enquiries", "23 emails"], ["notion", "Found matching answers", "18 matches"]], a: "Five of the 23 enquiries need a person and are flagged [1]. The other 18 have a reply ready from your knowledge base [2].", result: "18 replies drafted", lines: ["5 enquiries flagged for your team", "Sends after your approval"] },
@@ -363,7 +343,6 @@ export const en: typeof de = {
         ],
       },
       operations: {
-        more: ["Hand out tasks", "Reorder materials", "Share meeting notes", "Track deadlines"],
         tools: ["monday", "todoist", "miro", "gmail"],
         jobs: [
           { title: "Set up a new project", prompt: "Set up the project for Müller GmbH.", steps: [["monday", "Prepared the project and tasks", "12 tasks"], ["gmail", "Drafted the kickoff invitation", "1 email"]], a: "The project is prepared with every task and owner [1]. The kickoff invitation is ready as a draft [2].", result: "Project ready", lines: ["12 tasks assigned", "Waiting for your approval"] },
@@ -372,7 +351,6 @@ export const en: typeof de = {
         ],
       },
       finance: {
-        more: ["Check incoming payments", "Match receipts", "Create invoices", "Plan cash flow"],
         tools: ["stripe", "paypal", "gmail", "notion"],
         jobs: [
           { title: "Chase overdue invoices", prompt: "Chase every invoice that's more than 30 days overdue.", steps: [["stripe", "Checked open invoices in Stripe", "14 invoices"], ["gmail", "Read past reminders", "6 threads"]], a: "Six invoices are more than 30 days overdue, €21,300 in total [1]. Reminders are drafted in your tone and follow on from the last emails [2].", result: "6 reminders drafted", lines: ["€21,300 outstanding", "Sent from your own inbox, after approval"] },
@@ -381,7 +359,6 @@ export const en: typeof de = {
         ],
       },
       admin: {
-        more: ["Summarise contracts", "Send deadline reminders", "Fill in forms", "Forward enquiries"],
         tools: ["gmail", "notion", "todoist", "file"],
         jobs: [
           { title: "Sort the company inbox", prompt: "Sort today's company inbox.", steps: [["gmail", "Read the emails", "27 emails"], ["notion", "Looked up who is responsible", "6 people"]], a: "Two of the 27 emails have a deadline and sit at the top of your list [1]. All are matched to the right person [2].", result: "Inbox sorted", lines: ["2 deadlines flagged", "Forwarded after your approval"] },
@@ -390,7 +367,6 @@ export const en: typeof de = {
         ],
       },
       people: {
-        more: ["Write job ads", "Reply to applicants", "Collect leave questions", "Draft references"],
         tools: ["gmail", "notion", "todoist", "fireflies"],
         jobs: [
           { title: "Pre-screen applications", prompt: "Pre-screen applications for the project lead role.", steps: [["gmail", "Read applications", "37 applications"], ["notion", "Compared with the role profile", "1 profile"]], a: "Each of the 37 applications has a short summary with strengths and open questions [1]. Nine meet every must-have [2].", result: "9 candidates suggested", lines: ["37 summaries", "The decision stays with you"] },
@@ -399,7 +375,6 @@ export const en: typeof de = {
         ],
       },
       insights: {
-        more: ["Report daily numbers", "Analyse surveys", "Watch market prices", "Build the monthly report"],
         tools: ["stripe", "monday", "notion", "file"],
         jobs: [
           { title: "Weekly report for leadership", prompt: "Create the weekly report for leadership.", steps: [["stripe", "Loaded the week's revenue", "86 payments"], ["monday", "Read the project status", "9 projects"]], a: "Revenue is 8% above last week [1] and seven of nine projects are on schedule [2]. Two need a decision from you.", result: "Weekly report ready", lines: ["1 page, 6 metrics", "Every Monday at 8 am"] },
@@ -411,26 +386,16 @@ export const en: typeof de = {
   },
 
   integrations: {
-    eyebrow: "Integrations",
     title: "Connects to your tools.",
     sub: `These apps connect to ${COMPANY}. Anything still to come is marked as planned. Outlook and Microsoft 365 are not supported at the moment.`,
-    all: "All",
-    cats: {
-      mail: "Email", meetings: "Meetings & calendar", docs: "Files & notes", projects: "Tasks & projects",
-      sales: "Customers & payments", marketing: "Marketing & website", chat: "Team messages",
-    },
     planned: "Planned",
     otherMail: "Other mailboxes",
-    prev: "Previous",
-    next: "Next",
-    page: "Page {n}",
     missingTitle: "Don't see yours?",
     missingText: "Tell us which one you use. We will check whether it can be connected.",
     missingCta: "Request a connector",
   },
 
   pricing: {
-    eyebrow: "Pricing",
     title: "One plan for your whole company.",
     sub: "You pay per company, not per agent. More people join for a small extra charge. Credits for the AI are included every month.",
     billing: "Billing",
@@ -498,7 +463,6 @@ export const en: typeof de = {
   },
 
   data: {
-    eyebrow: "Your data",
     title: "Your data stays yours.",
     items: [
       ["AI only in the EU", "Claude runs via AWS, only in the EU."],
@@ -509,7 +473,6 @@ export const en: typeof de = {
   },
 
   faq: {
-    eyebrow: "FAQ",
     title: "Questions, answered.",
     items: [
       [`What is ${COMPANY}?`, `${COMPANY} is your AI service provider from Hamburg. We help companies put AI to work safely and sensibly in everyday business. With our own software, you run AI agents securely inside your company: each department gets its own agent that knows your company knowledge and works inside your apps. We set everything up together with you and stay your personal point of contact. Anything that leaves your business waits for your approval.`],
@@ -529,16 +492,8 @@ export const en: typeof de = {
     moreCta: "Write to us",
   },
 
-  final: {
-    title: "Ready to transform your company with your own AI agents?",
-    sub: `In 15 minutes we show you ${COMPANY} and look at which jobs your agents could take on first.`,
-    cta: "Book a demo",
-    cta2: "Send a message",
-    foot: "Free · 15 minutes · by video",
-  },
 
   waitlist: {
-    eyebrow: "Waitlist",
     title: "Ready to transform your company with your own AI agents?",
     sub: `While others are still thinking about it, your agents are already at work. Our software is not openly available yet. Everyone on the waitlist is the first to know when it starts.`,
     email: "Email address",
@@ -560,28 +515,19 @@ export const en: typeof de = {
     doneTitle: "You are on the waitlist.",
     doneText: "We will let you know as soon as you can use our software.",
     demo: "Rather see it first?",
-    demoCta: "Book a demo",
+    demoCta: "Book a call",
     foot: "No commitment · unsubscribe any time with one click",
   },
 
   contact: {
-    eyebrow: "Demo",
-    title: "Pick a time that suits you.",
-    sub: "15 minutes by video, free and with no strings attached. You get a confirmation with the call link right after booking.",
-    alt: "No suitable slot? Email us directly:",
-  },
-
-  origin: {
-    eyebrow: "Who is behind it",
-    title: `Ali Alizadeh is behind ${COMPANY}.`,
-    text: [
-      `Ali founded ${COMPANY} in Hamburg and develops it.`,
-      `Book a call with Ali, by email or video: for any questions, or if you want to run ${COMPANY} on a server of your own.`,
-    ],
+    title: `Get to know ${COMPANY} in 15 minutes.`,
+    sub: `Ali shows you ${COMPANY} by video and looks with you at which jobs your agents could take over first. Free, with no strings attached.`,
     name: "Ali Alizadeh",
     role: "Founder",
-    cta: "Book a call",
+    pick: "Pick a time",
+    alt: "Prefer email?",
   },
+
 
   reviews: {
     title: "What clients say about our projects",
@@ -613,7 +559,7 @@ export const en: typeof de = {
     follow: "Follow",
     links: {
       platform: "Platform", how: "How it works", integrations: "Integrations", agents: "Agents",
-      prices: "Pricing", waitlist: "Waitlist", about: "About us", faq: "FAQ", contact: "Contact", imprint: "Legal notice", privacy: "Privacy",
+      prices: "Pricing", waitlist: "Waitlist", faq: "FAQ", contact: "Contact", imprint: "Legal notice", privacy: "Privacy",
       guide: "Guides (German)",
     },
     rights: "All rights reserved.",

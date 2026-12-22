@@ -25,7 +25,7 @@ export default function LegalLayout({
         </header>
 
         <article lang="de" className="mx-auto max-w-3xl px-5 py-20 md:px-8 md:py-24">
-          <span className="inline-flex items-center rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-on-accent">{t.legal.badge}</span>
+          <span className="inline-flex items-center rounded-full bg-accent-fill px-3.5 py-1.5 text-xs font-semibold text-on-accent">{t.legal.badge}</span>
           <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-6xl">{title}</h1>
           {t.legal.germanOnly && <p lang={locale} className="mt-5 text-sm text-muted">{t.legal.germanOnly}</p>}
           <div className="mt-10 h-px bg-line" />

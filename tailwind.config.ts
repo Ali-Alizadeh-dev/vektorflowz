@@ -19,7 +19,10 @@ const config: Config = {
         "muted-2": "var(--muted-2)",
         line: "var(--line)",
         "line-2": "var(--line-2)",
+        overlay: "var(--overlay)",
+        warn: "var(--warn)",
         accent: "var(--accent)",
+        "accent-fill": "var(--accent-fill)",
         "accent-soft": "var(--accent-soft)",
         "on-accent": "var(--on-accent)",
       },
@@ -36,9 +39,6 @@ const config: Config = {
         card: "0 1px 2px rgba(0,0,0,0.28), 0 6px 16px -8px rgba(0,0,0,0.45), 0 16px 40px -20px rgba(0,0,0,0.6)",
         "card-lg":
           "0 2px 4px rgba(0,0,0,0.3), 0 12px 28px -12px rgba(0,0,0,0.5), 0 40px 80px -32px rgba(0,0,0,0.7)",
-        frame:
-          "0 4px 12px rgba(0,0,0,0.35), 0 24px 60px -20px rgba(0,0,0,0.55), 0 60px 120px -60px rgba(164,230,58,0.18)",
-        "accent-glow": "0 10px 34px -8px rgba(164,230,58,0.35)",
       },
     },
   },

@@ -1,13 +1,13 @@
 import type { Privacy, Verdict } from "@/lib/guides/prozessAudit";
 
 const VERDICT: Record<Verdict, { label: string; cls: string }> = {
-  go: { label: "SOFORT", cls: "bg-[rgba(164,230,58,0.12)] text-accent" },
+  go: { label: "SOFORT", cls: "bg-[rgba(91,140,255,0.12)] text-accent" },
   plan: { label: "EINPLANEN", cls: "bg-[#F5A524]/[0.12] text-[#F5A524]" },
   park: { label: "PARKEN", cls: "bg-[#FB7185]/[0.12] text-[#FB7185]" },
 };
 
 const PRIVACY: Record<Privacy, { label: string; color: string }> = {
-  green: { label: "Grün", color: "#A4E63A" },
+  green: { label: "Grün", color: "#7ea6ff" },
   yellow: { label: "Gelb", color: "#F5A524" },
   red: { label: "Rot", color: "#FB7185" },
 };

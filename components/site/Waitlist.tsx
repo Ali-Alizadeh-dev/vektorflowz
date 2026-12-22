@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, MailCheck, Check } from "lucide-react";
+import { MailCheck, Check } from "lucide-react";
 import type { Dict, Locale } from "@/lib/i18n";
 import { fmt } from "@/lib/i18n";
 import { waitlistConsentLabel } from "@/lib/leads";
-import BrainCanvas from "./BrainCanvas";
 
 /**
  * Warteliste für Solvomind (Wunsch vom 07.12.2026: Interesse messen, bevor
@@ -16,7 +15,7 @@ import BrainCanvas from "./BrainCanvas";
  * Ali sieht Zahl und Einträge im Dashboard unter /leads.
  */
 const INPUT =
-  "h-11 w-full rounded-[10px] border border-line-2 bg-bg px-3.5 text-[15px] text-fg outline-none transition-colors placeholder:text-muted-2 focus:border-accent";
+  "h-11 w-full rounded-[10px] border border-line-2 bg-bg px-3.5 text-[15px] text-fg transition-colors placeholder:text-muted-2 focus:border-accent";
 
 export default function Waitlist({ t, locale }: { t: Dict["waitlist"]; locale: Locale }) {
   const id = useId();
@@ -64,27 +63,21 @@ export default function Waitlist({ t, locale }: { t: Dict["waitlist"]; locale: L
     <section
       id="warteliste"
       aria-labelledby={`${id}-h`}
-      className="relative overflow-hidden bg-[radial-gradient(70%_60%_at_50%_40%,#111316_0%,#0b0c0e_70%)] pb-[130px] pt-0"
+      className="sec"
     >
-      <BrainCanvas variant="wheel" className="mx-auto h-[min(460px,85vw)] w-[min(620px,100%)]" />
-      <div className="wrap relative -mt-6">
-        <div className="text-center">
-          <span className="eyebrow rv">{t.eyebrow}</span>
-          <h2 id={`${id}-h`} className="h2 rv mx-auto mt-[18px] !max-w-[1136px]" style={{ ["--d" as string]: ".06s" }}>
-            {t.title}
-          </h2>
-          <p className="lead rv mt-5" style={{ ["--d" as string]: ".12s" }}>{t.sub}</p>
+      <div className="wrap grid items-start gap-x-16 gap-y-10 lg:grid-cols-2">
+        <div className="rv">
+          <h2 id={`${id}-h`} className="h2">{t.title}</h2>
+          <p className="lead mt-5">{t.sub}</p>
+          <p className="mt-6 text-[16px] text-muted">
+            {t.demo} <a href="#kontakt" className="link">{t.demoCta}</a>
+          </p>
         </div>
 
-        <div
-          className="rv relative mx-auto mt-9 max-w-[580px] overflow-hidden rounded-[20px] border border-line-2 bg-surface px-5 py-6 text-left shadow-[0_30px_80px_-40px_rgba(0,0,0,.8)] md:px-8 md:py-8"
-          style={{ ["--d" as string]: ".18s" }}
-        >
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_100%_at_0%_0%,rgba(164,230,58,0.10),transparent_60%)]" />
-
+        <div className="panel rv relative p-6 md:p-8">
           {done ? (
             <div className="relative text-center" role="status">
-              <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[rgba(164,230,58,0.14)] text-accent">
+              <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-accent-soft text-accent">
                 {done.confirmed ? <Check size={22} aria-hidden /> : <MailCheck size={22} aria-hidden />}
               </span>
               <h3 ref={doneRef} tabIndex={-1} className="mt-4 text-[22px] font-bold leading-tight tracking-[-0.025em] outline-none">
@@ -146,7 +139,7 @@ export default function Waitlist({ t, locale }: { t: Dict["waitlist"]; locale: L
                   className="mt-[3px] h-[18px] w-[18px] flex-none cursor-pointer rounded"
                   style={{ accentColor: "var(--accent)" }}
                 />
-                <p className="text-[13px] leading-[1.55] text-muted">
+                <p className="text-[13.5px] leading-[1.55] text-muted">
                   <label htmlFor={`${id}-consent`} className="cursor-pointer">
                     {waitlistConsentLabel(locale)}
                   </label>{" "}
@@ -156,25 +149,17 @@ export default function Waitlist({ t, locale }: { t: Dict["waitlist"]; locale: L
                 </p>
               </div>
 
-              <p role="alert" aria-live="polite" className="mt-3 text-[14px] text-[#F5A524] empty:hidden">
+              <p role="alert" aria-live="polite" className="mt-3 text-[14px] text-warn empty:hidden">
                 {error}
               </p>
 
               <button type="submit" disabled={busy} className="btn btn-primary mt-5 h-12 w-full disabled:opacity-60">
                 {busy ? t.busy : t.button}
-                {!busy && <ArrowRight size={16} aria-hidden />}
               </button>
-              <p className="mt-3 text-center text-[12px] text-muted-2">{t.foot}</p>
+              <p className="mt-3 text-[13.5px] text-muted-2">{t.foot}</p>
             </form>
           )}
         </div>
-
-        <p className="rv mt-7 text-center text-[15px] text-muted" style={{ ["--d" as string]: ".24s" }}>
-          {t.demo}{" "}
-          <a href="#kontakt" className="font-semibold text-fg underline underline-offset-4 hover:text-accent">
-            {t.demoCta}
-          </a>
-        </p>
       </div>
     </section>
   );

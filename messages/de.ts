@@ -16,15 +16,14 @@ export const de = {
 
   nav: {
     links: [
-      { href: "#plattform", label: "Plattform" },
       { href: "#ablauf", label: "So funktioniert's" },
       { href: "#agenten", label: "Agenten" },
-      { href: "#integrationen", label: "Integrationen" },
       { href: "#preise", label: "Preise" },
       { href: "#faq", label: "FAQ" },
       { href: "/de/guides", label: "Guides" },
     ],
-    cta: "Auf die Warteliste",
+    cta: "Termin buchen",
+    cta2: "Warteliste",
     menu: "Menü öffnen",
     close: "Menü schließen",
     language: "Sprache",
@@ -45,20 +44,18 @@ export const de = {
   hero: {
     titleA: "Ihr Unternehmen arbeitet weiter.",
     titleB: "Auch wenn Ihre Mitarbeiter Feierabend haben.",
-    sub: `Bei ${COMPANY} hat Ihr Unternehmen für jede Abteilung einen eigenständigen KI-Agenten. Er kennt Ihr Firmenwissen, arbeitet in Ihren Apps und erledigt wiederkehrende Jobs nach Zeitplan. Standardmäßig verlässt nichts Ihr Haus ohne Ihre Freigabe.`,
-    cta: "Auf die Warteliste",
-    cta2: "So funktioniert's",
-    try: "Probieren:",
+    sub: "Jede Abteilung bekommt einen eigenen KI-Agenten. Er kennt Ihr Firmenwissen, arbeitet in Ihren Apps und fragt standardmäßig, bevor etwas Ihr Haus verlässt.",
+    cta: "Termin buchen",
+    cta2: "Auf die Warteliste",
+    note: "Kostenlos, 15 Minuten per Video.",
+    pause: "Demo anhalten",
+    play: "Demo abspielen",
+    try: "Abteilung wählen",
     placeholder: "Fragen Sie Ihr Unternehmen …",
     send: "Senden",
     searching: "Durchsucht {n} Quellen",
     meta: "{n} Quellen · 1,4 s",
-    asked: "Sie fragten",
-    statusAsking: "Fragt …",
-    statusThinking: "Denkt nach …",
     statusAnswering: "Antwortet …",
-    statusDone: "Beantwortet in 1,4 s",
-    caption: "FIRMENWISSEN",
     demos: [
       {
         dept: "sales",
@@ -91,10 +88,9 @@ export const de = {
     ],
   },
 
-  band: { label: "Sie können jede App, die Ihnen einfällt, mit Solvomind nutzen. Zum Beispiel:" },
+  band: { label: "Arbeitet mit", all: "Alle Apps" },
 
   compare: {
-    eyebrow: `Ohne und mit ${COMPANY}`,
     title: "Alles an einem Ort.\nUnd jeder Agent kennt Sie.",
     sub: `Ohne ${COMPANY} ist Ihre Arbeit über viele Websites und KI-Anbieter verteilt, und jede KI fängt wieder bei null an. Mit ${COMPANY} arbeiten alle Agenten an einem Ort und teilen dasselbe Firmenwissen.`,
     off: `Ohne ${COMPANY}`,
@@ -237,21 +233,10 @@ export const de = {
       ask: ["Chat", "Eine Frage an den Head Agent, und er kennt den Stand aller Abteilungen."],
       approval: ["Freigabe", "Was etwas verändert, wartet auf Ihren Klick, außer ein Admin hat die Aktion dauerhaft erlaubt."],
     },
-    offList: [
-      ["Jede KI in einem eigenen Tab.", "ChatGPT hier, Claude dort, dazu Mail, Notizen und Aufgaben."],
-      ["Jedes Mal von vorn.", "Jeder neue Chat fängt bei null an, Sie erklären Ihre Firma wieder."],
-      ["Kein Überblick.", "Wer hat was gefragt, welche Antwort stimmt, wo liegt die Datei?"],
-    ],
-    onList: [
-      ["Ein Ort für alles.", "Alle Agenten, Ihr Firmenwissen und Ihre Apps in einem Fenster."],
-      ["Ein Gedächtnis für alle Agenten.", "Jeder Agent weiß, wer Sie sind und was Ihre Firma macht."],
-      ["Überblick auf einen Blick.", "Sie sehen, welcher Agent gerade woran arbeitet."],
-    ],
   },
 
   how: {
-    eyebrow: "So funktioniert's",
-    title: "Verbinden. Jobs festlegen. Arbeiten lassen.",
+    title: "Verbinden. Jobs festlegen.\nArbeiten lassen.",
     connectLabel: "Apps verbinden",
     connect: "Verbinden",
     connected: "Verbunden",
@@ -272,7 +257,6 @@ export const de = {
   },
 
   features: {
-    eyebrow: `Was ${COMPANY} kann`,
     title: "Kennt Ihr Unternehmen.\nErledigt die Arbeit.",
     answers: {
       title: "Antworten mit Quellen.",
@@ -311,7 +295,7 @@ export const de = {
       text: "Beschreiben Sie im Chat, was erledigt werden soll. Der Agent macht daraus einen Job und fragt nach, wann er laufen soll.",
       tag: "Vertrieb · Neuer Job",
       name: "Fällige Follow-ups",
-      rows: [["WANN", "Jeden Werktag um 8 Uhr"], ["DANN", "Offene Kontakte prüfen, Nachfass-Mails entwerfen"], ["UND", "Jede Mail einzeln zur Freigabe vorlegen"]],
+      rows: [["Wann", "Jeden Werktag um 8 Uhr"], ["Dann", "Offene Kontakte prüfen, Nachfass-Mails entwerfen"], ["Und", "Jede Mail einzeln zur Freigabe vorlegen"]],
     },
     briefing: {
       title: "Ein Tagesbriefing für jeden.",
@@ -336,11 +320,10 @@ export const de = {
   },
 
   team: {
-    eyebrow: "Agenten",
     title: "Lernen Sie Ihr Team kennen.",
     sub: "Ein Agent pro Abteilung, jeder mit eigenen Jobs. Wählen Sie eine Abteilung und einen Job und sehen Sie zu, wie der Agent arbeitet.",
     startWith: "Starten mit",
-    jobsToRun: "Jobs zum Ausführen",
+    files: "Dateien",
     worksWith: "Arbeitet mit",
     used: "Genutzt",
     working: "Arbeitet …",
@@ -349,7 +332,6 @@ export const de = {
     user: "SL",
     depts: {
       sales: {
-        more: ["Leads aus Anfragen anlegen", "Angebote nachfassen", "Kundenliste aktuell halten", "Gesprächsnotizen zusammenfassen"],
         tools: ["gmail", "monday", "notion", "fireflies"],
         jobs: [
           { title: "Neue Anfragen erfassen", prompt: "Erfasse die neuen Anfragen aus dem Postfach.", steps: [["gmail", "Neue E-Mails gelesen", "14 E-Mails"], ["monday", "Vorgänge vorbereitet", "9 Anfragen"]], a: "Neun der 14 E-Mails sind echte Anfragen [1]. Für jede liegt ein Vorgang mit Ansprechperson und Anliegen bereit [2].", result: "9 Anfragen erfasst", lines: ["3 davon eilig", "Eintrag in monday.com nach Ihrer Freigabe"] },
@@ -358,7 +340,6 @@ export const de = {
         ],
       },
       marketing: {
-        more: ["LinkedIn-Post schreiben", "Kundenstimmen sammeln", "Bildideen sammeln", "Themen für Beiträge finden"],
         tools: ["linkedin", "notion", "wix", "miro"],
         jobs: [
           { title: "Beiträge für die Woche planen", prompt: "Plane fünf LinkedIn-Beiträge zu unserer neuen Fallstudie.", steps: [["file", "Fallstudie und Kundenzitate gelesen", "3 Dokumente"], ["linkedin", "Beiträge vorbereitet", "5 Entwürfe"]], a: "Fünf Beiträge mit unterschiedlichem Einstieg sind aus der Fallstudie entstanden [1]. Jeder wartet einzeln auf Ihre Freigabe [2].", result: "5 Beiträge entworfen", lines: ["Einer für jeden Werktag", "Warten auf Ihre Freigabe"] },
@@ -367,7 +348,6 @@ export const de = {
         ],
       },
       service: {
-        more: ["E-Mails vorsortieren", "Rückrufe planen", "FAQ aktuell halten", "Beschwerden weitergeben"],
         tools: ["gmail", "notion", "wix", "fireflies"],
         jobs: [
           { title: "Neue Anfragen beantworten", prompt: "Beantworte die neuen Anfragen aus der Nacht.", steps: [["gmail", "Neue Anfragen gelesen", "23 E-Mails"], ["notion", "Passende Antworten im Wissen gefunden", "18 Treffer"]], a: "Fünf der 23 Anfragen brauchen einen Menschen und sind markiert [1]. Für die anderen 18 liegt eine Antwort aus Ihrer Wissensbasis bereit [2].", result: "18 Antworten vorbereitet", lines: ["5 Anfragen für Ihr Team markiert", "Versand nach Ihrer Freigabe"] },
@@ -376,7 +356,6 @@ export const de = {
         ],
       },
       operations: {
-        more: ["Aufgaben verteilen", "Material nachbestellen", "Protokolle verteilen", "Fristen im Blick behalten"],
         tools: ["monday", "todoist", "miro", "gmail"],
         jobs: [
           { title: "Neues Projekt anlegen", prompt: "Lege das Projekt für die Müller GmbH an.", steps: [["monday", "Projekt mit Aufgaben vorbereitet", "12 Aufgaben"], ["gmail", "Einladung zum Auftakt entworfen", "1 E-Mail"]], a: "Das Projekt steht mit allen Aufgaben und Zuständigkeiten bereit [1]. Die Einladung zum Auftakt liegt als Entwurf vor [2].", result: "Projekt startklar", lines: ["12 Aufgaben zugeordnet", "Wartet auf Ihre Freigabe"] },
@@ -385,7 +364,6 @@ export const de = {
         ],
       },
       finance: {
-        more: ["Zahlungseingänge prüfen", "Belege zuordnen", "Rechnungen erstellen", "Liquidität planen"],
         tools: ["stripe", "paypal", "gmail", "notion"],
         jobs: [
           { title: "Offene Rechnungen anmahnen", prompt: "Mahne alle Rechnungen an, die über 30 Tage offen sind.", steps: [["stripe", "Offene Rechnungen in Stripe geprüft", "14 Rechnungen"], ["gmail", "Frühere Erinnerungen gelesen", "6 Verläufe"]], a: "Sechs Rechnungen sind über 30 Tage offen, zusammen 21.300 € [1]. Die Erinnerungen sind in Ihrem Ton formuliert und knüpfen an die letzten E-Mails an [2].", result: "6 Mahnungen vorbereitet", lines: ["21.300 € offen", "Versand aus Ihrem Postfach, nach Freigabe"] },
@@ -394,7 +372,6 @@ export const de = {
         ],
       },
       admin: {
-        more: ["Verträge zusammenfassen", "An Fristen erinnern", "Formulare ausfüllen", "Anfragen weiterleiten"],
         tools: ["gmail", "notion", "todoist", "file"],
         jobs: [
           { title: "Firmenpostfach sortieren", prompt: "Sortiere das Firmenpostfach von heute.", steps: [["gmail", "E-Mails gelesen", "27 E-Mails"], ["notion", "Zuständigkeiten nachgeschlagen", "6 Personen"]], a: "Zwei der 27 E-Mails haben eine Frist und stehen oben auf Ihrer Liste [1]. Alle sind der richtigen Person zugeordnet [2].", result: "Postfach sortiert", lines: ["2 Fristen markiert", "Weiterleitung nach Ihrer Freigabe"] },
@@ -403,7 +380,6 @@ export const de = {
         ],
       },
       people: {
-        more: ["Stellenanzeigen schreiben", "Bewerbern antworten", "Fragen zum Urlaub sammeln", "Zeugnisse entwerfen"],
         tools: ["gmail", "notion", "todoist", "fireflies"],
         jobs: [
           { title: "Bewerbungen vorsortieren", prompt: "Sortiere die Bewerbungen für die Projektleitung vor.", steps: [["gmail", "Bewerbungen gelesen", "37 Bewerbungen"], ["notion", "Mit dem Anforderungsprofil abgeglichen", "1 Profil"]], a: "Für jede der 37 Bewerbungen gibt es eine kurze Zusammenfassung mit Stärken und offenen Fragen [1]. Neun erfüllen alle Muss-Kriterien [2].", result: "9 Bewerbungen vorgeschlagen", lines: ["37 Zusammenfassungen", "Entscheidung bleibt bei Ihnen"] },
@@ -412,7 +388,6 @@ export const de = {
         ],
       },
       insights: {
-        more: ["Kennzahlen täglich melden", "Umfragen auswerten", "Marktpreise beobachten", "Monatsbericht erstellen"],
         tools: ["stripe", "monday", "notion", "file"],
         jobs: [
           { title: "Wochenbericht für die Geschäftsführung", prompt: "Erstelle den Wochenbericht für die Geschäftsführung.", steps: [["stripe", "Umsatz der Woche geladen", "86 Zahlungen"], ["monday", "Stand der Projekte gelesen", "9 Projekte"]], a: "Der Umsatz liegt 8 % über der Vorwoche [1], sieben von neun Projekten sind im Zeitplan [2]. Zwei brauchen eine Entscheidung von Ihnen.", result: "Wochenbericht fertig", lines: ["1 Seite, 6 Kennzahlen", "Jeden Montag um 8 Uhr"] },
@@ -424,19 +399,10 @@ export const de = {
   },
 
   integrations: {
-    eyebrow: "Integrationen",
     title: "Verbindet sich mit Ihren Tools.",
     sub: `Diese Apps verbinden Sie mit ${COMPANY}. Was noch kommt, ist als geplant markiert. Outlook und Microsoft 365 gehen derzeit nicht.`,
-    all: "Alle",
-    cats: {
-      mail: "E-Mail", meetings: "Besprechungen & Kalender", docs: "Dateien & Notizen", projects: "Aufgaben & Projekte",
-      sales: "Kunden & Zahlungen", marketing: "Marketing & Website", chat: "Nachrichten im Team",
-    },
     planned: "Geplant",
     otherMail: "Andere Postfächer",
-    prev: "Zurück",
-    next: "Weiter",
-    page: "Seite {n}",
     missingTitle: "Ihr Tool ist nicht dabei?",
     missingText: "Sagen Sie uns, welches Sie nutzen. Wir prüfen, ob es sich verbinden lässt.",
     missingCta: "Anbindung anfragen",
@@ -445,7 +411,6 @@ export const de = {
   // Preise (Ali, 18.12.2026). Buchen geht noch nicht: Knöpfe führen zur Warteliste.
   // KI-Guthaben in Credits, 1.000 Credits = 1 € netto, kein Verfall (Ali, 19.12.2026).
   pricing: {
-    eyebrow: "Preise",
     title: "Ein Abo für Ihr ganzes Unternehmen.",
     sub: "Sie zahlen pro Unternehmen, nicht pro Agent. Weitere Personen kommen für einen kleinen Aufpreis dazu. KI-Guthaben ist jeden Monat dabei.",
     billing: "Abrechnung",
@@ -486,7 +451,7 @@ export const de = {
         desc: "Für Unternehmen mit besonderen Ansprüchen.",
         price: "Nach Vereinbarung",
         note: "Kein Abo, sondern ein eigenes Projekt.",
-        cta: "Gespräch vereinbaren",
+        cta: "Termin buchen",
         features: [
           `${COMPANY} auf einem Server Ihrer Wahl`,
           "Auf Wunsch mit eigenen KI-Modellen",
@@ -512,7 +477,6 @@ export const de = {
   },
 
   data: {
-    eyebrow: "Ihre Daten",
     title: "Ihre Daten bleiben Ihre Daten.",
     items: [
       ["KI nur in der EU", "Claude läuft über AWS nur in der EU."],
@@ -523,7 +487,6 @@ export const de = {
   },
 
   faq: {
-    eyebrow: "FAQ",
     title: "Häufige Fragen.",
     items: [
       [`Was ist ${COMPANY}?`, `${COMPANY} ist Ihr KI-Dienstleister aus Hamburg. Wir begleiten Unternehmen dabei, KI sicher und sinnvoll im Alltag einzusetzen. Mit unserer eigenen Software betreiben Sie KI-Agenten sicher in Ihrem Unternehmen: Jede Abteilung bekommt einen eigenen Agenten, der Ihr Firmenwissen kennt und in Ihren Apps arbeitet. Wir richten alles gemeinsam mit Ihnen ein und bleiben Ihr fester Ansprechpartner. Was Ihr Haus verlassen soll, wartet auf Ihre Freigabe.`],
@@ -543,18 +506,10 @@ export const de = {
     moreCta: "Schreiben Sie uns",
   },
 
-  final: {
-    title: "Bereit, Ihr Unternehmen mit eigenen KI-Agenten zu verändern?",
-    sub: `In 15 Minuten zeigen wir Ihnen ${COMPANY} und schauen gemeinsam, welche Jobs Ihre Agenten als Erstes übernehmen könnten.`,
-    cta: "Demo buchen",
-    cta2: "Nachricht schreiben",
-    foot: "Kostenlos · 15 Minuten · per Video",
-  },
 
   // Warteliste auf der Produktseite. Der Starttermin steht noch nicht fest, deshalb nichts davon versprechen.
   waitlist: {
-    eyebrow: "Warteliste",
-    title: "Bereit, Ihr Unternehmen mit eigenen KI-Agenten zu verändern?",
+    title: "Bereit, Ihr Unternehmen mit eigenen KI-\u2060Agenten zu verändern?",
     sub: `Während andere noch überlegen, arbeiten Ihre Agenten schon. Unsere Software ist noch nicht frei verfügbar. Wer auf der Warteliste steht, erfährt als Erstes, wann es losgeht.`,
     email: "E-Mail-Adresse",
     emailPh: "name@firma.de",
@@ -575,28 +530,20 @@ export const de = {
     doneTitle: "Sie stehen auf der Warteliste.",
     doneText: "Wir sagen Ihnen Bescheid, sobald Sie unsere Software nutzen können.",
     demo: "Lieber vorher sehen?",
-    demoCta: "Demo buchen",
+    demoCta: "Termin buchen",
     foot: "Unverbindlich · Abmeldung jederzeit mit einem Klick",
   },
 
+  // Ali mit kleinem Foto direkt beim Termin (Ali, 22.12.2026: kein eigener „Wer dahinter steht“-Abschnitt)
   contact: {
-    eyebrow: "Demo",
-    title: "Wählen Sie einen passenden Termin.",
-    sub: "15 Minuten per Video, kostenlos und unverbindlich. Nach der Buchung bekommen Sie sofort eine Bestätigung mit dem Link zum Gespräch.",
-    alt: "Kein passender Termin dabei? Schreiben Sie uns direkt:",
-  },
-
-  origin: {
-    eyebrow: "Wer dahinter steht",
-    title: `Hinter ${COMPANY} steht Ali Alizadeh.`,
-    text: [
-      `Ali hat ${COMPANY} in Hamburg gegründet und entwickelt es.`,
-      `Vereinbaren Sie ein Gespräch mit Ali, per E-Mail oder Video: bei Fragen oder wenn Sie ${COMPANY} auf einem eigenen Server betreiben möchten.`,
-    ],
+    title: `Lernen Sie ${COMPANY} in 15 Minuten kennen.`,
+    sub: `Ali zeigt Ihnen ${COMPANY} per Video und schaut mit Ihnen, welche Jobs Ihre Agenten als Erstes übernehmen könnten. Kostenlos und unverbindlich.`,
     name: "Ali Alizadeh",
     role: "Gründer",
-    cta: "Gespräch vereinbaren",
+    pick: "Termin aussuchen",
+    alt: "Lieber per E-Mail?",
   },
+
 
   reviews: {
     title: "Was Kunden über unsere Projekte sagen",
@@ -628,7 +575,7 @@ export const de = {
     follow: "Folgen",
     links: {
       platform: "Plattform", how: "So funktioniert's", integrations: "Integrationen", agents: "Agenten",
-      prices: "Preise", waitlist: "Warteliste", about: "Über uns", faq: "FAQ", contact: "Kontakt", imprint: "Impressum", privacy: "Datenschutz",
+      prices: "Preise", waitlist: "Warteliste", faq: "FAQ", contact: "Kontakt", imprint: "Impressum", privacy: "Datenschutz",
       guide: "Guides",
     },
     rights: "Alle Rechte vorbehalten.",

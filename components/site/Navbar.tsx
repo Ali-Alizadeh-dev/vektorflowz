@@ -10,7 +10,7 @@ import { COMPANY } from "@/lib/site";
  * `base` setzt ein Präfix vor die Anker-Links (z. B. "/de" auf Unterseiten),
  * damit „Plattform“ & Co. zurück auf die Startseite führen.
  * Logo ist immer die Firma Solvomind (Alis Wunsch 07.12.2026) und führt zur Startseite.
- * Der Knopf rechts führt zur Warteliste.
+ * Rechts die zwei Wege: Termin (blau) und Warteliste.
  */
 export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; locale: Locale; base?: string }) {
   const [open, setOpen] = useState(false);
@@ -33,18 +33,18 @@ export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; local
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
-        scrolled || open ? "border-line bg-[rgba(11,12,14,0.78)] backdrop-blur-xl" : "border-transparent bg-transparent"
+        scrolled || open ? "border-line bg-overlay backdrop-blur-xl" : "border-transparent bg-transparent"
       }`}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 btn btn-light btn-sm">
         {t.skip}
       </a>
-      <nav className="relative mx-auto flex h-16 w-[min(100%-32px,1176px)] items-center justify-between gap-4">
+      <nav className="wrap relative flex h-16 items-center justify-between gap-4">
         <a href={`/${locale}`} aria-label={COMPANY} className="inline-flex items-center">
           <LogoLockup small name={COMPANY} />
         </a>
 
-        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center whitespace-nowrap text-[14px] font-medium text-fg/70 xl:flex">
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center whitespace-nowrap text-[14.5px] font-medium text-fg/75 lg:flex">
           {t.links.map((l) => (
             <li key={l.href}>
               <a href={link(l.href)} className="inline-flex h-9 items-center rounded-full px-3.5 transition-colors hover:bg-white/[0.05] hover:text-fg">
@@ -64,7 +64,10 @@ export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; local
             <Globe size={14} strokeWidth={2} aria-hidden />
             {other.toUpperCase()}
           </a>
-          <a href={link("#warteliste")} className="btn btn-light btn-sm hidden sm:inline-flex">
+          <a href={link("#warteliste")} className="btn btn-sm hidden text-fg/75 hover:text-fg xl:inline-flex">
+            {t.cta2}
+          </a>
+          <a href={link("#kontakt")} className="btn btn-primary btn-sm">
             {t.cta}
           </a>
           <button
@@ -72,7 +75,7 @@ export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; local
             aria-label={open ? t.close : t.menu}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-full text-fg transition-colors hover:bg-white/5 xl:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full text-fg transition-colors hover:bg-white/5 lg:hidden"
           >
             {open ? <X size={19} /> : <Menu size={19} />}
           </button>
@@ -83,7 +86,7 @@ export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; local
       <div
         // Geschlossen: komplett ausblenden. Ein unsichtbares Element mit
         // backdrop-blur würde in Chromium sonst die Seite darunter weichzeichnen.
-        className={`mx-auto mb-3 w-[min(100%-24px,1176px)] origin-top overflow-hidden rounded-[22px] border border-line-2 bg-[rgba(14,15,18,0.96)] xl:hidden ${
+        className={`mx-auto mb-3 w-[min(100%-24px,1176px)] origin-top overflow-hidden rounded-[22px] border border-line-2 bg-surface-2 lg:hidden ${
           open ? "block backdrop-blur-xl animate-[tIn_.2s_var(--ease)_both]" : "hidden"
         }`}
       >
@@ -103,9 +106,12 @@ export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; local
             </a>
           </li>
         </ul>
-        <div className="border-t border-line p-4">
-          <a href={link("#warteliste")} onClick={() => setOpen(false)} className="btn btn-primary w-full">
+        <div className="grid gap-2 border-t border-line p-4">
+          <a href={link("#kontakt")} onClick={() => setOpen(false)} className="btn btn-primary btn-lg w-full">
             {t.cta}
+          </a>
+          <a href={link("#warteliste")} onClick={() => setOpen(false)} className="btn btn-ghost btn-lg w-full">
+            {t.cta2}
           </a>
         </div>
       </div>

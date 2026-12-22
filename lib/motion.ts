@@ -20,17 +20,17 @@ export function useReducedMotion() {
 }
 
 /**
- * true, solange das Element (teilweise) sichtbar ist UND der Tab aktiv ist.
- * Demos und Canvas-Szenen laufen nur dann – das spart Akku und CPU.
+ * true, solange das Element im mittleren Streifen des Bildschirms steht UND der Tab aktiv ist.
+ * So bewegt sich beim Scrollen immer nur die Demo, auf die man gerade schaut (Ali, 22.12.2026: nicht überreizen).
  */
-export function useActive<T extends Element>(rootMargin = "0px") {
+export function useActive<T extends Element>(rootMargin = "-32% 0px -32% 0px") {
   const ref = useRef<T>(null);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin, threshold: 0.15 });
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin });
     io.observe(el);
     const onVis = () => setPageVisible(!document.hidden);
     onVis();

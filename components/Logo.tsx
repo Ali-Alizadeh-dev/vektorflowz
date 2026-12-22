@@ -1,6 +1,6 @@
 /*
  * Solvomind mark (Ali, 21.12.2026): a large L and a small square top right,
- * grid 4 : 1 : 4, rotated 8°, colour #A6DD5B. Same as solveOS logo-mark.svg.
+ * grid 4 : 1 : 4, rotated 8°, colour #2B66F6. Same as solveOS logo-mark.svg.
  * Vector file: public/logo-mark.svg (square). Masters and exports live in /brand.
  */
 export function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {

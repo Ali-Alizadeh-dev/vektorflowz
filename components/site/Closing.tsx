@@ -1,31 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, Instagram, Mail } from "lucide-react";
+import Image from "next/image";
+import { Instagram } from "lucide-react";
 import type { Dict, Locale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 import { openConsent, saveConsent, useConsent } from "@/lib/consent";
 import { LogoLockup } from "@/components/Logo";
 import { GUIDES_PATH } from "@/lib/guides";
-import BrainCanvas from "./BrainCanvas";
-import { SectionHead } from "./ui";
-
-export function FinalCta({ t }: { t: Dict["final"] }) {
-  return (
-    <section className="relative overflow-hidden bg-[radial-gradient(70%_60%_at_50%_40%,#111316_0%,#0b0c0e_70%)] pb-[150px] pt-0">
-      <BrainCanvas variant="wheel" className="mx-auto h-[min(520px,90vw)] w-[min(620px,100%)]" />
-      <div className="wrap relative -mt-6 text-center">
-        <h2 className="h2 rv mx-auto !max-w-[1136px]">{t.title}</h2>
-        <p className="lead rv mt-5" style={{ ["--d" as string]: ".08s" }}>{t.sub}</p>
-        <div className="rv mt-8 flex flex-wrap justify-center gap-3" style={{ ["--d" as string]: ".14s" }}>
-          <a href="#kontakt" className="btn btn-primary">{t.cta}</a>
-          <a href={`mailto:${SITE.email}`} className="btn btn-ghost"><Mail size={16} /> {t.cta2}</a>
-        </div>
-        <p className="rv mt-6 text-[0.82rem] text-muted-2" style={{ ["--d" as string]: ".2s" }}>{t.foot}</p>
-      </div>
-    </section>
-  );
-}
+import ali from "@/public/ali-alizadeh.jpg";
 
 /**
  * Cal.com-Kalender, eingebettet über das offizielle Embed-Script.
@@ -35,9 +18,9 @@ export function FinalCta({ t }: { t: Dict["final"] }) {
  *   dunkel" ohne sichtbaren Rahmen in der Karte sitzt.
  */
 const CAL_VARS = {
-  "cal-brand": "#a4e63a",
-  "cal-brand-emphasis": "#b6ef5a",
-  "cal-brand-text": "#0b0c0e",
+  "cal-brand": "#2b66f6",
+  "cal-brand-emphasis": "#3d74f8",
+  "cal-brand-text": "#ffffff",
   "cal-bg": "#121316",
   "cal-bg-emphasis": "#1f2125",
   "cal-bg-subtle": "#17191c",
@@ -122,45 +105,55 @@ export function Contact({ t, c, locale }: { t: Dict["contact"]; c: Dict["consent
       layout: "month_view",
       hideEventTypeDetails: false,
       cssVarsPerTheme: { dark: CAL_VARS, light: CAL_VARS },
-      styles: { branding: { brandColor: "#a4e63a" } },
+      styles: { branding: { brandColor: "#2b66f6" } },
     });
     api("on", { action: "linkReady", callback: () => setReady(true) });
     const fallback = setTimeout(() => setReady(true), 6000);
     return () => clearTimeout(fallback);
   }, [load, allowed, locale]);
 
+  const gate = consent !== undefined && !allowed;
   return (
     <section id="kontakt" className="sec sec-paper">
-      <div className="wrap">
-        <SectionHead eyebrow={t.eyebrow} title={t.title} sub={t.sub} />
-        <div ref={ref} className="rv relative mt-10">
-          {consent !== undefined && !allowed ? (
-            <div className="panel mx-auto grid min-h-[420px] max-w-[760px] place-items-center p-8 text-center">
-              <div className="max-w-[440px]">
-                <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-line-2 text-accent"><CalendarDays size={22} /></span>
-                <b className="mt-5 block text-[1.15rem] font-semibold">{c.calTitle}</b>
-                <p className="mt-3 text-[0.92rem] leading-relaxed text-muted">{c.calText}</p>
-                <button type="button" onClick={() => saveConsent("all")} className="btn btn-primary mt-6">{c.calLoad}</button>
-              </div>
+      <div id="ueber-uns" className="wrap">
+        <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+          <div className="rv">
+            <h2 className="h2">{t.title}</h2>
+            <p className="lead mt-5">{t.sub}</p>
+            <div className="mt-8 flex items-center gap-4">
+              <Image src={ali} alt={t.name} sizes="88px" className="h-[88px] w-[88px] flex-none rounded-[18px] object-cover" />
+              <p className="text-[15px] leading-[1.5]">
+                <b className="block font-semibold">{t.name}</b>
+                <span className="text-muted">{t.role}</span>
+              </p>
             </div>
-          ) : (
-            <>
-          <div
-            ref={box}
-            className={`cal-box min-h-[640px] w-full transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}
-          />
-          {!ready && (
-            <div className="pointer-events-none absolute inset-0 grid place-items-center text-[0.9rem] text-muted-2">
-              <span className="tdots"><i /><i /><i /></span>
+          </div>
+          {gate && (
+            <div className="panel p-7">
+              <h3 className="text-[19px] font-semibold tracking-[-0.02em]">{t.pick}</h3>
+              <p className="mt-2.5 text-[14.5px] leading-[1.6] text-muted">{c.calText}</p>
+              <button type="button" onClick={() => saveConsent("all")} className="btn btn-primary btn-lg mt-6 w-full">{c.calLoad}</button>
+              <p className="mt-5 border-t border-line pt-5 text-[14.5px] leading-[1.6] text-muted">
+                {t.alt} <a href={`mailto:${SITE.email}`} className="link break-words">{SITE.email}</a>
+              </p>
             </div>
           )}
+        </div>
+        <div ref={ref} className="relative">
+          {!gate && (
+            <>
+              <div ref={box} className={`cal-box mt-10 min-h-[640px] w-full transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`} />
+              {!ready && (
+                <div className="pointer-events-none absolute inset-0 grid place-items-center text-[0.9rem] text-muted-2">
+                  <span className="tdots"><i /><i /><i /></span>
+                </div>
+              )}
+              <p className="mt-4 text-[14.5px] text-muted">
+                {t.alt} <a href={`mailto:${SITE.email}`} className="link">{SITE.email}</a>
+              </p>
             </>
           )}
         </div>
-        <p className="mt-4 text-center text-[0.8rem] text-muted-2">
-          {t.alt}{" "}
-          <a href={`mailto:${SITE.email}`} className="text-fg/80 underline decoration-line-2 underline-offset-4 hover:text-fg">{SITE.email}</a>
-        </p>
       </div>
     </section>
   );
@@ -170,25 +163,25 @@ export function Footer({ t, locale }: { t: Dict["footer"]; locale: Locale }) {
   const L = t.links;
   const cols = [
     { h: t.product, items: [[L.platform, "#plattform"], [L.how, "#ablauf"], [L.agents, "#agenten"], [L.integrations, "#integrationen"], [L.prices, "#preise"], [L.faq, "#faq"]] },
-    { h: t.company, items: [[L.about, "#ueber-uns"], [L.guide, GUIDES_PATH], [L.waitlist, "#warteliste"], [L.contact, "#kontakt"]] },
+    { h: t.company, items: [[L.guide, GUIDES_PATH], [L.waitlist, "#warteliste"], [L.contact, "#kontakt"]] },
     { h: t.legal, items: [[L.imprint, `/${locale}/impressum`], [L.privacy, `/${locale}/datenschutz`]] },
   ];
   const home = (h: string) => (h.startsWith("#") ? `/${locale}${h}` : h);
   return (
-    <footer className="border-t border-line bg-[#0c0f12]">
+    <footer className="border-t border-line ">
       <div className="wrap py-14 md:py-16">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <a href={`/${locale}`} className="inline-flex"><LogoLockup /></a>
             <p className="mt-4 max-w-xs text-[0.92rem] leading-relaxed text-muted">{t.claim}</p>
-            <span className="eyebrow mt-6 !text-[0.62rem]">{t.follow}</span>
+            <span className="eyebrow mt-6">{t.follow}</span>
             <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="mt-3 grid h-10 w-10 place-items-center rounded-xl border border-line text-muted transition-colors hover:border-line-2 hover:text-fg">
               <Instagram size={17} />
             </a>
           </div>
           {cols.map((c) => (
             <div key={c.h}>
-              <span className="eyebrow !text-[0.62rem]">{c.h}</span>
+              <span className="eyebrow">{c.h}</span>
               <ul className="mt-4 space-y-2.5">
                 {c.items.map(([label, href]) => (
                   <li key={href}><a href={home(href)} className="text-[0.92rem] text-fg/75 transition-colors hover:text-fg">{label}</a></li>
@@ -197,7 +190,7 @@ export function Footer({ t, locale }: { t: Dict["footer"]; locale: Locale }) {
             </div>
           ))}
         </div>
-        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-line pt-6 text-[0.8rem] text-muted-2 md:flex-row">
+        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-line pt-6 text-[0.88rem] text-muted-2 md:flex-row">
           <span>© {new Date().getFullYear()} Solvomind · Ali Alizadeh. {t.rights}</span>
           <span className="flex items-center gap-5">
             <button type="button" onClick={openConsent} className="transition-colors hover:text-fg">{t.cookies}</button>

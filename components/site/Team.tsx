@@ -1,21 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ChevronRight, ArrowUp, ArrowRight, Play } from "lucide-react";
+import { Check, ArrowUp } from "lucide-react";
 import { DEPARTMENTS, type DeptId } from "@/lib/departments";
 import { fmt, type Dict } from "@/lib/i18n";
+import { tool } from "@/lib/tools";
 import { useActive, useLoop, useReducedMotion } from "@/lib/motion";
-import { AgentOrb, Answer, DeptIcon, SectionHead, ToolLogo, ToolTile } from "./ui";
+import { AgentOrb, Answer, SectionHead, ToolLogo } from "./ui";
 
 const IDS = DEPARTMENTS.map((d) => d.id) as DeptId[];
 
 export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts"] }) {
   const [ref, active] = useActive<HTMLDivElement>();
   const reduced = useReducedMotion();
-  const [d, setD] = useState(4); // Start: Finanzen
+  const [d, setD] = useState(0);
   const [j, setJ] = useState(0);
   const [ph, setPh] = useState(reduced ? 9 : 0);
-  const [start, setStart] = useState({ d: 4, j: 0, n: 0 });
+  const [start, setStart] = useState({ d: 0, j: 0, n: 0 });
 
   useLoop(
     active && !reduced,
@@ -48,38 +49,31 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
   };
 
   const id = IDS[d];
-  const dep = DEPARTMENTS[d];
   const info = depts[id];
   const data = t.depts[id];
   const job = data.jobs[j];
   const working = ph > 0 && ph < 7;
 
   return (
-    <section id="agenten" className="sec flush">
+    <section id="agenten" className="sec sec-paper">
       <div className="wrap">
-        <SectionHead eyebrow={t.eyebrow} title={t.title} sub={t.sub} />
+        <SectionHead title={t.title} sub={t.sub} />
 
         <div ref={ref} className="rv mt-12">
           {/* Abteilungs-Tabs */}
-          <div className="scroll-x -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:justify-center md:px-0" role="tablist">
-            {IDS.map((x, k) => {
-              const on = k === d;
-              const c = DEPARTMENTS[k].color;
-              return (
-                <button
-                  key={x}
-                  type="button"
-                  role="tab"
-                  aria-selected={on}
-                  onClick={() => choose(k, 0)}
-                  className="chip h-10 flex-none px-4 text-[0.86rem] transition-all hover:border-line-2"
-                  style={on ? { borderColor: c, background: `color-mix(in srgb, ${c} 13%, var(--surface-2))`, boxShadow: `0 0 24px -8px ${c}` } : undefined}
-                >
-                  <span style={{ color: c }}><DeptIcon i={k} size={15} /></span>
-                  {depts[x].name}
-                </button>
-              );
-            })}
+          <div className="scroll-x -mx-4 flex gap-1 overflow-x-auto px-4 md:mx-0 md:justify-between md:px-0">
+            {IDS.map((x, k) => (
+              <button
+                key={x}
+                type="button"
+                aria-pressed={k === d}
+                onClick={() => choose(k, 0)}
+                className={`flex w-[104px] flex-none flex-col items-center gap-2 rounded-[14px] px-2 py-3 text-[14px] font-medium transition-colors md:w-auto md:flex-1 ${k === d ? "bg-surface-2 text-fg" : "text-muted hover:text-fg"}`}
+              >
+                <AgentOrb i={k} size={44} />
+                {depts[x].name}
+              </button>
+            ))}
           </div>
 
           {/* App-Fenster */}
@@ -88,10 +82,10 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
               <AgentOrb i={d} size={38} state={working ? "working" : "idle"} />
               <span className="min-w-0 flex-1">
                 <b className="block text-[1rem] font-semibold">{info.agent}</b>
-                <span className="block truncate text-[0.78rem] text-muted">{info.line}</span>
+                <span className="block truncate text-[0.85rem] text-muted">{info.line}</span>
               </span>
-              <span className="inline-flex flex-none items-center gap-2 rounded-full border border-line bg-surface-2 px-3 py-1 text-[0.75rem]">
-                <span className="live-dot" style={{ ["--c" as string]: working ? dep.color : "var(--accent)" }} />
+              <span className="inline-flex flex-none items-center gap-2 text-[0.85rem] text-muted">
+                {working && <span className="spinner" />}
                 {working ? t.working : t.done}
               </span>
             </header>
@@ -102,7 +96,7 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
                 <div className="flex-1 space-y-4">
                   {ph >= 1 && (
                     <div className="t-in flex items-end justify-end gap-2">
-                      <div className="max-w-[80%] rounded-2xl rounded-br-md border px-4 py-2.5 text-[0.9rem]" style={{ borderColor: `color-mix(in srgb, ${dep.color} 35%, transparent)`, background: `color-mix(in srgb, ${dep.color} 9%, var(--surface-2))` }}>
+                      <div className="max-w-[80%] rounded-2xl rounded-br-md bg-surface-3 px-4 py-2.5 text-[0.95rem]">
                         {job.prompt}
                       </div>
                       <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-surface-3 text-[0.62rem] font-semibold text-muted">{t.user}</span>
@@ -114,19 +108,15 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
                         <AgentOrb i={d} size={22} state={working ? "working" : "idle"} />
                         <b className="font-semibold">{info.agent}</b>
                       </div>
-                      <span className="chip h-7 text-[0.75rem]">
-                        <span className="h-1.5 w-1.5 rounded-full" style={{ background: dep.color }} />
-                        {info.name} <ChevronRight size={12} className="text-muted-2" /> <b className="font-semibold">{job.title}</b>
-                      </span>
                       {ph >= 3 && (
                         <div>
-                          <span className="eyebrow !text-[0.6rem]">{t.used}</span>
-                          <div className="mt-2 flex flex-wrap gap-2">
+                          <span className="eyebrow">{t.used}</span>
+                          <div className="mt-2 space-y-1.5">
                             {job.steps.map(([tid, label, n], k) =>
                               ph >= 3 + k ? (
-                                <span key={k} className="chip t-in h-8 text-[0.76rem]">
-                                  <ToolLogo id={tid} size={13} /> {label} <span className="text-muted-2">{n}</span>
-                                  {ph > 3 + k ? <Check size={12} className="text-accent" /> : <span className="spinner" style={{ ["--c" as string]: dep.color }} />}
+                                <span key={k} className="t-in flex items-center gap-2.5 text-[0.88rem] text-fg/85">
+                                  <ToolLogo id={tid} size={14} /> {label} <span className="text-muted-2">{n}</span>
+                                  {ph > 3 + k ? <Check size={12} className="text-accent" /> : <span className="spinner" />}
                                 </span>
                               ) : null,
                             )}
@@ -134,14 +124,14 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
                         </div>
                       )}
                       {ph >= 6 && (
-                        <p key={`${d}-${j}-${start.n}`} className="panel-2 p-4 text-[0.9rem] leading-relaxed">
+                        <p key={`${d}-${j}-${start.n}`} className="text-[0.95rem] leading-relaxed">
                           <Answer text={job.a} animate={!reduced} step={0.035} />
                         </p>
                       )}
                       {ph >= 7 && (
-                        <div className="t-in rounded-xl border p-4" style={{ borderColor: `color-mix(in srgb, ${dep.color} 45%, transparent)`, background: `color-mix(in srgb, ${dep.color} 7%, transparent)` }}>
-                          <b className="flex items-center gap-2 text-[0.9rem] font-semibold"><Check size={15} style={{ color: dep.color }} /> {job.result}</b>
-                          <ul className="mt-1.5 space-y-0.5 text-[0.8rem] text-muted">
+                        <div className="panel-2 t-in p-4">
+                          <b className="flex items-center gap-2 text-[0.9rem] font-semibold"><Check size={15} className="text-accent" aria-hidden /> {job.result}</b>
+                          <ul className="mt-1.5 space-y-0.5 text-[0.88rem] text-muted">
                             {job.lines.map((l) => <li key={l}>{l}</li>)}
                           </ul>
                         </div>
@@ -158,8 +148,8 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
               {/* Seitenleiste */}
               <aside className="space-y-6 border-t border-line p-5 md:border-l md:border-t-0">
                 <div>
-                  <span className="eyebrow !text-[0.6rem]">{t.startWith}</span>
-                  <ul className="mt-3 space-y-2">
+                  <span className="eyebrow">{t.startWith}</span>
+                  <ul className="-mx-3 mt-2 space-y-0.5">
                     {data.jobs.map((jb, k) => {
                       const on = k === j;
                       return (
@@ -167,12 +157,11 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
                           <button
                             type="button"
                             onClick={() => choose(d, k)}
-                            className="flex w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-[0.82rem] transition-all hover:border-line-2"
-                            style={on ? { borderColor: dep.color, background: `color-mix(in srgb, ${dep.color} 9%, var(--surface-2))` } : { borderColor: "var(--line)", background: "var(--surface-2)" }}
+                            aria-pressed={on}
+                            className={`flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-left text-[0.92rem] leading-snug transition-colors ${on ? "bg-surface-3 text-fg" : "text-muted hover:text-fg"}`}
                           >
-                            {on && working ? <span className="spinner" style={{ ["--c" as string]: dep.color }} /> : <span style={{ color: dep.color }}><DeptIcon i={d} size={13} /></span>}
                             <span className="flex-1">{jb.title}</span>
-                            <ArrowRight size={13} className="text-muted-2" />
+                            {on && working && <span className="spinner" />}
                           </button>
                         </li>
                       );
@@ -180,20 +169,10 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
                   </ul>
                 </div>
                 <div>
-                  <span className="eyebrow !text-[0.6rem]">{t.jobsToRun}</span>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {data.more.map((name) => (
-                      <span key={name} className="chip h-7 text-[0.74rem]">
-                        <Play size={9} className="flex-none fill-current" style={{ color: dep.color }} aria-hidden /> {name}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <span className="eyebrow !text-[0.6rem]">{t.worksWith}</span>
-                  <div className="mt-3 flex gap-2">
-                    {data.tools.map((x) => <ToolTile key={x} id={x} size={36} logo={17} />)}
-                  </div>
+                  <span className="eyebrow">{t.worksWith}</span>
+                  <ul className="mt-3 space-y-2.5 text-[0.92rem] text-muted">
+                    {data.tools.map((x) => <li key={x} className="flex items-center gap-2.5"><ToolLogo id={x} size={16} /> {x === "file" ? t.files : tool(x).name}</li>)}
+                  </ul>
                 </div>
               </aside>
             </div>
