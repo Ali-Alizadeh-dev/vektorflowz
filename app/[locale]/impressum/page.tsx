@@ -1,3 +1,7 @@
+/**
+ * Pflichtangaben nach § 5 DDG (gesetze-im-internet.de/ddg/__5.html, abgerufen 22.12.2026): Eine Gewerbeanmeldung gehört nicht
+ * dazu, die USt-IdNr. nur, wenn es eine gibt (Nr. 6), Berufsbezeichnung und Verleihungsstaat nur bei reglementierten Berufen (Nr. 5).
+ */
 import LegalLayout from "@/components/LegalLayout";
 import type { Locale } from "@/lib/i18n";
 
@@ -29,34 +33,7 @@ export default async function ImpressumPage({ params }: { params: Promise<{ loca
         E-Mail: ali.alizadeh@solvomind.de
       </p>
 
-      <h2>Gewerbeanmeldung</h2>
-      <p>
-        Die Gewerbeanmeldung sowie die Vergabe der Gewerbenummer befinden sich
-        derzeit in Bearbeitung beim zuständigen Gewerbeamt Hamburg. Die
-        entsprechenden Angaben werden schnellstmöglich nach Abschluss des
-        Verfahrens hier ergänzt.
-      </p>
-
-      <h2>Umsatzsteuer-ID</h2>
-      <p>
-        Die Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz
-        wird nach Erteilung durch das Finanzamt hier veröffentlicht. Die
-        Beantragung ist in Bearbeitung.
-      </p>
-      <p className="text-sm text-muted">
-        Hinweis: Bis zur Erteilung der USt-ID gilt ggf. die
-        Kleinunternehmerregelung nach § 19 UStG. In diesem Fall entfällt
-        dieser Abschnitt dauerhaft.
-      </p>
-
-      <h2>Berufsbezeichnung</h2>
-      <p>
-        Selbstständiger KI-Automatisierungsberater
-        <br />
-        Verliehen in: Deutschland
-      </p>
-
-      <h2>Redaktionell verantwortlich</h2>
+      <h2>Redaktionell verantwortlich nach § 18 Abs. 2 MStV</h2>
       <p>
         Ali Alizadeh
         <br />
@@ -96,12 +73,6 @@ export default async function ImpressumPage({ params }: { params: Promise<{ loca
         Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der
         Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des
         Autors.
-      </p>
-
-      <p className="text-xs text-muted pt-8">
-        Hinweis: Gewerbeanmeldung und USt-ID werden nach Abschluss der
-        behördlichen Bearbeitung hier ergänzt. Dieses Impressum wurde nach
-        bestem Wissen erstellt, ersetzt jedoch keine Rechtsberatung.
       </p>
     </LegalLayout>
   );

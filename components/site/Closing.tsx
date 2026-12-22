@@ -164,7 +164,7 @@ export function Footer({ t, locale }: { t: Dict["footer"]; locale: Locale }) {
   const cols = [
     { h: t.product, items: [[L.platform, "#plattform"], [L.how, "#ablauf"], [L.agents, "#agenten"], [L.integrations, "#integrationen"], [L.prices, "#preise"], [L.faq, "#faq"]] },
     { h: t.company, items: [[L.guide, GUIDES_PATH], [L.waitlist, "#warteliste"], [L.contact, "#kontakt"]] },
-    { h: t.legal, items: [[L.imprint, `/${locale}/impressum`], [L.privacy, `/${locale}/datenschutz`]] },
+    { h: t.legal, items: [[L.imprint, `/${locale}/impressum`], [L.privacy, `/${locale}/datenschutz`], [L.terms, `/${locale}/agb`], [L.dpa, `/${locale}/avv`]] },
   ];
   const home = (h: string) => (h.startsWith("#") ? `/${locale}${h}` : h);
   return (

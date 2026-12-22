@@ -1,3 +1,9 @@
+/**
+ * Quellen, abgerufen am 22.12.2026: DSGVO Art. 13, 28, 45, 46; TDDDG § 25; EU-US Data Privacy Framework: Vercel (vercel.com/legal/dpa),
+ * Cal.com (cal.com/privacy), Stripe (stripe.com/de/legal/dpa); Aufbewahrung: § 147 AO, § 14b UStG, § 257 HGB.
+ * Angaben zur Software (Ziffer 10): aus dem Programm (Repo solveOS). Ändert sich dort etwas, hier nachziehen.
+ * Die Microsoft-Anmeldung ist noch aus. Vor dem Einschalten in Ziffer 10 ergänzen.
+ */
 import LegalLayout from "@/components/LegalLayout";
 import type { Locale } from "@/lib/i18n";
 
@@ -7,9 +13,9 @@ export const metadata = { title: "Datenschutzerklärung | Solvomind" };
 export default async function DatenschutzPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   return (
-    <LegalLayout title="Datenschutzerklärung" locale={locale as Locale}>
+    <LegalLayout title="Datenschutz&shy;erklärung" locale={locale as Locale}>
       <p className="text-sm text-muted">
-        Stand: 20.12.2026
+        Stand: 22.12.2026
       </p>
 
       <h2>1. Verantwortlicher</h2>
@@ -26,19 +32,14 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         <br />
         E-Mail: ali.alizadeh@solvomind.de
       </p>
-      <p className="text-sm text-muted">
-        Hinweis: Die Gewerbeanmeldung und Gewerbenummer befinden sich derzeit
-        in Bearbeitung. Die Angaben werden nach Abschluss des Verfahrens
-        ergänzt.
-      </p>
-
       <h2>2. Allgemeine Hinweise</h2>
       <p>
         Der Schutz Ihrer persönlichen Daten ist uns wichtig. Wir verarbeiten
         Ihre Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen
         (DSGVO, BDSG, TDDDG). In dieser Datenschutzerklärung informieren wir
         Sie über Art, Umfang und Zweck der Verarbeitung personenbezogener
-        Daten auf unserer Website.
+        Daten auf unserer Website (Ziffern 3 bis 9) und in unserer Software
+        Solvomind (Ziffer 10).
       </p>
 
       <h2>3. Hosting</h2>
@@ -46,9 +47,9 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         Diese Website wird bei <strong>Vercel Inc.</strong> (440 N Barranca
         Ave #4133, Covina, CA 91723, USA) gehostet. Beim Aufruf der Seite
         werden technisch notwendige Daten (z. B. IP-Adresse, Datum/Uhrzeit,
-        aufgerufene Seite, Browser-Typ) durch den Hoster verarbeitet. Eine
-        Übermittlung in die USA findet auf Basis der EU-Standard­vertrags­klauseln
-        statt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
+        aufgerufene Seite, Browser-Typ) durch den Hoster verarbeitet. Vercel ist nach dem EU-US Data Privacy Framework zertifiziert, für das
+        ein Angemessenheitsbeschluss der EU-Kommission besteht (Art. 45 DSGVO).
+        Ergänzend gelten die EU-Standard­vertrags­klauseln (Art. 46 DSGVO). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
         Interesse an einer sicheren und zuverlässigen Bereitstellung der
         Website).
       </p>
@@ -82,7 +83,8 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht
         vorgenommen. Die Speicherung erfolgt zur Gewährleistung eines
         störungsfreien Betriebs und zur Optimierung der Website
-        (Art. 6 Abs. 1 lit. f DSGVO).
+        (Art. 6 Abs. 1 lit. f DSGVO). Sie werden nur so lange
+        gespeichert, wie es für Betrieb und Sicherheit nötig ist.
       </p>
 
       <h2>5. Kontaktaufnahme</h2>
@@ -93,7 +95,9 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
         Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung)
         bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der
-        Beantwortung).
+        Beantwortung). Wir löschen die Nachrichten, sobald sie nicht mehr
+        gebraucht werden und keine gesetzliche Aufbewahrungspflicht besteht.
+        Unser E-Mail-Postfach liegt bei der IONOS SE (siehe Ziffer 6).
       </p>
       <p>
         Der E-Mail-Link dieser Website öffnet Ihr lokales E-Mail-Programm.
@@ -178,8 +182,9 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         versenden und den Videoraum für das Gespräch bereitzustellen. Eine Übermittlung in die USA kann dabei stattfinden.
         Rechtsgrundlage für das Laden des Kalenders und den Zugriff auf
         Ihr Endgerät ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO,
-        § 25 Abs. 1 TDDDG). Eine Übermittlung in die USA erfolgt auf
-        Grundlage Ihrer Einwilligung (Art. 49 Abs. 1 lit. a DSGVO). Im Fall
+        § 25 Abs. 1 TDDDG). Cal.com ist nach dem
+        EU-US Data Privacy Framework zertifiziert, für das ein
+        Angemessenheitsbeschluss der EU-Kommission besteht (Art. 45 DSGVO). Im Fall
         einer Buchung ist zusätzlich die Vertragsanbahnung Rechtsgrundlage
         (Art. 6 Abs. 1 lit. b DSGVO). Sie können Ihre Einwilligung jederzeit
         mit Wirkung für die Zukunft widerrufen, indem Sie im Footer auf
@@ -225,7 +230,109 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         Servern von Google statt.
       </p>
 
-      <h2>10. Ihre Rechte</h2>
+      <h2>10. Unsere Software Solvomind</h2>
+      <h3>Wer verantwortlich ist</h3>
+      <p>
+        Für Konto, Anmeldung, Vertrag und Abrechnung sind wir verantwortlich.
+        Die Inhalte in Solvomind (Chats, Dateien, Firmenwissen, verbundene
+        Dienste, Gespräche und Anrufe) verarbeiten wir <strong>im Auftrag des
+        Unternehmens</strong>, das Solvomind nutzt. Grundlage ist der{" "}
+        <a href={`/${locale}/avv`}>Vertrag zur Auftragsverarbeitung</a>. Bei Fragen
+        zu diesen Inhalten wenden Sie sich bitte zuerst an das Unternehmen.
+      </p>
+      <h3>Testanfrage und Konto</h3>
+      <p>
+        Fragen Sie einen Test an, speichern wir Firma, Name, E-Mail-Adresse und
+        Ihre Nachricht. Für Ihr Konto speichern wir Name, E-Mail-Adresse, Ihr
+        Unternehmen, Ihre Rolle und Ihr Passwort in einer Form, die niemand
+        auslesen kann. Ohne diese Angaben ist die Nutzung nicht möglich.
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, bei Personen, die für ein
+        Unternehmen handeln, Art. 6 Abs. 1 lit. f DSGVO (Vertrag mit dem
+        Unternehmen).
+      </p>
+      <h3>Anmeldung mit Google</h3>
+      <p>
+        Melden Sie sich mit Google an, leiten wir Sie zu{" "}
+        <strong>Google Ireland Limited</strong> (Gordon House, Barrow Street,
+        Dublin 4, Irland) weiter. Wir erhalten von Google Ihren Namen, Ihre
+        E-Mail-Adresse und eine Kennung Ihres Google-Kontos, aber nicht Ihr
+        Passwort. Google erfährt, dass Sie sich bei Solvomind anmelden, und
+        verarbeitet diese Daten in eigener Verantwortung, auch in den USA. Die
+        Anmeldung mit Google ist freiwillig, Sie können stattdessen E-Mail und
+        Passwort nutzen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und f DSGVO. Mehr
+        dazu:{" "}
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
+      </p>
+      <h3>Sicherheit, Cookies und Speicher im Browser</h3>
+      <p>
+        Zur Anmeldung setzen wir ein notwendiges Cookie. Es gilt höchstens 30 Tage.
+        Bei der Anmeldung mit Google kommt für wenige Minuten ein weiteres hinzu.
+        Darstellung und Entwürfe merkt sich Ihr Browser selbst. Zu jeder Anmeldung
+        speichern wir den Browser-Typ. Zum Schutz vor Missbrauch zählen wir
+        Anmeldeversuche und Anfragen, auch je IP-Adresse. Diese Zähler löschen wir
+        nach etwa 2 Tagen. Werbung und Tracking gibt es in Solvomind nicht.
+        Rechtsgrundlagen sind § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO
+        (Sicherheit).
+      </p>
+      <h3>Hosting und KI</h3>
+      <p>
+        Solvomind läuft bei <strong>Amazon Web Services EMEA SARL</strong> (38 Avenue
+        John F. Kennedy, L-1855 Luxemburg) in Schweden. Die KI-Modelle Claude laufen
+        über AWS in Rechenzentren in der EU. AWS speichert Eingaben und Antworten
+        nach der Verarbeitung nicht, gibt sie nicht an den Hersteller des Modells
+        weiter und trainiert damit keine KI. Eine Ausnahme gilt, wenn Darstellungen
+        sexuellen Kindesmissbrauchs erkannt werden: Diese Fälle prüft und meldet
+        AWS. AWS gehört zu einem Konzern mit Sitz in den USA. Für den Fall einer
+        Übermittlung dorthin sind die EU-Standardvertragsklauseln vereinbart
+        (Art. 46 DSGVO).
+      </p>
+      <h3>Sprache und Telefon</h3>
+      <p>
+        Sprechen Sie mit einem Agenten, wandelt Amazon Nova bei AWS in Schweden die
+        Sprache um. Den Ton speichern wir nicht. Die Mitschrift bleibt im Verlauf, bei
+        Anrufen auch die Rufnummer. Rufen Sie bei einem Unternehmen an, das einen
+        Telefonagenten von Solvomind einsetzt, ist dieses Unternehmen
+        verantwortlich.
+      </p>
+      <h3>Bezahlung</h3>
+      <p>
+        Zahlungen wickelt <strong>Stripe Payments Europe, Limited</strong> (One Wilton
+        Park, Wilton Place, Dublin 2, D02 FX04, Irland) ab. Stripe erhält Firma,
+        E-Mail-Adresse, Rechnungsadresse und Zahlungsdaten. Kartendaten geben Sie
+        direkt bei Stripe ein, wir sehen sie nicht vollständig. Beim Öffnen des
+        Zahlungsformulars lädt Ihr Browser Inhalte von Stripe. Dabei erhebt Stripe
+        auch technische Daten wie die IP-Adresse, um Betrug zu verhindern, und ist
+        dafür teils selbst verantwortlich. Eine Übermittlung in die USA erfolgt auf
+        Grundlage des EU-US Data Privacy Framework und der
+        EU-Standardvertragsklauseln. Rechtsgrundlagen sind Art. 6 Abs. 1 lit. b, c und
+        f DSGVO. Mehr dazu:{" "}
+        <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener noreferrer">stripe.com/de/privacy</a>.
+      </p>
+      <h3>E-Mails und Termine</h3>
+      <p>
+        E-Mails des Systems, etwa Bestätigungen und Einladungen, verschicken wir über
+        die IONOS SE (siehe Ziffer 6). Den Termin zur Einrichtung buchen Sie über
+        Cal.com auf einer eigenen Seite, die sich erst nach Ihrem Klick öffnet (siehe
+        Ziffer 7).
+      </p>
+      <h3>Wie lange wir speichern</h3>
+      <p>
+        Nach dem Ende von Test oder Abo kann das Unternehmen seine Daten 30 Tage lang
+        herunterladen. Dann löschen wir sie, auf Wunsch eines Inhabers früher. In
+        Sicherungen verschwinden sie spätestens nach weiteren 30 Tagen. Konten von
+        Personen, die noch zu einem anderen Unternehmen gehören, bleiben bestehen.
+        Rechnungen und Buchungsbelege bewahren wir 8 Jahre ab Ende des Jahres auf
+        (§ 147 AO, § 14b UStG, § 257 HGB), den Nachweis über den Vertragsschluss, solange
+        er gebraucht wird. Testanfragen löschen wir, sobald wir sie nicht mehr
+        brauchen.
+      </p>
+      <h3>Keine automatischen Entscheidungen</h3>
+      <p>
+        Wir treffen über Sie keine Entscheidungen, die allein auf automatischer
+        Verarbeitung beruhen (Art. 22 DSGVO).
+      </p>
+
+      <h2>11. Ihre Rechte</h2>
       <p>Sie haben jederzeit das Recht auf:</p>
       <ul className="list-disc pl-6 space-y-1">
         <li>Auskunft über die zu Ihrer Person gespeicherten Daten (Art. 15 DSGVO)</li>
@@ -244,7 +351,7 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         .
       </p>
 
-      <h2>11. Beschwerderecht bei der Aufsichtsbehörde</h2>
+      <h2>12. Beschwerderecht bei der Aufsichtsbehörde</h2>
       <p>
         Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über
         die Verarbeitung Ihrer personenbezogenen Daten zu beschweren. Eine
@@ -259,7 +366,7 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         .
       </p>
 
-      <h2>12. SSL-/TLS-Verschlüsselung</h2>
+      <h2>13. SSL-/TLS-Verschlüsselung</h2>
       <p>
         Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung
         vertraulicher Inhalte eine SSL-/TLS-Verschlüsselung. Eine verschlüsselte
@@ -267,7 +374,7 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         Adresszeile Ihres Browsers.
       </p>
 
-      <h2>13. Aktualität und Änderung dieser Datenschutzerklärung</h2>
+      <h2>14. Aktualität und Änderung dieser Datenschutzerklärung</h2>
       <p>
         Diese Datenschutzerklärung ist aktuell gültig. Durch geänderte
         gesetzliche bzw. behördliche Vorgaben kann es notwendig werden, diese
