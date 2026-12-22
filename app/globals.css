@@ -130,7 +130,7 @@ p { text-wrap: pretty; }
   border-radius: var(--r-md);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
 }
-/* Mattes Glas, wo wirklich etwas dahinter liegt: Kopfleiste, Menü, Cookie-Hinweis, Demo ganz oben */
+/* Mattes Glas, wo wirklich etwas dahinter liegt: Cookie-Hinweis, Kopfleiste (.glass-bar) */
 .glass-float {
   background: var(--glass-sheen), var(--glass-float);
   box-shadow: var(--glass-rim), var(--glass-drop);

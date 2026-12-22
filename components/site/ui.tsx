@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useId } from "react";
+import { Fragment } from "react";
 import { FileText, Globe } from "lucide-react";
 import { tool, logoColor } from "@/lib/tools";
 import PixelAvatar from "./PixelAvatar";
@@ -83,21 +83,5 @@ export function SectionHead({ title, sub, className = "" }: { title: string; sub
       <h2 className="h2">{title}</h2>
       {sub && <p className="lead mt-5">{sub}</p>}
     </div>
-  );
-}
-
-/** Großes Logo hinter einer Glas-Fläche (.glass-float): daran sieht man, dass sie durchscheint. Elternteil: `relative isolate`. */
-export function GlassMark({ className }: { className: string }) {
-  const id = useId();
-  return (
-    <svg viewBox="-204 -204 408 408" className={`pointer-events-none absolute -z-10 ${className}`} aria-hidden>
-      <defs>
-        <linearGradient id={id} x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2b66f6" stopOpacity=".7" />
-          <stop offset="1" stopColor="#2b66f6" stopOpacity=".3" />
-        </linearGradient>
-      </defs>
-      <g fill={`url(#${id})`} transform="rotate(-8)"><path d="M-180-180H-20V20H180V180H-180Z" /><path d="M20-180H180V-20H20Z" /></g>
-    </svg>
   );
 }

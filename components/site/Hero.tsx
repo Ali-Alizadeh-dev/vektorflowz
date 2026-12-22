@@ -6,7 +6,7 @@ import { deptIndex, type DeptId } from "@/lib/departments";
 import { fmt, type Dict } from "@/lib/i18n";
 import { useActive, useLoop, useReducedMotion } from "@/lib/motion";
 import PixelAvatar from "./PixelAvatar";
-import { Answer, GlassMark, ToolLogo, wordCount } from "./ui";
+import { Answer, ToolLogo, wordCount } from "./ui";
 
 type Phase = "asking" | "thinking" | "answering" | "done";
 
@@ -107,71 +107,68 @@ export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts
           <p className="mt-4 text-[14px] text-muted-2">{t.note}</p>
         </div>
 
-        <div className="relative isolate min-w-0">
-          <GlassMark className="-right-10 -top-14 w-[250px] md:-right-[72px] md:-top-[84px] md:w-[400px]" />
-          <div ref={ref} className="panel glass-float overflow-hidden">
-            <div className="flex items-center gap-1 border-b border-line p-2">
-              <div className="scroll-x flex min-w-0 flex-1 gap-1 overflow-x-auto" role="group" aria-label={t.try}>
-                {t.demos.map((d, i) => {
-                  const on = i === idx;
-                  return (
-                    <button
-                      key={d.dept}
-                      type="button"
-                      onClick={() => pick(i)}
-                      aria-pressed={on}
-                      className={`inline-flex h-10 flex-none items-center gap-2 rounded-[10px] px-2.5 text-[13.5px] font-medium transition-colors ${on ? "bg-surface-3 text-fg" : "text-muted hover:text-fg"}`}
-                    >
-                      <PixelAvatar i={deptIndex(d.dept as DeptId)} size={22} glow={false} />
-                      {depts[d.dept as DeptId].name}
-                    </button>
-                  );
-                })}
-              </div>
-              {!reduced && (
-                <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? t.play : t.pause} className="grid h-10 w-9 flex-none place-items-center rounded-[10px] text-muted-2 transition-colors hover:text-fg">
-                  {paused ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
-                </button>
-              )}
+        <div ref={ref} className="panel overflow-hidden">
+          <div className="flex items-center gap-1 border-b border-line p-2">
+            <div className="scroll-x flex min-w-0 flex-1 gap-1 overflow-x-auto" role="group" aria-label={t.try}>
+              {t.demos.map((d, i) => {
+                const on = i === idx;
+                return (
+                  <button
+                    key={d.dept}
+                    type="button"
+                    onClick={() => pick(i)}
+                    aria-pressed={on}
+                    className={`inline-flex h-10 flex-none items-center gap-2 rounded-[10px] px-2.5 text-[13.5px] font-medium transition-colors ${on ? "bg-surface-3 text-fg" : "text-muted hover:text-fg"}`}
+                  >
+                    <PixelAvatar i={deptIndex(d.dept as DeptId)} size={22} glow={false} />
+                    {depts[d.dept as DeptId].name}
+                  </button>
+                );
+              })}
             </div>
+            {!reduced && (
+              <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? t.play : t.pause} className="grid h-10 w-9 flex-none place-items-center rounded-[10px] text-muted-2 transition-colors hover:text-fg">
+                {paused ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
+              </button>
+            )}
+          </div>
 
-            <div className="flex min-h-[432px] flex-col gap-5 p-5 min-[390px]:min-h-[388px] sm:min-h-[364px]">
-              {phase !== "asking" && (
-                <p key={`q${run}`} className={`ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md bg-surface-3 px-4 py-2.5 text-[15px] leading-[1.45] ${run ? "t-in" : ""}`}>{demo.q}</p>
-              )}
-              <div className="flex items-start gap-3.5">
-                <PixelAvatar i={di} size={44} glow={false} state={busy ? "working" : "idle"} />
-                <div className="min-w-0 flex-1">
-                  <p className="flex flex-wrap items-baseline gap-x-2.5 text-[14px] leading-[1.5]">
-                    <b className="font-semibold">{agent}</b>
-                    {phase !== "asking" && <span className="text-[13px] text-muted-2">{status}</span>}
+          <div className="flex min-h-[432px] flex-col gap-5 p-5 min-[390px]:min-h-[388px] sm:min-h-[364px]">
+            {phase !== "asking" && (
+              <p key={`q${run}`} className={`ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md bg-surface-3 px-4 py-2.5 text-[15px] leading-[1.45] ${run ? "t-in" : ""}`}>{demo.q}</p>
+            )}
+            <div className="flex items-start gap-3.5">
+              <PixelAvatar i={di} size={44} glow={false} state={busy ? "working" : "idle"} />
+              <div className="min-w-0 flex-1">
+                <p className="flex flex-wrap items-baseline gap-x-2.5 text-[14px] leading-[1.5]">
+                  <b className="font-semibold">{agent}</b>
+                  {phase !== "asking" && <span className="text-[13px] text-muted-2">{status}</span>}
+                </p>
+                {(phase === "answering" || phase === "done") && (
+                  <p key={`a${run}`} className="mt-1.5 text-[15px] leading-[1.6] text-fg/90">
+                    {phase === "done" ? <Answer text={demo.a} animate={false} /> : <Answer text={demo.a} count={words} />}
                   </p>
-                  {(phase === "answering" || phase === "done") && (
-                    <p key={`a${run}`} className="mt-1.5 text-[15px] leading-[1.6] text-fg/90">
-                      {phase === "done" ? <Answer text={demo.a} animate={false} /> : <Answer text={demo.a} count={words} />}
-                    </p>
-                  )}
-                  <ul className="mt-4 space-y-1.5">
-                    {demo.sources.slice(0, reduced ? 9 : srcShown).map(([id, label], k) => (
-                      <li key={`${run}-${k}`} className={`flex items-center gap-2.5 text-[13.5px] text-muted ${run ? "t-in" : ""}`}>
-                        <span className="src !m-0">{k + 1}</span>
-                        <ToolLogo id={id} size={14} /> <span className="truncate">{label}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                )}
+                <ul className="mt-4 space-y-1.5">
+                  {demo.sources.slice(0, reduced ? 9 : srcShown).map(([id, label], k) => (
+                    <li key={`${run}-${k}`} className={`flex items-center gap-2.5 text-[13.5px] text-muted ${run ? "t-in" : ""}`}>
+                      <span className="src !m-0">{k + 1}</span>
+                      <ToolLogo id={id} size={14} /> <span className="truncate">{label}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
+          </div>
 
-            <div className="mx-3 mb-3 flex h-[52px] items-center gap-3 rounded-[12px] border border-line-2 bg-field pl-4 pr-1.5" aria-hidden>
-              <span className="min-w-0 flex-1 truncate text-[15px]">
-                {typed ? <>{typed}<span className="caret" /></> : <span className="text-muted-2">{t.placeholder}</span>}
-              </span>
-              <span className={`grid h-10 w-10 flex-none place-items-center rounded-[9px] transition-colors duration-200 ${typed ? "bg-fg text-bg" : "bg-surface-3 text-muted"}`}>
-                <ArrowUp size={17} />
-              </span>
-            </div>
-        </div>
+          <div className="mx-3 mb-3 flex h-[52px] items-center gap-3 rounded-[12px] border border-line-2 bg-field pl-4 pr-1.5" aria-hidden>
+            <span className="min-w-0 flex-1 truncate text-[15px]">
+              {typed ? <>{typed}<span className="caret" /></> : <span className="text-muted-2">{t.placeholder}</span>}
+            </span>
+            <span className={`grid h-10 w-10 flex-none place-items-center rounded-[9px] transition-colors duration-200 ${typed ? "bg-fg text-bg" : "bg-surface-3 text-muted"}`}>
+              <ArrowUp size={17} />
+            </span>
+          </div>
         </div>
       </div>
     </section>
