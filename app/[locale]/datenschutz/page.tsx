@@ -319,8 +319,10 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
       <p>
         Nach dem Ende von Test oder Abo kann das Unternehmen seine Daten 30 Tage lang
         herunterladen. Dann löschen wir sie, auf Wunsch eines Inhabers früher. In
-        Sicherungen verschwinden sie spätestens nach weiteren 30 Tagen. Konten von
-        Personen, die noch zu einem anderen Unternehmen gehören, bleiben bestehen.
+        Sicherungen verschwinden sie spätestens nach weiteren 30 Tagen. Hat ein
+        Unternehmen weder Test noch Abo gehabt, bleiben seine Daten, bis ein Inhaber
+        sie löscht. Nach dem Löschen behalten wir einen Vermerk mit interner Nummer,
+        Status und Datum, ohne Namen und Inhalte. Konten von Personen, die noch zu einem anderen Unternehmen gehören, bleiben bestehen.
         Rechnungen und Buchungsbelege bewahren wir 8 Jahre ab Ende des Jahres auf
         (§ 147 AO, § 14b UStG, § 257 HGB), den Nachweis über den Vertragsschluss, solange
         er gebraucht wird. Testanfragen löschen wir, sobald wir sie nicht mehr
