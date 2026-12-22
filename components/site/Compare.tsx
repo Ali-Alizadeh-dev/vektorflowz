@@ -341,7 +341,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
       <div className="wrap">
         <SectionHead title={t.title} sub={t.sub} />
 
-        <div className="rv mt-9 flex">
+        <div className="mt-9 flex">
           <div className="cmp-toggle" data-on={on ? "1" : "0"} role="group">
             <span className="cmp-toggle-thumb" aria-hidden />
             {[false, true].map((v) => (
@@ -352,7 +352,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
           </div>
         </div>
 
-        <div data-on={on ? "1" : "0"} className="cmp-device rv mt-7" aria-hidden>
+        <div data-on={on ? "1" : "0"} className="cmp-device mt-7" aria-hidden>
           <div ref={screenRef} className="cmp-screen">
             <div
               ref={stageRef}
@@ -835,7 +835,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
           </div>
         </div>
 
-        <p className="rv mt-4 flex min-h-[56px] flex-wrap items-baseline gap-x-3 gap-y-1 text-[16px] leading-[1.5] text-muted" aria-hidden>
+        <p className="mt-4 flex min-h-[56px] flex-wrap items-baseline gap-x-3 gap-y-1 text-[16px] leading-[1.5] text-muted" aria-hidden>
           <b key={`b-${capKey}`} className="t-in font-semibold text-fg">
             {cap[0]}
           </b>

@@ -14,7 +14,6 @@ import { ReviewsSection } from "@/components/site/ReviewsSection";
 import { DataSafety, FAQ } from "@/components/site/Sections";
 import Waitlist from "@/components/site/Waitlist";
 import { Contact, Footer } from "@/components/site/Closing";
-import { RevealObserver } from "@/components/site/ui";
 
 // Google-Bewertungen höchstens alle 6 Stunden neu laden (Kostenbremse, lib/reviews.ts)
 export const revalidate = 21600;
@@ -54,7 +53,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <Waitlist t={t.waitlist} locale={l} />
       </main>
       <Footer t={t.footer} locale={l} />
-      <RevealObserver />
     </>
   );
 }

@@ -42,10 +42,10 @@ function initials(name: string) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
 }
 
-function Card({ r, t, locale, d }: { r: Review; t: Dict["reviews"]; locale: Locale; d: number }) {
+function Card({ r, t, locale }: { r: Review; t: Dict["reviews"]; locale: Locale }) {
   const when = ago(r.time, locale);
   return (
-    <figure className="panel rv flex flex-col p-6 md:p-7" style={{ ["--d" as string]: `${d}s` }}>
+    <figure className="panel flex flex-col p-6 md:p-7">
       <div className="flex items-center justify-between gap-3">
         <Stars n={r.rating} />
         <span className="inline-flex items-center gap-1.5 text-[0.72rem] text-muted-2"><GoogleG size={12} /> Google</span>
@@ -96,7 +96,7 @@ export default async function Reviews({ t, locale, limit = 3 }: { t: Dict["revie
   return (
     <div>
       <div className={`grid gap-5 ${list.length > 2 ? "lg:grid-cols-3" : ""} md:grid-cols-2`}>
-        {list.map((r, k) => <Card key={`${r.author}-${k}`} r={r} t={t} locale={locale} d={k * 0.06} />)}
+        {list.map((r, k) => <Card key={`${r.author}-${k}`} r={r} t={t} locale={locale} />)}
       </div>
       <p className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[0.75rem] text-muted-2">
         <span>{t.notice}</span>

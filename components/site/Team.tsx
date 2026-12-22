@@ -59,7 +59,7 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
       <div className="wrap">
         <SectionHead title={t.title} sub={t.sub} />
 
-        <div ref={ref} className="rv mt-12">
+        <div ref={ref} className="mt-12">
           {/* Abteilungs-Tabs */}
           <div className="scroll-x -mx-4 flex gap-1 overflow-x-auto px-4 md:mx-0 md:justify-between md:px-0">
             {IDS.map((x, k) => (

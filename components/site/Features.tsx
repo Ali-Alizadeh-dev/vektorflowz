@@ -362,7 +362,7 @@ export default function Features({ t, depts, locale, jobs }: { t: F; depts: Dept
     <section id="plattform" className="sec">
       <div className="wrap">
         <SectionHead title={t.title} />
-        <div className="rv head-gap grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14">
+        <div className="head-gap grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14">
           <div className="scroll-x -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:block lg:overflow-visible lg:px-0">
             {items.map((x, k) => (
               <button

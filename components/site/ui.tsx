@@ -1,33 +1,9 @@
 "use client";
 
-import { useEffect, Fragment } from "react";
+import { Fragment } from "react";
 import { FileText, Globe } from "lucide-react";
 import { tool, logoColor } from "@/lib/tools";
 import PixelAvatar from "./PixelAvatar";
-
-/** Ein einziger IntersectionObserver für alle .rv-Elemente der Seite. */
-export function RevealObserver() {
-  useEffect(() => {
-    const els = document.querySelectorAll(".rv:not(.in)");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      els.forEach((el) => el.classList.add("in"));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-  return null;
-}
 
 /** Agent als Pixel-Figur in der Farbe seiner Abteilung. */
 export function AgentOrb({ i, size = 40, state = "idle" }: { i: number; size?: number; state?: "idle" | "working" | "done" }) {
@@ -103,7 +79,7 @@ export function Answer({ text, animate = true, step = 0.045, count }: { text: st
 
 export function SectionHead({ title, sub, className = "" }: { title: string; sub?: string; className?: string }) {
   return (
-    <div className={`rv ${className}`}>
+    <div className={className}>
       <h2 className="h2">{title}</h2>
       {sub && <p className="lead mt-5">{sub}</p>}
     </div>

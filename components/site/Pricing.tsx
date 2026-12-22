@@ -56,7 +56,7 @@ export default function Pricing({ t, locale }: { t: Dict["pricing"]; locale: Loc
       <div className="wrap">
         <SectionHead title={t.title} sub={t.sub} />
 
-        <div className="rv mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
           <div className="cmp-toggle" data-on={yearly ? "1" : "0"} role="group" aria-label={t.billing}>
             <span className="cmp-toggle-thumb" aria-hidden />
             {[false, true].map((v) => (
@@ -83,8 +83,7 @@ export default function Pricing({ t, locale }: { t: Dict["pricing"]; locale: Loc
             return (
               <article
                 key={id}
-                className={`panel rv relative flex flex-col p-7 ${hot ? "!border-accent-fill" : ""}`}
-                style={{ ["--d" as string]: `${k * 0.06}s` }}
+                className={`panel relative flex flex-col p-7 ${hot ? "!border-accent-fill" : ""}`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="card-title">{c.name}</h3>
@@ -111,7 +110,7 @@ export default function Pricing({ t, locale }: { t: Dict["pricing"]; locale: Loc
             );
           })}
 
-          <article className="panel rv flex flex-col p-7" style={{ ["--d" as string]: ".12s" }}>
+          <article className="panel flex flex-col p-7">
             <h3 className="card-title">{t.plans.custom.name}</h3>
             <p className="mt-2 text-[0.95rem] leading-[1.5] text-muted">{t.plans.custom.desc}</p>
             <div className="mt-6 flex items-baseline">
@@ -132,11 +131,11 @@ export default function Pricing({ t, locale }: { t: Dict["pricing"]; locale: Loc
           </article>
         </div>
 
-        <p className="rv mt-6 max-w-[640px] text-[0.95rem] leading-[1.6] text-muted">{t.waitNote}</p>
+        <p className="mt-6 max-w-[640px] text-[0.95rem] leading-[1.6] text-muted">{t.waitNote}</p>
 
         <div className="mt-12 grid gap-[18px] lg:grid-cols-[1.25fr_1fr]">
           {/* Rechner: Personen → günstigstes passendes Abo */}
-          <div className="panel rv p-7">
+          <div className="panel p-7">
             <b className="block text-[1.15rem] font-semibold tracking-[-0.015em]">{t.calc.title}</b>
             <div className="mt-6 flex items-center justify-between gap-4">
               <label htmlFor="preise-personen" className="text-[0.92rem] text-muted">{t.calc.label}</label>
@@ -181,7 +180,7 @@ export default function Pricing({ t, locale }: { t: Dict["pricing"]; locale: Loc
 
           <div className="grid content-center gap-8 lg:pl-8">
             {t.info.map(([h, p]) => (
-              <div key={h} className="rv">
+              <div key={h}>
                 <b className="block text-[1.05rem] font-semibold tracking-[-0.015em]">{h}</b>
                 <p className="mt-2 text-[0.93rem] leading-[1.55] text-muted">{p}</p>
               </div>

@@ -117,7 +117,7 @@ export function Contact({ t, c, locale }: { t: Dict["contact"]; c: Dict["consent
     <section id="kontakt" className="sec sec-paper">
       <div id="ueber-uns" className="wrap">
         <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
-          <div className="rv">
+          <div>
             <h2 className="h2">{t.title}</h2>
             <p className="lead mt-5">{t.sub}</p>
             <div className="mt-8 flex items-center gap-4">

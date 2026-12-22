@@ -66,7 +66,7 @@ export default function Waitlist({ t, locale }: { t: Dict["waitlist"]; locale: L
       className="sec"
     >
       <div className="wrap grid items-start gap-x-16 gap-y-10 lg:grid-cols-2">
-        <div className="rv">
+        <div>
           <h2 id={`${id}-h`} className="h2">{t.title}</h2>
           <p className="lead mt-5">{t.sub}</p>
           <p className="mt-6 text-[16px] text-muted">
@@ -74,7 +74,7 @@ export default function Waitlist({ t, locale }: { t: Dict["waitlist"]; locale: L
           </p>
         </div>
 
-        <div className="panel rv relative p-6 md:p-8">
+        <div className="panel relative p-6 md:p-8">
           {done ? (
             <div className="relative text-center" role="status">
               <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-accent-soft text-accent">

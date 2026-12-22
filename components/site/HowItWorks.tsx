@@ -171,7 +171,7 @@ export default function HowItWorks({ t, names }: { t: Dict["how"]; names: string
           {t.steps.map((s, k) => {
             const Visual = VISUALS[k];
             return (
-              <li key={k} className="rv">
+              <li key={k}>
                 <div className="panel">
                   <Visual t={t} names={names} turn={stacked || turn === k} next={() => setTurn((k + 1) % 3)} />
                 </div>
