@@ -129,7 +129,7 @@ export default async function AvvPage({ params }: { params: Promise<{ locale: st
         Für die Dauer des Tests oder Abos und danach 30 Tage, in denen der Kunde
         seine Daten herunterladen kann. Dann werden sie gelöscht. Der Kunde kann
         die Löschung früher auslösen. Ohne Test oder Abo bleiben die Daten, bis ein
-        Inhaber sie löscht. In Sicherungen und alten Dateifassungen
+        Inhaber sie löscht oder die Löschung bei Solvomind verlangt. In Sicherungen und alten Dateifassungen
         werden die Daten spätestens nach weiteren 30 Tagen überschrieben oder
         gelöscht. Was der Kunde während der Laufzeit löscht, bleibt bis zu
         30 Tage im Papierkorb. Gesetzliche Aufbewahrungspflichten bleiben
