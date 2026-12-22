@@ -20,7 +20,6 @@ export const de = {
       { href: "#agenten", label: "Agenten" },
       { href: "#preise", label: "Preise" },
       { href: "#faq", label: "FAQ" },
-      { href: "/de/guides", label: "Guides" },
     ],
     cta: "Termin buchen",
     cta2: "Warteliste",
