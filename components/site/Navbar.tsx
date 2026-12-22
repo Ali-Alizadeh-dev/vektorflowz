@@ -102,7 +102,7 @@ export default function Navbar({ t, locale, base = "" }: { t: Dict["nav"]; local
           <li>
             <a href={`/${other}`} hrefLang={other} className="flex items-center justify-between rounded-xl px-4 py-3 text-[1.05rem] font-medium hover:bg-white/5">
               <span className="inline-flex items-center gap-3"><Globe size={17} aria-hidden /> {t.language}</span>
-              <span className="text-muted">{locale.toUpperCase()} → {other.toUpperCase()}</span>
+              <span className="text-muted">{other.toUpperCase()}</span>
             </a>
           </li>
         </ul>

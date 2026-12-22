@@ -440,7 +440,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                 {/* Chat: Startseite und Gespräch mit der Zentrale */}
                 <div className={`so-view ${view === "chat" ? "on" : ""}`}>
                 <div className="so-actions">
-                  <span className="so-btn primary"><SquarePen size={14} />{s.newChat}</span>
+                  <span className="so-btn"><SquarePen size={14} />{s.newChat}</span>
                   <span className="so-btn"><History size={14} />{s.history}</span>
                   <span className="so-btn"><GraduationCap size={14} />{s.addKnowledge}</span>
                 </div>
@@ -519,7 +519,6 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                                     <b>{s.approvalTitle}</b>
                                     <small>{s.approvalText}</small>
                                   </span>
-                                  <span className="so-ap-badge">{s.approvalBadge}</span>
                                 </div>
                                 <div className="so-ap-body">
                                   <p className="so-ap-action"><Wrench size={14} /><b>{s.action}</b><code>Gmail</code></p>

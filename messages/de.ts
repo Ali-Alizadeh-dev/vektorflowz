@@ -126,7 +126,6 @@ export const de = {
       answerOutro: "Bei einer Sache brauche ich noch dein Okay: Der Finanz-Agent hat 6 Mahnungen vorbereitet.",
       approvalTitle: "Wartet auf deine Freigabe",
       approvalText: "Der Finanz-Agent möchte diese Aktion ausführen. Erst nach „Freigeben“ passiert etwas.",
-      approvalBadge: "Braucht Freigabe",
       action: "6 Mahnungen per E-Mail senden",
       args: [["An", "6 Kunden, Rechnungen über 30 Tage offen"], ["Betreff", "Zahlungserinnerung"]],
       reject: "Ablehnen",
@@ -558,8 +557,8 @@ export const de = {
 
   consent: {
     title: "Datenschutz-Einstellungen",
-    text: "Diese Website nutzt kein Tracking und keine Werbe-Cookies. Unseren Terminkalender stellt Cal.com bereit. Er wird erst mit Ihrer Einwilligung geladen. Dabei kann Cal.com Cookies setzen und Daten wie Ihre IP-Adresse auch in die USA übertragen. Ihre Wahl können Sie jederzeit über „Cookie-Einstellungen“ im Footer ändern.",
-    privacy: "Zur Datenschutzerklärung",
+    text: "Kein Tracking, keine Werbe-Cookies. Nur unser Terminkalender von Cal.com lädt mit Ihrer Einwilligung. Er kann Cookies setzen und Daten wie Ihre IP-Adresse auch in die USA übertragen. Ändern können Sie das jederzeit unter „Cookie-Einstellungen“ im Footer.",
+    privacy: "Datenschutzerklärung",
     necessary: "Nur notwendige",
     all: "Alle akzeptieren",
     calTitle: "Terminkalender laden",

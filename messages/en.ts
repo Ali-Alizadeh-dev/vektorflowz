@@ -119,7 +119,6 @@ export const en: typeof de = {
       answerOutro: "One thing needs your okay: the finance agent has prepared 6 payment reminders.",
       approvalTitle: "Waiting for your approval",
       approvalText: "The finance agent wants to run this action. Nothing happens until you click “Approve”.",
-      approvalBadge: "Needs approval",
       action: "Send 6 payment reminders by email",
       args: [["To", "6 customers, invoices over 30 days overdue"], ["Subject", "Payment reminder"]],
       reject: "Reject",
@@ -542,8 +541,8 @@ export const en: typeof de = {
 
   consent: {
     title: "Privacy settings",
-    text: "This website uses no tracking and no advertising cookies. Our booking calendar is provided by Cal.com and only loads with your consent. Cal.com may then set cookies and transfer data such as your IP address, including to the USA. You can change your choice at any time via “Cookie settings” in the footer.",
-    privacy: "Read the privacy policy",
+    text: "No tracking, no advertising cookies. Only our booking calendar from Cal.com loads with your consent. It may set cookies and transfer data such as your IP address, including to the USA. You can change this at any time under “Cookie settings” in the footer.",
+    privacy: "Privacy policy",
     necessary: "Necessary only",
     all: "Accept all",
     calTitle: "Load the booking calendar",

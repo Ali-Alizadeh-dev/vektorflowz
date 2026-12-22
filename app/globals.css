@@ -352,7 +352,7 @@ h1, h2, h3, .font-display {
    (Farben aus solveOS frontend/src/app/globals.css `.dark`, Maße und Rundungen aus DESIGN.md) */
 .cmp-so {
   --so-bg: #171b22; --so-card: #1b2029; --so-sec: #232934; --so-muted: #20252e; --so-mfg: #a3a8af;
-  --so-border: #2b313c; --so-input: #3a414d; --so-fg: #f6f4ef; --so-ink: #14181f; --so-brand: #8fb2ff;
+  --so-border: #2b313c; --so-input: #3a414d; --so-fg: #f1f3f6; --so-brand: #8fb2ff; --so-ok: #9fd879;
   --so-warn: #f2b45a; --so-warn-soft: #3b2d13; --so-ok-soft: #20321a; --so-glass: rgba(29,34,43,.82); --so-edge: rgba(255,255,255,.12);
   position: absolute; inset: 14px; z-index: 600; display: flex; flex-direction: column; overflow: hidden;
   border-radius: 14px; border: 1px solid var(--so-edge); color: var(--so-fg);
@@ -383,7 +383,7 @@ h1, h2, h3, .font-display {
 
 .so-actions { position: absolute; right: 16px; top: 8px; z-index: 2; display: flex; gap: 8px; }
 .so-btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--so-border); background: var(--so-card); color: var(--so-fg); font-size: 13px; font-weight: 500; white-space: nowrap; }
-.so-btn.primary { background: var(--so-fg); border-color: var(--so-fg); color: var(--so-ink); }
+.so-btn.primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
 .so-btn.sm { height: 28px; padding: 0 10px; font-size: 12.5px; }
 
 .so-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 196px 1fr 268px; padding-top: 46px; }
@@ -405,7 +405,7 @@ h1, h2, h3, .font-display {
 .so-input-bar { display: flex; align-items: center; justify-content: flex-end; gap: 14px; color: var(--so-mfg); }
 .so-model { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
 .so-send { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 999px; background: var(--so-sec); color: var(--so-mfg); transition: background-color .2s ease, color .2s ease; }
-.so-send.ready { background: var(--so-fg); color: var(--so-ink); }
+.so-send.ready { background: var(--accent-fill); color: var(--on-accent); }
 .so-h { margin: 18px 0 4px; font-size: 14px; font-weight: 600; color: var(--so-mfg); }
 .so-h.warn { color: var(--so-warn); }
 .so-feed { margin: 0 -12px; }
@@ -414,7 +414,7 @@ h1, h2, h3, .font-display {
 .so-feed b { display: block; overflow: hidden; font-size: 14px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
 .so-feed small { display: block; overflow: hidden; font-size: 13px; color: var(--so-mfg); white-space: nowrap; text-overflow: ellipsis; }
 .so-feed-act { display: inline-flex; flex: none; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 500; color: var(--so-mfg); }
-.so-done { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 999px; background: var(--so-brand); color: #fff; box-shadow: 0 0 0 2px var(--so-bg); }
+.so-done { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 999px; background: var(--so-ok); color: var(--so-bg); box-shadow: 0 0 0 2px var(--so-bg); }
 
 .so-chat { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 0 28px 14px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .4s ease .15s, transform .5s var(--ease) .15s; }
 .so-chat.on { opacity: 1; transform: none; }
@@ -431,7 +431,6 @@ h1, h2, h3, .font-display {
 .so-ap-icon { flex: none; margin-top: 2px; color: var(--so-warn); }
 .so-ap-head b { display: block; font-size: 15px; }
 .so-ap-head small { display: block; font-size: 13.5px; line-height: 1.45; color: var(--so-mfg); }
-.so-ap-badge { flex: none; padding: 1px 6px; border-radius: 8px; border: 1px solid rgba(242,180,90,.4); color: var(--so-warn); font-size: 12px; font-weight: 500; }
 .so-ap-body { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
 .so-ap-action { display: flex; align-items: center; gap: 8px; color: var(--so-mfg); }
 .so-ap-action b { flex: 1; min-width: 0; overflow: hidden; color: var(--so-fg); font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
@@ -439,7 +438,7 @@ h1, h2, h3, .font-display {
 .so-approval dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--so-border); background: rgba(32,37,46,.45); font-size: 13.5px; }
 .so-approval dt { color: var(--so-mfg); }
 .so-ap-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--so-border); background: rgba(32,37,46,.3); }
-.so-stamp { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 3px 10px 3px 8px; border: 1.5px solid currentColor; border-radius: 6px; background: var(--so-ok-soft); color: #9fd879; font-size: 13px; font-weight: 700; transform: rotate(-2deg); transform-origin: left center; animation: soStamp .28s var(--ease) both; }
+.so-stamp { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 3px 10px 3px 8px; border: 1.5px solid currentColor; border-radius: 6px; background: var(--so-ok-soft); color: var(--so-ok); font-size: 13px; font-weight: 700; transform: rotate(-2deg); transform-origin: left center; animation: soStamp .28s var(--ease) both; }
 @keyframes soStamp { from { opacity: 0; transform: rotate(-2deg) scale(1.35); } to { opacity: 1; transform: rotate(-2deg) scale(1); } }
 .so-input.compact { flex-direction: row; align-items: center; gap: 10px; margin-top: 10px; padding: 8px 8px 8px 16px; }
 .so-input.compact .so-input-text { flex: 1; min-width: 0; min-height: 0; overflow: hidden; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
@@ -493,7 +492,7 @@ h1, h2, h3, .font-display {
 .so-node-head small { display: block; overflow: hidden; font-size: 12px; color: var(--so-mfg); white-space: nowrap; text-overflow: ellipsis; }
 .so-pill { display: inline-flex; flex: none; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--so-border); color: var(--so-mfg); font-size: 11px; font-weight: 500; white-space: nowrap; }
 .so-pill i { width: 6px; height: 6px; border-radius: 999px; background: #7d8490; }
-.so-pill.busy { border-color: rgba(168,224,95,.3); background: var(--so-ok-soft); color: var(--so-brand); }
+.so-pill.busy { border-color: rgba(143,178,255,.3); background: rgba(43,102,246,.16); color: var(--so-brand); }
 .so-pill.busy i { background: var(--so-brand); }
 .so-pill.warn { border-color: rgba(242,180,90,.3); background: var(--so-warn-soft); color: var(--so-warn); }
 .so-pill.warn i { background: var(--so-warn); }
@@ -545,7 +544,7 @@ h1, h2, h3, .font-display {
 .so-start span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .so-last { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
 .so-badge { padding: 0 7px; border-radius: 6px; background: var(--so-sec); color: var(--so-fg); font-size: 11px; font-style: normal; font-weight: 500; white-space: nowrap; }
-.so-badge.done { background: var(--so-ok-soft); color: var(--so-brand); }
+.so-badge.done { background: var(--so-ok-soft); color: var(--so-ok); }
 .so-badge.waiting { background: var(--so-warn-soft); color: var(--so-warn); }
 .so-table code { font: 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--so-mfg); }
 .so-table code.so-next, .so-table code.r { color: var(--so-fg); }
@@ -587,8 +586,8 @@ h1, h2, h3, .font-display {
 .so-alogo { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--so-border); background: var(--so-sec); }
 .so-acard b { display: block; font-size: 13.5px; }
 .so-acard small { display: block; overflow: hidden; font-size: 12px; color: var(--so-mfg); white-space: nowrap; text-overflow: ellipsis; }
-.so-on { display: inline-flex; flex: none; align-items: center; gap: 5px; font-size: 12px; font-style: normal; font-weight: 500; color: var(--so-brand); }
-.so-on i { width: 6px; height: 6px; border-radius: 999px; background: var(--so-brand); }
+.so-on { display: inline-flex; flex: none; align-items: center; gap: 5px; font-size: 12px; font-style: normal; font-weight: 500; color: var(--so-ok); }
+.so-on i { width: 6px; height: 6px; border-radius: 999px; background: var(--so-ok); }
 
 @media (max-width: 639px) {
   .cmp-so { inset: 10px; font-size: 13px; }
@@ -644,7 +643,7 @@ h1, h2, h3, .font-display {
   .so-ap-head { padding: 9px 11px; }
   .so-ap-head b { font-size: 13.5px; }
   .so-ap-head small { font-size: 12px; }
-  .so-ap-badge, .so-approval dl { display: none; }
+  .so-approval dl { display: none; }
   .so-ap-body { padding: 10px 11px; }
   .so-ap-action { font-size: 12.5px; }
   .so-ap-foot { padding: 8px 11px; }

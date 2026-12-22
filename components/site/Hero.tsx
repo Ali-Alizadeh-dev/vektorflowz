@@ -93,14 +93,14 @@ export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts
   const status = phase === "thinking" ? fmt(t.searching, { n: demo.tools.length }) : phase === "answering" ? t.statusAnswering : fmt(t.meta, { n: demo.sources.length });
 
   return (
-    <section id="top" className="pb-20 pt-[clamp(104px,15vh,150px)] md:pb-24">
+    <section id="top" className="pb-20 pt-[92px] md:pb-24 md:pt-[clamp(104px,15vh,150px)]">
       <div className="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:gap-14">
         <div>
-          <h1 className="text-[clamp(2.3rem,1.5rem+2.7vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.04em] [text-wrap:balance]">
-            {t.titleA} <span className="mt-2 block text-muted">{t.titleB}</span>
+          <h1 className="text-[clamp(2.1rem,1.5rem+2.7vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.04em] [text-wrap:balance]">
+            {t.titleA} <span className="mt-1 block text-muted md:mt-2">{t.titleB}</span>
           </h1>
-          <p className="mt-6 max-w-[470px] text-[17px] leading-[1.55] text-muted md:text-[18px]">{t.sub}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <p className="mt-5 max-w-[470px] text-[16px] leading-[1.55] md:mt-6 text-muted md:text-[18px]">{t.sub}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-8">
             <a href="#kontakt" className="btn btn-primary btn-lg">{t.cta}</a>
             <a href="#warteliste" className="btn btn-ghost btn-lg">{t.cta2}</a>
           </div>
