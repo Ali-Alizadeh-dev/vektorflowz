@@ -3,7 +3,7 @@
  *
  * Zahlen aus dem Programm (Repo solveOS: core/billing/plans.py, KOSTEN.md). Ändern sie sich, hier nachziehen.
  * Quellen, abgerufen am 22.12.2026:
- * - gesetze-im-internet.de: BGB §§ 14, 276, 305b, 307, 310, 314, 536a; ProdHaftG 2026 (§ 2: Software); PAngV § 1; UStG § 19
+ * - gesetze-im-internet.de: BGB §§ 14, 276, 305b, 307, 310, 314, 536a; ProdHaftG 2026 (§ 2: Software); PAngV § 1
  * - Data Act (EU) 2023/2854, Art. 23 bis 31 (Anbieterwechsel): bundesnetzagentur.de/1065728
  * - KI-Verordnung (EU) 2024/1689, Art. 50 (Hinweis auf KI)
  * - Anthropic on Bedrock Commercial Terms (A.1, D.3, D.4) und anthropic.com/legal/aup; AWS Agreement 6.4, aws.amazon.com/aup
@@ -108,9 +108,8 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         </table>
       </div>
       <p>
-        (1) Zu den Preisen kommt die gesetzliche Umsatzsteuer hinzu, soweit sie anfällt.
-        Fällt sie erst während der Laufzeit an, informieren wir vorher, sobald es absehbar
-        ist. Maßgeblich ist der Preis, der bei der Bestellung angezeigt wird.
+        (1) Alle Preise sind Nettopreise. Hinzu kommt die gesetzliche Umsatzsteuer.
+        Maßgeblich ist der Preis, der bei der Bestellung angezeigt wird.
       </p>
       <p>
         (2) Ein Wechsel in ein größeres Abo und weitere Personen gelten sofort, der

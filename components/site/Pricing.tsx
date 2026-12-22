@@ -9,7 +9,7 @@ import { SectionHead } from "./ui";
 /**
  * Preise für Solvomind (Vorgabe Ali, 18.12.2026; Aufbau pro Unternehmen mit
  * Personen nach dem Vorbild skilltreeos.ai/pricing).
- * Jährlich = 2 Monate geschenkt (10 × Monatspreis). Keine MwSt. (Kleinunternehmen, § 19 UStG).
+ * Jährlich = 2 Monate geschenkt (10 × Monatspreis). Alle Preise netto zzgl. MwSt.
  * Credits verfallen nicht, auch die aus dem Abo nicht (Ali, 19.12.2026).
  * Buchen geht noch nicht: Knöpfe führen zur Warteliste (#warteliste), „Individuell“ zum Termin (#kontakt).
  */
