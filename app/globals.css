@@ -83,6 +83,7 @@ h1, h2, h3, .font-display {
   font-weight: 500;
   color: var(--muted);
 }
+p { text-wrap: pretty; }
 .h2 {
   font-weight: 600;
   font-size: clamp(1.9rem, 1.2rem + 2.1vw, 3rem);
@@ -548,8 +549,8 @@ h1, h2, h3, .font-display {
 .so-badge.waiting { background: var(--so-warn-soft); color: var(--so-warn); }
 .so-table code { font: 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--so-mfg); }
 .so-table code.so-next, .so-table code.r { color: var(--so-fg); }
-.so-switch { position: relative; width: 34px; height: 20px; border-radius: 999px; background: #5f8f2e; }
-.so-switch::after { content: ""; position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 999px; background: var(--so-fg); }
+.so-switch { position: relative; width: 34px; height: 20px; border-radius: 999px; background: var(--so-brand); }
+.so-switch::after { content: ""; position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 999px; background: var(--so-bg); }
 
 /* Wissen: Baum und Ordner */
 .so-know { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 22px; align-items: start; }
