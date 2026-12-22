@@ -15,7 +15,7 @@ import { waitlistConsentLabel } from "@/lib/leads";
  * Ali sieht Zahl und Einträge im Dashboard unter /leads.
  */
 const INPUT =
-  "h-11 w-full rounded-[10px] border border-line-2 bg-bg px-3.5 text-[15px] text-fg transition-colors placeholder:text-muted-2 focus:border-accent";
+  "h-11 w-full rounded-[10px] border border-line-2 bg-field px-3.5 text-[15px] text-fg transition-colors placeholder:text-muted-2 focus:border-accent";
 
 export default function Waitlist({ t, locale }: { t: Dict["waitlist"]; locale: Locale }) {
   const id = useId();

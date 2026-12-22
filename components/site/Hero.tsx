@@ -161,7 +161,7 @@ export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts
             </div>
           </div>
 
-          <div className="mx-3 mb-3 flex h-[52px] items-center gap-3 rounded-[12px] border border-line-2 bg-bg pl-4 pr-1.5" aria-hidden>
+          <div className="mx-3 mb-3 flex h-[52px] items-center gap-3 rounded-[12px] border border-line-2 bg-field pl-4 pr-1.5" aria-hidden>
             <span className="min-w-0 flex-1 truncate text-[15px]">
               {typed ? <>{typed}<span className="caret" /></> : <span className="text-muted-2">{t.placeholder}</span>}
             </span>

@@ -18,7 +18,7 @@ export default function ConsentBanner({ t, locale }: { t: Dict["consent"]; local
       role="dialog"
       aria-modal="false"
       aria-labelledby="consent-title"
-      className="fixed inset-x-3 bottom-3 z-[60] mx-auto flex max-w-[1040px] flex-col gap-2.5 rounded-[16px] border border-line-2 bg-surface-2 p-3.5 motion-safe:animate-[tIn_.3s_var(--ease)_both] md:flex-row md:items-center md:gap-8 md:px-5 md:py-4"
+      className="fixed inset-x-3 bottom-3 z-[60] mx-auto flex max-w-[1040px] flex-col gap-2.5 rounded-[16px] border border-line-2 glass-float p-3.5 motion-safe:animate-[tIn_.3s_var(--ease)_both] md:flex-row md:items-center md:gap-8 md:px-5 md:py-4"
     >
       <b id="consent-title" className="sr-only">{t.title}</b>
       <p className="text-[0.8125rem] leading-snug md:leading-normal text-muted">
