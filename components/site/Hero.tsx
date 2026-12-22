@@ -12,7 +12,7 @@ type Phase = "asking" | "thinking" | "answering" | "done";
 
 /*
  * Links Überschrift und die zwei Wege (Termin, Warteliste), rechts eine einzige ruhige Demo.
- * Die Demo steht beim Laden schon fertig da und fragt erst nach ein paar Sekunden die nächste Abteilung.
+ * Die Demo steht beim Laden schon fertig da, fragt gleich darauf die nächste Abteilung und läuft dann durchgehend.
  * Klick auf eine Abteilung startet sofort, der Pause-Knopf hält alles an.
  */
 export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts"] }) {
@@ -40,7 +40,7 @@ export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts
         setTyped("");
         setPhase("done");
         setSrcShown(9);
-        await sleep(5000);
+        await sleep(2500);
       }
       for (;;) {
         const k = i % t.demos.length;
@@ -72,7 +72,7 @@ export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts
           setSrcShown(c);
         }
         setPhase("done");
-        await sleep(8000);
+        await sleep(4500);
         i++;
       }
     },
@@ -133,7 +133,7 @@ export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts
             )}
           </div>
 
-          <div className="flex min-h-[388px] flex-col gap-5 p-5 sm:min-h-[364px]">
+          <div className="flex min-h-[432px] flex-col gap-5 p-5 min-[390px]:min-h-[388px] sm:min-h-[364px]">
             {phase !== "asking" && (
               <p key={`q${run}`} className={`ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md bg-surface-3 px-4 py-2.5 text-[15px] leading-[1.45] ${run ? "t-in" : ""}`}>{demo.q}</p>
             )}

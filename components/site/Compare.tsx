@@ -165,124 +165,129 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
    * Ohne: die Maus öffnet ein Fenster nach dem anderen und tippt in jede KI dieselbe Erklärung.
    * Mit: Solvomind begrüßt, die Maus fragt die Zentrale, die Antwort kennt alle Abteilungen,
    * und eine Freigabe wird mit einem Klick erteilt.
-   * Automatisch im Wechsel; nach einem Klick auf den Schalter bleibt der gewählte Zustand stehen.
+   * Automatisch im Wechsel; nach einem Klick auf den Schalter wiederholt sich der gewählte Zustand.
    */
-  useLoop(
-    active && !reduced && scale > 0,
-    async (sleep) => {
-      if (on) {
-        setCur((c) => ({ ...c, show: false }));
-        setView("chat");
-        setHot("");
-        setFacts(false);
-        setPhase(0);
-        setAsk("");
-        setLines(0);
-        await sleep(800);
-        setStack([]);
-        setTyped({});
-        setTyping(null);
-        setCount(0);
-        await sleep(1900);
-        setCur({ x: dim.w * 0.5, y: dim.h * 1.02, show: false });
-        await sleep(60);
-        // Rundgang: Agenten, Jobs, Wissen, Apps, jeweils ein Klick im Dock
-        for (const v of TOUR) {
-          go(`so:${v}`);
-          await sleep(600);
-          click();
-          setHot("");
-          setView(v);
-          await sleep(850);
-          if (v === "knowledge") {
-            go("facts", 0.22, 0.5);
-            await sleep(600);
-            click();
-            setFacts(true);
-          } else {
-            go(`hot:${v}`, 0.62, 0.42);
-            await sleep(500);
-            setHot(v);
-          }
-          await sleep(1900);
-        }
-        go("so:chat");
-        await sleep(600);
-        click();
-        setHot("");
-        setView("chat");
-        await sleep(600);
-        go("ask", 0.28, 0.32);
-        await sleep(650);
-        click();
-        setPhase(1);
-        for (let c = 1; c <= s.question.length; c++) {
-          setAsk(s.question.slice(0, c));
-          await sleep(24 + Math.random() * 16);
-        }
-        await sleep(300);
-        go("send");
-        await sleep(560);
-        click();
-        setPhase(2);
-        await sleep(1300);
-        setPhase(3);
-        for (let k = 1; k <= ANSWER_LINES + 1; k++) {
-          setLines(k);
-          await sleep(420);
-        }
-        await sleep(900);
-        go("approve");
-        await sleep(700);
-        click();
-        setPhase(4);
-        await sleep(1300);
-        setCur((c) => ({ ...c, show: false }));
-        await sleep(2400);
-        if (auto) setOn(false);
-        return;
-      }
+  const play = async (sleep: (ms: number) => Promise<void>) => {
+    if (on) {
+      setCur((c) => ({ ...c, show: false }));
+      setView("chat");
+      setHot("");
+      setFacts(false);
+      setPhase(0);
+      setAsk("");
+      setLines(0);
+      await sleep(800);
       setStack([]);
       setTyped({});
       setTyping(null);
       setCount(0);
-      setCur({ x: dim.w * 0.5, y: dim.h * 0.62, show: false });
-      await sleep(auto ? 900 : 300);
-      setCur((c) => ({ ...c, show: true }));
-      let n = 0;
-      for (const step of SEQ) {
-        const id = (step.open ?? step.focus)!;
-        go(step.open ? `dock:${id}` : `bar:${id}`, 0.5, step.open ? 0.5 : 0.6);
-        await sleep(560);
+      await sleep(1900);
+      setCur({ x: dim.w * 0.5, y: dim.h * 1.02, show: false });
+      await sleep(60);
+      // Rundgang: Agenten, Jobs, Wissen, Apps, jeweils ein Klick im Dock
+      for (const v of TOUR) {
+        go(`so:${v}`);
+        await sleep(600);
         click();
-        await sleep(140);
-        setStack((st) => [...st.filter((x) => x !== id), id]);
-        if (step.focus) {
-          await sleep(700);
-          continue;
-        }
-        await sleep(440);
-        if (WIN[id].kind === "ai") {
-          go(`in:${id}`, 0.3, 0.5);
-          await sleep(520);
+        setHot("");
+        setView(v);
+        await sleep(850);
+        if (v === "knowledge") {
+          go("facts", 0.22, 0.5);
+          await sleep(600);
           click();
-          setTyping(id);
-          for (let c = 1; c <= t.context.length; c++) {
-            setTyped((m) => ({ ...m, [id]: t.context.slice(0, c) }));
-            await sleep(20 + Math.random() * 16);
-          }
-          setTyping(null);
-          setCount(++n);
-          await sleep(420);
+          setFacts(true);
         } else {
-          go(`body:${id}`, 0.55, 0.45);
-          await sleep(620);
-          click();
-          await sleep(300);
+          go(`hot:${v}`, 0.62, 0.42);
+          await sleep(500);
+          setHot(v);
         }
+        await sleep(1900);
       }
-      await sleep(1600);
-      if (auto) setOn(true);
+      go("so:chat");
+      await sleep(600);
+      click();
+      setHot("");
+      setView("chat");
+      await sleep(600);
+      go("ask", 0.28, 0.32);
+      await sleep(650);
+      click();
+      setPhase(1);
+      for (let c = 1; c <= s.question.length; c++) {
+        setAsk(s.question.slice(0, c));
+        await sleep(24 + Math.random() * 16);
+      }
+      await sleep(300);
+      go("send");
+      await sleep(560);
+      click();
+      setPhase(2);
+      await sleep(1300);
+      setPhase(3);
+      for (let k = 1; k <= ANSWER_LINES + 1; k++) {
+        setLines(k);
+        await sleep(420);
+      }
+      await sleep(900);
+      go("approve");
+      await sleep(700);
+      click();
+      setPhase(4);
+      await sleep(1300);
+      setCur((c) => ({ ...c, show: false }));
+      await sleep(2400);
+      return;
+    }
+    setStack([]);
+    setTyped({});
+    setTyping(null);
+    setCount(0);
+    setCur({ x: dim.w * 0.5, y: dim.h * 0.62, show: false });
+    await sleep(auto ? 900 : 300);
+    setCur((c) => ({ ...c, show: true }));
+    let n = 0;
+    for (const step of SEQ) {
+      const id = (step.open ?? step.focus)!;
+      go(step.open ? `dock:${id}` : `bar:${id}`, 0.5, step.open ? 0.5 : 0.6);
+      await sleep(560);
+      click();
+      await sleep(140);
+      setStack((st) => [...st.filter((x) => x !== id), id]);
+      if (step.focus) {
+        await sleep(700);
+        continue;
+      }
+      await sleep(440);
+      if (WIN[id].kind === "ai") {
+        go(`in:${id}`, 0.3, 0.5);
+        await sleep(520);
+        click();
+        setTyping(id);
+        for (let c = 1; c <= t.context.length; c++) {
+          setTyped((m) => ({ ...m, [id]: t.context.slice(0, c) }));
+          await sleep(20 + Math.random() * 16);
+        }
+        setTyping(null);
+        setCount(++n);
+        await sleep(420);
+      } else {
+        go(`body:${id}`, 0.55, 0.45);
+        await sleep(620);
+        click();
+        await sleep(300);
+      }
+    }
+    await sleep(1600);
+  };
+  useLoop(
+    active && !reduced && scale > 0,
+    async (sleep) => {
+      for (;;) {
+        await play(sleep);
+        if (auto) return setOn(!on);
+        await sleep(1200);
+      }
     },
     [on, auto, mobile],
   );
@@ -834,7 +839,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
           </div>
         </div>
 
-        <p className="mt-4 flex min-h-[56px] flex-wrap items-baseline gap-x-3 gap-y-1 text-[16px] leading-[1.5] text-muted" aria-hidden>
+        <p className="mt-4 flex min-h-[100px] flex-wrap items-baseline gap-x-3 gap-y-1 text-[16px] leading-[1.5] text-muted min-[420px]:min-h-[80px] lg:min-h-[56px]" aria-hidden>
           <b key={`b-${capKey}`} className="t-in font-semibold text-fg">
             {cap[0]}
           </b>

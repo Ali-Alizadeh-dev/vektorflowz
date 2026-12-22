@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Check, Plus } from "lucide-react";
 import { DEPARTMENTS, deptIndex, type DeptId } from "@/lib/departments";
 import { fmt, type Dict } from "@/lib/i18n";
@@ -10,29 +10,29 @@ import { AgentOrb, SectionHead, ToolLogo } from "./ui";
 
 const CONNECT = ["gmail", "notion", "stripe", "monday"];
 
-/** `turn`: Diese Demo ist dran. `next`: fertig, die nächste darf laufen. So bewegt sich immer nur eine. */
-type V = { t: Dict["how"]; names: string[]; turn: boolean; next: () => void };
+type V = { t: Dict["how"]; names: string[] };
 
 /* 1 · Ein Mauszeiger klickt nacheinander auf „Verbinden“. */
-function ConnectVisual({ t, turn, next }: V) {
+function ConnectVisual({ t }: V) {
   const [ref, active] = useActive<HTMLDivElement>();
   const reduced = useReducedMotion();
   const [done, setDone] = useState(0);
   const [cur, setCur] = useState(-1);
 
-  useLoop(active && turn && !reduced, async (sleep) => {
-    setDone(0);
-    setCur(-1);
-    await sleep(700);
-    for (let k = 0; k < CONNECT.length; k++) {
-      setCur(k);
+  useLoop(active && !reduced, async (sleep) => {
+    for (;;) {
+      setDone(0);
+      setCur(-1);
       await sleep(700);
-      setDone(k + 1);
-      await sleep(500);
+      for (let k = 0; k < CONNECT.length; k++) {
+        setCur(k);
+        await sleep(700);
+        setDone(k + 1);
+        await sleep(500);
+      }
+      setCur(-1);
+      await sleep(2000);
     }
-    setCur(-1);
-    await sleep(900);
-    next();
   });
 
   const shown = reduced ? 4 : done;
@@ -69,20 +69,21 @@ function ConnectVisual({ t, turn, next }: V) {
 }
 
 /* 2 · Die acht Agenten bekommen nacheinander ihre Abteilung. */
-function SetupVisual({ t, names, turn, next }: V) {
+function SetupVisual({ t, names }: V) {
   const [ref, active] = useActive<HTMLDivElement>();
   const reduced = useReducedMotion();
   const [n, setN] = useState(0);
 
-  useLoop(active && turn && !reduced, async (sleep) => {
-    setN(0);
-    await sleep(500);
-    for (let k = 1; k <= 8; k++) {
-      setN(k);
-      await sleep(420);
+  useLoop(active && !reduced, async (sleep) => {
+    for (;;) {
+      setN(0);
+      await sleep(500);
+      for (let k = 1; k <= 8; k++) {
+        setN(k);
+        await sleep(420);
+      }
+      await sleep(2000);
     }
-    await sleep(900);
-    next();
   });
 
   const shown = reduced ? 8 : n;
@@ -104,22 +105,23 @@ function SetupVisual({ t, names, turn, next }: V) {
 }
 
 /* 3 · Agenten-Zeilen wechseln von „Wartet“ über „Läuft“ zu „Fertig“. */
-function WorkVisual({ t, turn, next }: V) {
+function WorkVisual({ t }: V) {
   const [ref, active] = useActive<HTMLDivElement>();
   const reduced = useReducedMotion();
   const [st, setSt] = useState<number[]>([0, 0, 0]);
 
-  useLoop(active && turn && !reduced, async (sleep) => {
-    setSt([0, 0, 0]);
-    await sleep(600);
-    for (let k = 0; k < 3; k++) {
-      setSt((s) => s.map((v, j) => (j === k ? 1 : v)));
-      await sleep(1500);
-      setSt((s) => s.map((v, j) => (j === k ? 2 : v)));
-      await sleep(350);
+  useLoop(active && !reduced, async (sleep) => {
+    for (;;) {
+      setSt([0, 0, 0]);
+      await sleep(600);
+      for (let k = 0; k < 3; k++) {
+        setSt((s) => s.map((v, j) => (j === k ? 1 : v)));
+        await sleep(1500);
+        setSt((s) => s.map((v, j) => (j === k ? 2 : v)));
+        await sleep(350);
+      }
+      await sleep(2500);
     }
-    await sleep(7000);
-    next();
   });
 
   return (
@@ -152,17 +154,6 @@ function WorkVisual({ t, turn, next }: V) {
 const VISUALS = [ConnectVisual, SetupVisual, WorkVisual];
 
 export default function HowItWorks({ t, names }: { t: Dict["how"]; names: string[] }) {
-  const [turn, setTurn] = useState(0);
-  // Untereinander (Handy) läuft die Demo, die gerade in der Mitte steht, sonst eine nach der anderen
-  const [stacked, setStacked] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const on = () => setStacked(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-
   return (
     <section id="ablauf" className="sec sec-paper">
       <div className="wrap">
@@ -173,7 +164,7 @@ export default function HowItWorks({ t, names }: { t: Dict["how"]; names: string
             return (
               <li key={k}>
                 <div className="panel">
-                  <Visual t={t} names={names} turn={stacked || turn === k} next={() => setTurn((k + 1) % 3)} />
+                  <Visual t={t} names={names} />
                 </div>
                 <h3 className="mt-6 text-[19px] font-semibold tracking-[-0.02em]"><span className="text-muted-2">{k + 1}.</span> {s.title}</h3>
                 <p className="mt-2 text-[15.5px] leading-[1.6] text-muted">{s.text}</p>

@@ -3,10 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Nutzer möchte weniger Bewegung? (Betriebssystem-Einstellung) */
-export function prefersReducedMotion() {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 export function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -20,27 +16,20 @@ export function useReducedMotion() {
 }
 
 /**
- * true, solange das Element im mittleren Streifen des Bildschirms steht UND der Tab aktiv ist.
- * So bewegt sich beim Scrollen immer nur die Demo, auf die man gerade schaut (Ali, 22.12.2026: nicht überreizen).
+ * true, solange das Element sichtbar oder gleich zu sehen ist. Alle Demos laufen durchgehend (Ali, 22.12.2026):
+ * Sie starten schon vor dem Hineinscrollen, man sieht nie eine stehen oder neu beginnen. Weit weg ruhen sie (Akku).
  */
-export function useActive<T extends Element>(rootMargin = "-32% 0px -32% 0px") {
+export function useActive<T extends Element>(rootMargin = "75% 0px 75% 0px") {
   const ref = useRef<T>(null);
   const [visible, setVisible] = useState(false);
-  const [pageVisible, setPageVisible] = useState(true);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin });
     io.observe(el);
-    const onVis = () => setPageVisible(!document.hidden);
-    onVis();
-    document.addEventListener("visibilitychange", onVis);
-    return () => {
-      io.disconnect();
-      document.removeEventListener("visibilitychange", onVis);
-    };
+    return () => io.disconnect();
   }, [rootMargin]);
-  return [ref, visible && pageVisible] as const;
+  return [ref, visible] as const;
 }
 
 export class Cancelled extends Error {}
@@ -77,12 +66,11 @@ export function useLoop(active: boolean, run: (sleep: (ms: number) => Promise<vo
   }, [active, ...deps]);
 }
 
-/** Zahl, die von 0 auf `to` hochzählt, sobald `run` true wird. */
-export function useCountUp(to: number, run: boolean, ms = 1400) {
+/** Zahl, die bei jedem neuen `run` von 0 auf `to` hochzählt. */
+export function useCountUp(to: number, run: number, ms = 1400) {
   const [v, setV] = useState(0);
   useEffect(() => {
     if (!run) return;
-    if (prefersReducedMotion()) return setV(to);
     let raf = 0;
     const t0 = performance.now();
     const tick = (t: number) => {

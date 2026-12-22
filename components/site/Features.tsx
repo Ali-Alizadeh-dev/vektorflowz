@@ -26,11 +26,11 @@ function AnswersCard({ t }: { t: F["answers"] }) {
         setStep(s);
         await sleep(s === 5 ? 1800 : s === 1 ? 900 : 750);
       }
-      await sleep(5200);
+      await sleep(3200);
     }
   });
   return (
-    <div ref={ref} className="flex min-h-[430px] flex-col">
+    <div ref={ref} className="flex min-h-[545px] flex-col min-[390px]:min-h-[500px] sm:min-h-[434px]">
       <div className="flex-1 space-y-3 overflow-hidden">
         {step >= 1 && <div className="t-in ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-surface-3 px-4 py-2.5 text-[0.88rem]">{t.q}</div>}
         {step >= 2 && (
@@ -148,10 +148,19 @@ function ModelsCard({ t }: { t: F["models"] }) {
   );
 }
 
-/* Kostenkontrolle: Betrag zählt hoch, Balken wachsen */
+/* Kostenkontrolle: Betrag zählt hoch, Balken wachsen, immer wieder */
 function SpendCard({ t, depts, locale }: { t: F["spend"]; depts: Depts; locale: string }) {
   const [ref, active] = useActive<HTMLDivElement>();
-  const total = useCountUp(19_850, active);
+  const reduced = useReducedMotion();
+  const [run, setRun] = useState(0);
+  useLoop(active && !reduced, async (sleep) => {
+    for (;;) {
+      setRun((r) => r + 1);
+      await sleep(5000);
+    }
+  });
+  const counted = useCountUp(19_850, run);
+  const total = reduced ? 19_850 : counted;
   const rows: [keyof Depts, number][] = [["sales", 6_400], ["marketing", 4_250], ["finance", 2_850], ["service", 2_300], ["operations", 1_550]];
   const nf = new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-GB");
   const [paused, setPaused] = useState(true);
@@ -162,7 +171,7 @@ function SpendCard({ t, depts, locale }: { t: F["spend"]; depts: Depts; locale: 
         <span className="text-[0.85rem] text-muted">{t.of}</span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-3">
-        <span className="bar-grow block h-full rounded-full bg-accent-fill" style={{ width: "66%" }} />
+        <span key={run} className="bar-grow block h-full rounded-full bg-accent-fill" style={{ width: "66%" }} />
       </div>
       <ul className="mt-5 space-y-2.5">
         {rows.map(([id, v], k) => {
@@ -173,7 +182,7 @@ function SpendCard({ t, depts, locale }: { t: F["spend"]; depts: Depts; locale: 
               <span>
                 <span className="block">{depts[id].name}</span>
                 <span className="mt-1 block h-1 overflow-hidden rounded-full bg-surface-3">
-                  <span className="bar-grow block h-full rounded-full" style={{ width: `${(v / 6_400) * 100}%`, background: "var(--accent)", ["--d" as string]: `${0.15 + k * 0.08}s` }} />
+                  <span key={run} className="bar-grow block h-full rounded-full" style={{ width: `${(v / 6_400) * 100}%`, background: "var(--accent)", ["--d" as string]: `${0.15 + k * 0.08}s` }} />
                 </span>
               </span>
               <span className="tabular-nums text-muted">{nf.format(v)}</span>
@@ -204,7 +213,7 @@ function SkillsCard({ t }: { t: F["skills"] }) {
         setN(k);
         await sleep(900);
       }
-      await sleep(3600);
+      await sleep(2200);
     }
   });
   return (
@@ -236,7 +245,7 @@ function BriefingCard({ t }: { t: F["briefing"] }) {
         setN(k);
         await sleep(620);
       }
-      await sleep(4200);
+      await sleep(2600);
     }
   });
   const icons = [ShieldCheck, CircleCheck, Mail, FileText];
@@ -281,7 +290,7 @@ function PrivateCard({ t }: { t: F["private"] }) {
         setN(k + 1);
         await sleep(500);
       }
-      await sleep(3400);
+      await sleep(2200);
     }
   });
   return (

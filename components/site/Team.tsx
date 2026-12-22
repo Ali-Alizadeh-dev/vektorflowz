@@ -86,13 +86,13 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
               </span>
               <span className="inline-flex flex-none items-center gap-2 text-[0.85rem] text-muted">
                 {working && <span className="spinner" />}
-                {working ? t.working : t.done}
+                <span className={working ? "hidden min-[390px]:inline" : ""}>{working ? t.working : t.done}</span>
               </span>
             </header>
 
             <div className="grid md:grid-cols-[1fr_290px]">
-              {/* Chat */}
-              <div className="flex min-h-[470px] flex-col p-5">
+              {/* Chat; Höhe reicht für die längste Antwort, damit die Seite beim Laufen nicht hüpft */}
+              <div className="flex min-h-[590px] flex-col p-5 sm:min-h-[544px] lg:min-h-[470px]">
                 <div className="flex-1 space-y-4">
                   {ph >= 1 && (
                     <div className="t-in flex items-end justify-end gap-2">
@@ -146,7 +146,7 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
               </div>
 
               {/* Seitenleiste */}
-              <aside className="space-y-6 border-t border-line p-5 md:border-l md:border-t-0">
+              <aside className="min-h-[386px] space-y-6 border-t border-line p-5 md:min-h-0 md:border-l md:border-t-0">
                 <div>
                   <span className="eyebrow">{t.startWith}</span>
                   <ul className="-mx-3 mt-2 space-y-0.5">
