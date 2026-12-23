@@ -1,5 +1,5 @@
 /**
- * Quellen, abgerufen am 22.12.2026: DSGVO Art. 13, 28, 45, 46; TDDDG § 25; EU-US Data Privacy Framework: Vercel (vercel.com/legal/dpa),
+ * Quellen, abgerufen am 22.12.2026: DSGVO Art. 13, 28, 45, 46; TDDDG § 25; EU-US Data Privacy Framework: AWS (Hosting seit 23.12.2026, siehe Ziffer 3),
  * Cal.com (cal.com/privacy), Stripe (stripe.com/de/legal/dpa); Aufbewahrung: § 147 AO, § 14b UStG, § 257 HGB.
  * Angaben zur Software (Ziffer 10): aus dem Programm (Repo solveOS). Ändert sich dort etwas, hier nachziehen.
  * Die Microsoft-Anmeldung ist noch aus. Vor dem Einschalten in Ziffer 10 ergänzen.
@@ -43,24 +43,33 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
       </p>
 
       <h2>3. Hosting</h2>
+      {/* Quellen (23.12.2026): aws.amazon.com/agreement (Vertragspartner EU: Amazon Web Services EMEA SARL),
+          AWS DPA als Teil der Service Terms mit Standardvertragsklauseln, aws.amazon.com/compliance/eu-us-data-privacy-framework,
+          docs.aws.amazon.com/amplify/hosting/userguide/welcome.html (Auslieferung über das weltweite CDN von AWS). */}
       <p>
-        Diese Website wird bei <strong>Vercel Inc.</strong> (440 N Barranca
-        Ave #4133, Covina, CA 91723, USA) gehostet. Beim Aufruf der Seite
-        werden technisch notwendige Daten (z. B. IP-Adresse, Datum/Uhrzeit,
-        aufgerufene Seite, Browser-Typ) durch den Hoster verarbeitet. Vercel ist nach dem EU-US Data Privacy Framework zertifiziert, für das
-        ein Angemessenheitsbeschluss der EU-Kommission besteht (Art. 45 DSGVO).
-        Ergänzend gelten die EU-Standard­vertrags­klauseln (Art. 46 DSGVO). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
-        Interesse an einer sicheren und zuverlässigen Bereitstellung der
-        Website).
+        Diese Website wird bei <strong>Amazon Web Services</strong> gehostet
+        (AWS Amplify). Vertragspartner ist die Amazon Web Services EMEA SARL,
+        38 Avenue John F. Kennedy, L-1855 Luxemburg. Die Server stehen in der
+        Region Stockholm (Schweden). Damit die Seite schnell lädt, wird sie
+        über das weltweite Auslieferungsnetz (CDN) von AWS ausgeliefert, in
+        der Regel über einen Standort in der Nähe der Besucher. Beim Aufruf der Seite werden
+        technisch notwendige Daten (z. B. IP-Adresse, Datum/Uhrzeit,
+        aufgerufene Seite, Browser-Typ) durch AWS verarbeitet. Mit AWS besteht
+        ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Falls Daten
+        in die USA gelangen: AWS ist nach dem EU-US Data Privacy Framework
+        zertifiziert (Angemessenheitsbeschluss, Art. 45 DSGVO), ergänzend
+        gelten die EU-Standard­vertrags­klauseln (Art. 46 DSGVO).
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse
+        an einer sicheren und zuverlässigen Bereitstellung der Website).
       </p>
       <p>
         Weitere Informationen:{" "}
         <a
-          href="https://vercel.com/legal/privacy-policy"
+          href="https://aws.amazon.com/de/privacy/"
           target="_blank"
           rel="noopener noreferrer"
         >
-          vercel.com/legal/privacy-policy
+          aws.amazon.com/de/privacy
         </a>
         .
       </p>

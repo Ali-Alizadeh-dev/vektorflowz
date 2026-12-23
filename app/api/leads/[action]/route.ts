@@ -10,7 +10,7 @@ import { CONSENT_TEXT, WAITLIST, WAITLIST_CONSENT } from "@/lib/leads";
  * Außerdem laufen die Links aus der Bestätigungsmail (/api/leads/bestaetigen,
  * /api/leads/abmelden) hier durch, damit Leads nur solvomind.de sehen.
  *
- * Umgebungsvariablen (Vercel → Settings → Environment Variables):
+ * Umgebungsvariablen (AWS Amplify, App solvomind-website → Hosting → Umgebungsvariablen; beim Build in .env.production geschrieben):
  *   LEADS_API_URL     https://leads.82-165-24-131.sslip.io
  *   LEADS_API_SECRET  gleicher Wert wie in leads-service/.env
  */

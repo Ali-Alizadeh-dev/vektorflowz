@@ -30,6 +30,8 @@ export default async function ImpressumPage({ params }: { params: Promise<{ loca
 
       <h2>Kontakt</h2>
       <p>
+        Telefon: <a href="tel:+494033464611">+49 40 33464611</a>
+        <br />
         E-Mail: ali.alizadeh@solvomind.de
       </p>
 
