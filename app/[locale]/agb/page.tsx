@@ -108,7 +108,8 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         </table>
       </div>
       <p>
-        (1) Alle Preise sind Nettopreise. Hinzu kommt die gesetzliche Umsatzsteuer.
+        (1) Wir sind Kleinunternehmer nach § 19 UStG und berechnen keine Umsatzsteuer.
+        Entfällt diese Befreiung, kommt die gesetzliche Umsatzsteuer zum Preis hinzu.
         Maßgeblich ist der Preis, der bei der Bestellung angezeigt wird.
       </p>
       <p>
