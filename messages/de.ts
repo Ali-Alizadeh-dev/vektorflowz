@@ -407,7 +407,7 @@ export const de = {
   },
 
   // Preise (Ali, 18.12.2026). Buchen geht noch nicht: Knöpfe führen zur Warteliste.
-  // Preise netto zzgl. MwSt. (Ali, 22.12.2026), gleich in den AGB (Ziffer 5).
+  // Preise netto zzgl. MwSt., Gesamtpreis steht dabei, auch für Privatleute (Ali, 28.12.2026; § 3 PAngV).
   // KI-Guthaben in Credits, 1.000 Credits = 1 € netto, kein Verfall (Ali, 19.12.2026).
   pricing: {
     title: "Ein Abo für Ihr ganzes Unternehmen.",
@@ -418,8 +418,8 @@ export const de = {
     yearlyHint: "Jährlich zahlen: 2 Monate geschenkt",
     perMonth: "pro Monat",
     perYear: "pro Jahr",
-    vat: "Netto, zzgl. MwSt. Nur für Unternehmen.",
-    yearlyNote: "Statt {full}. Netto, zzgl. MwSt. Nur für Unternehmen.",
+    vat: "Zzgl. MwSt., mit 19 % MwSt. {gross}.",
+    yearlyNote: "Statt {full}. Zzgl. MwSt., mit 19 % MwSt. {gross}.",
     recommended: "Empfohlen",
     cta: "Auf die Warteliste",
     credits: "{n} Credits",

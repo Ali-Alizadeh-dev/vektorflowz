@@ -17,7 +17,7 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
   const { locale } = await params;
   return (
     <LegalLayout title="Allgemeine Geschäfts&shy;bedingungen" locale={locale as Locale}>
-      <p className="text-sm text-muted">Stand: 22.12.2026</p>
+      <p className="text-sm text-muted">Stand: 28.12.2026</p>
 
       <h2>1. Geltung und Vertragspartner</h2>
       <p>
@@ -95,8 +95,8 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
             <tr><th></th><th>Starter</th><th>Team</th></tr>
           </thead>
           <tbody>
-            <tr><th>Preis im Monat</th><td>80 €</td><td>140 €</td></tr>
-            <tr><th>Preis im Jahr</th><td>800 €</td><td>1.400 €</td></tr>
+            <tr><th>Preis im Monat</th><td>99 €</td><td>179 €</td></tr>
+            <tr><th>Preis im Jahr</th><td>990 €</td><td>1.790 €</td></tr>
             <tr><th>Personen inklusive</th><td>1</td><td>5</td></tr>
             <tr><th>Personen höchstens</th><td>4</td><td>10</td></tr>
             <tr><th>Weitere Person im Monat</th><td>12 €</td><td>10 €</td></tr>
