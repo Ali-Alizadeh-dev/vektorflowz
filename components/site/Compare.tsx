@@ -13,7 +13,7 @@ import { DEPARTMENTS, type DeptId } from "@/lib/departments";
 import { fmt, type Dict } from "@/lib/i18n";
 import { useActive, useLoop, useReducedMotion } from "@/lib/motion";
 import { COMPANY } from "@/lib/site";
-import PixelAvatar from "./PixelAvatar";
+import AgentFigure, { arbeitVon, type Tut } from "./AgentFigure";
 import { SectionHead, ToolLogo } from "./ui";
 
 /*
@@ -73,8 +73,6 @@ type View = (typeof VIEWS)[number];
 const TOUR = ["agents", "jobs", "knowledge", "apps"] as const;
 // Beispiel-Firma mit allen acht Abteilungen (Alis Wunsch: möglichst viele Agenten zeigen, damit die Last sichtbar wird)
 const TEAM: DeptId[] = DEPARTMENTS.map((d) => d.id);
-const ZENTRALE = 8;
-const idx = (id: string) => DEPARTMENTS.findIndex((d) => d.id === id);
 const ANSWER_LINES = 4; // Einleitung, zwei Punkte, Schluss; danach die Freigabe-Karte
 
 export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: Dict["depts"]; how: Dict["how"] }) {
@@ -304,6 +302,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
   const work = (dept: string) => how.workRows.find((r) => r.dept === dept)!;
   const waiting = phase < 4;
   const busy = (id: string) => id === "marketing" || id === "operations" || id === "insights";
+  const tutOf = (id: DeptId): Tut => (id === "finance" && waiting ? "melden" : busy(id) ? arbeitVon(id) : "ruhe");
   const jobOf = (id: string) => s.jobs.find((j) => j.dept === id)!;
   const lastOf = (id: string) => s.jobs.filter((j) => j.dept === id).map((j) => j.last).sort().at(-1);
   const stat = s.status as Record<string, string>;
@@ -456,7 +455,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                     <ul>
                       {TEAM.map((id) => (
                         <li key={id}>
-                          <PixelAvatar i={idx(id)} size={26} glow={false} state={busy(id) ? "working" : "idle"} />
+                          <AgentFigure dept={id} size={32} tut={tutOf(id)} />
                           <span className="truncate">{depts[id].name}</span>
                           {id === "finance" && waiting && <b className="so-wait">1</b>}
                         </li>
@@ -467,7 +466,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                   <div className="so-center">
                     {/* Startseite: Begrüßung, Eingabe, was wartet und was erledigt ist */}
                     <div className={`so-home ${chat ? "gone" : ""}`}>
-                      <PixelAvatar i={ZENTRALE} size={mobile ? 36 : 44} glow={false} />
+                      <AgentFigure dept="head" size={mobile ? 48 : 52} className="-my-1" tut={on && view === "chat" && phase === 0 ? "gruss" : "ruhe"} />
                       <p className="so-hello">{s.hello}</p>
                       <p className="so-lines">{s.lines}</p>
                       <div ref={reg("ask")} className={`so-input ${phase === 1 ? "focus" : ""}`}>
@@ -483,12 +482,12 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                       </div>
                       <p className="so-h warn">{s.waitingHead}</p>
                       <ul className="so-feed waiting">
-                        <FeedRow i={idx("finance")} title={work("finance").job} meta={`${depts.finance.agent} · ${s.schedule} · ${s.waitDetail} · 07:00`} action={s.check} />
+                        <FeedRow dept="finance" title={work("finance").job} meta={`${depts.finance.agent} · ${s.schedule} · ${s.waitDetail} · 07:00`} action={s.check} />
                       </ul>
                       <p className="so-h">{s.recentHead}</p>
                       <ul className="so-feed">
-                        <FeedRow i={idx("sales")} title={work("sales").job} meta={`${depts.sales.agent} · ${s.schedule} · 06:30`} action={s.view} done />
-                        <FeedRow i={idx("service")} title={work("service").job} meta={`${depts.service.agent} · ${s.trigger} · 06:10`} action={s.view} done />
+                        <FeedRow dept="sales" title={work("sales").job} meta={`${depts.sales.agent} · ${s.schedule} · 06:30`} action={s.view} done />
+                        <FeedRow dept="service" title={work("service").job} meta={`${depts.service.agent} · ${s.trigger} · 06:10`} action={s.view} done />
                       </ul>
                     </div>
 
@@ -499,7 +498,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                         <p className="so-bubble">{s.question}</p>
                         {phase === 2 && (
                           <p className="so-working">
-                            <PixelAvatar i={ZENTRALE} size={22} glow={false} state="working" />
+                            <AgentFigure dept="head" size={44} tut="denken" />
                             <span className="shimmer">{s.working}</span>
                           </p>
                         )}
@@ -600,7 +599,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                       <div className="so-z" style={{ left: G.zx, top: G.zy, width: G.zw, height: G.zh }}>
                         <i className="so-port bottom" />
                         <div className="so-node-head">
-                          <PixelAvatar i={ZENTRALE} size={mobile ? 28 : 36} glow={false} />
+                          <AgentFigure dept="head" size={mobile ? 34 : 44} className="-my-1" />
                           <span className="min-w-0 flex-1">
                             <b>{s.headAgent}</b>
                             <small>{s.leads} · {s.company}</small>
@@ -640,7 +639,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                             {at.row === 0 && <i className={`so-port top ${tone === "busy" ? "on" : ""}`} />}
                             {/* schmale Karte: acht Abteilungen nebeneinander */}
                             <div className="so-node-id">
-                              <PixelAvatar i={idx(id)} size={mobile ? 24 : 30} glow={false} state={tone === "busy" ? "working" : "idle"} />
+                              <AgentFigure dept={id} size={mobile ? 30 : 40} tut={tutOf(id)} className="-mt-1 -mb-0.5" />
                               <b>{depts[id].name}</b>
                               <small>{depts[id].agent}</small>
                               <Pill tone={tone} label={tone === "warn" ? s.waits : tone === "busy" ? s.busy : s.ready} />
@@ -701,7 +700,7 @@ export default function Compare({ t, depts, how }: { t: Dict["compare"]; depts: 
                         >
                           <ChevronRight size={14} className="so-mfg" />
                           <span className="so-job">
-                            <PixelAvatar i={idx(j.dept)} size={22} glow={false} state={j.status === "running" ? "working" : "idle"} />
+                            <AgentFigure dept={j.dept as DeptId} size={32} tut={j.status === "running" ? arbeitVon(j.dept as DeptId) : j.status === "waiting" ? "melden" : "ruhe"} />
                             <span className="min-w-0">
                               <b>{j.title}</b>
                               <small>{depts[j.dept as DeptId].agent} · {depts[j.dept as DeptId].name}</small>
@@ -861,11 +860,11 @@ function Pill({ tone, label }: { tone: "idle" | "busy" | "warn"; label: string }
 }
 
 /* Zeile in „Wartet auf dich“ / „Zuletzt erledigt“ wie in activity-feed.tsx */
-function FeedRow({ i, title, meta, action, done = false }: { i: number; title: string; meta: string; action: string; done?: boolean }) {
+function FeedRow({ dept, title, meta, action, done = false }: { dept: DeptId; title: string; meta: string; action: string; done?: boolean }) {
   return (
     <li>
       <span className="relative flex-none">
-        <PixelAvatar i={i} size={28} glow={false} />
+        <AgentFigure dept={dept} size={36} tut={done ? "ruhe" : "melden"} />
         {done && <span className="so-done"><Check size={9} strokeWidth={3.4} /></span>}
       </span>
       <span className="min-w-0 flex-1">

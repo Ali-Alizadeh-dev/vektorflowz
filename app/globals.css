@@ -243,16 +243,103 @@ p { text-wrap: pretty; }
 .scroll-x { scrollbar-width: none; }
 .scroll-x::-webkit-scrollbar { display: none; }
 
-/* Pixel-Avatare: schweben über ihrem Schatten und blinzeln, beim Arbeiten schneller (gleich wie in Solvomind) */
-@keyframes pxFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.45px); } }
-@keyframes pxFloatFast { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.6px); } }
-@keyframes pxShadow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.82); opacity: .6; } }
-@keyframes pxBlink { 0%, 93%, 98%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.12); } }
-.px-av .px-body { animation: pxFloat 3s ease-in-out var(--px-d, 0s) infinite; }
-.px-av .px-shadow { animation: pxShadow 3s ease-in-out var(--px-d, 0s) infinite; transform-box: fill-box; transform-origin: center; }
-.px-av .px-eyes { animation: pxBlink 4.2s ease-in-out var(--px-d, 0s) infinite; transform-box: fill-box; transform-origin: center; }
-.px-working .px-body { animation: pxFloatFast .9s ease-in-out infinite; }
-.px-working .px-shadow { animation-duration: .9s; animation-delay: 0s; }
+/* Avatare der Agenten (components/site/AgentFigure.tsx), Bewegungen wie in Solvomind (solveOS agent-figure/figur.css):
+   Die Kugel atmet und schwebt leicht über dem Schatten. --fig-d, --fig-t: eigener Takt. --fig-x, --fig-y: Richtung zur Maus. */
+.fig-koerper, .fig-augen, .fig-punkt, .fig-schatten, .fig-schweb, .fig-neigt, .fig-auftritt { transform-box: fill-box; }
+.fig-koerper { transform-origin: 50% 100%; animation: fig-atmen 3.6s ease-in-out var(--fig-d, 0s) infinite; }
+.fig-koerper-gruss { transform-origin: 50% 60%; animation: fig-nicken 1.1s ease-in-out; }
+.fig-koerper-melden { animation: fig-melden 3.2s ease-in-out infinite; }
+.fig-augen { transform-origin: 50% 50%; animation: fig-blinzeln 4.2s ease-in-out var(--fig-d, 0s) infinite; }
+.fig-koerper-gruss .fig-augen { animation: fig-blinzeln-gruss 1.1s ease-in-out; }
+@keyframes fig-atmen { 50% { transform: scale(1.012, 0.984); } }
+@keyframes fig-nicken { 0%, 100% { transform: rotate(0deg); } 22% { transform: rotate(-9deg); } 48% { transform: rotate(7deg); } 72% { transform: rotate(-4deg); } }
+@keyframes fig-melden { 0%, 42%, 100% { transform: translateY(0); } 8%, 24% { transform: translateY(-4px); } 16%, 32% { transform: translateY(0) scale(1.02, 0.97); } }
+@keyframes fig-blinzeln { 0%, 93%, 98%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.08); } }
+@keyframes fig-blinzeln-gruss { 0%, 24%, 40%, 100% { transform: scaleY(1); } 32% { transform: scaleY(0.08); } }
+
+/* Schweben: der Schatten wird kleiner, je höher die Kugel ist */
+.fig-schweb { transform-origin: 50% 60%; animation: fig-schweben var(--fig-t, 5s) ease-in-out var(--fig-d, 0s) infinite; }
+.fig-schatten { transform-origin: 50% 50%; animation: fig-schatten var(--fig-t, 5s) ease-in-out var(--fig-d, 0s) infinite; }
+@keyframes fig-schweben {
+  0%, 100% { transform: translate(0, -0.5px) rotate(0deg); }
+  25% { transform: translate(1px, -3px) rotate(1.4deg); }
+  50% { transform: translate(0, -5.5px) rotate(0deg); }
+  75% { transform: translate(-1px, -3px) rotate(-1.4deg); }
+}
+@keyframes fig-schatten { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.8); opacity: 0.62; } }
+
+/* Maus: Blick und Kugel gehen mit, auf der Karte ein kleiner Hüpfer */
+.fig-schaut { transform: translate(calc(var(--fig-x, 0) * 3.4px), calc(var(--fig-y, 0) * 2.4px)); transition: transform 220ms ease-out; }
+.fig-neigt { transform-origin: 50% 80%; transform: rotate(calc(var(--fig-x, 0) * 4deg)); transition: transform 420ms ease-out; }
+.fig-nah .fig-huepf { animation: fig-huepfen 520ms ease-out; }
+@keyframes fig-huepfen { 35% { transform: translateY(-6px); } 70% { transform: translateY(0.6px); } }
+
+/* Ruhe: ab und zu ein Blick zur Seite */
+.fig-blick-ruhe { animation: fig-blick-ruhe 9s ease-in-out var(--fig-d, 0s) infinite; }
+@keyframes fig-blick-ruhe {
+  0%, 38%, 56%, 74%, 100% { transform: translate(0, 0); }
+  42%, 52% { transform: translate(-3px, 0.2px); }
+  60%, 70% { transform: translate(3px, -0.4px); }
+}
+
+.fig-auftritt { transform-origin: 50% 100%; animation: fig-auftritt 320ms cubic-bezier(.34, 1.4, .64, 1) both; }
+@keyframes fig-auftritt { from { transform: scale(0.4); opacity: 0; } }
+
+/* Melden: Glocke läutet, bis jemand freigibt */
+.fig-glocke { animation: fig-glocke 3.2s ease-in-out infinite; }
+@keyframes fig-glocke { 0%, 44%, 100% { transform: rotate(0deg); } 6%, 18%, 30% { transform: rotate(-9deg); } 12%, 24%, 36% { transform: rotate(9deg); } }
+
+/* Schreiben: der Stift zieht drei Zeilen, dann ein neues Blatt */
+.fig-zeile { fill: none; stroke: #8a93a3; stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 1; }
+.fig-zeile-1 { animation: fig-zeile-1 4s linear infinite; }
+.fig-zeile-2 { animation: fig-zeile-2 4s linear infinite; }
+.fig-zeile-3 { animation: fig-zeile-3 4s linear infinite; }
+.fig-stift { transform: translate(2px, 1px); animation: fig-stift 4s linear infinite; }
+.fig-kritzeln { animation: fig-kritzeln 0.26s ease-in-out infinite alternate; }
+.fig-blick-schreiben { transform: translate(3px, 2.4px); animation: fig-blick-schreiben 4s linear infinite; }
+@keyframes fig-zeile-1 { 0% { stroke-dashoffset: 1; opacity: 1; } 24%, 92% { stroke-dashoffset: 0; opacity: 1; } 98%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes fig-zeile-2 { 0%, 29% { stroke-dashoffset: 1; opacity: 0; } 30% { stroke-dashoffset: 0.96; opacity: 1; } 53%, 92% { stroke-dashoffset: 0; opacity: 1; } 98%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes fig-zeile-3 { 0%, 58% { stroke-dashoffset: 1; opacity: 0; } 59% { stroke-dashoffset: 0.96; opacity: 1; } 75%, 92% { stroke-dashoffset: 0; opacity: 1; } 98%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes fig-stift {
+  0%, 100% { transform: translate(-9px, -11px); }
+  24% { transform: translate(9px, -11px); }
+  29% { transform: translate(-9px, -5px); }
+  53% { transform: translate(9px, -5px); }
+  58% { transform: translate(-9px, 1px); }
+  75% { transform: translate(2px, 1px); }
+  82%, 92% { transform: translate(5px, -4px); }
+}
+@keyframes fig-kritzeln { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+@keyframes fig-blick-schreiben { 0%, 29%, 58%, 100% { transform: translate(1.6px, 2.2px); } 24%, 53%, 75% { transform: translate(4px, 2.6px); } }
+
+/* Sortieren: abwechselnd fliegt eine Mappe in die Ablage */
+.fig-mappe { transform: translate(-3px, -5px); animation: fig-mappe 3.2s ease-in-out infinite; }
+.fig-mappe-2 { transform: translate(3px, -2px); animation-delay: -1.6s; }
+.fig-blick-sortieren { transform: translate(0, 2.4px); animation: fig-blick-sortieren 1.6s ease-in-out infinite; }
+@keyframes fig-mappe {
+  0% { transform: translate(-46px, -2px) rotate(-14deg); opacity: 0; }
+  10% { transform: translate(-40px, -5px) rotate(-12deg); opacity: 1; }
+  34% { transform: translate(-6px, -12px) rotate(-3deg); }
+  46%, 62% { transform: translate(0, -5px) rotate(0deg); opacity: 1; }
+  80%, 100% { transform: translate(0, 14px); opacity: 1; }
+}
+@keyframes fig-blick-sortieren { 0%, 100% { transform: translate(-3.4px, 1.6px); } 40%, 65% { transform: translate(1.6px, 2.6px); } }
+
+/* Recherchieren: die Lupe fährt über das Buch, die Augen lesen mit */
+.fig-lupe { transform: translate(-6px, -2px); animation: fig-lupe 3.6s ease-in-out infinite; }
+.fig-blick-recherchieren { transform: translate(0, 2.6px); animation: fig-blick-recherchieren 3.6s ease-in-out infinite; }
+@keyframes fig-lupe { 0%, 100% { transform: translate(-12px, -4px); } 40% { transform: translate(8px, -4px); } 50% { transform: translate(8px, 2px); } 90% { transform: translate(-12px, 2px); } }
+@keyframes fig-blick-recherchieren { 0%, 90%, 100% { transform: translate(-3px, 2.4px); } 40%, 50% { transform: translate(3px, 2.8px); } }
+
+/* Nachdenken: Blick nach oben zu den drei Kugeln */
+.fig-punkt { transform-origin: 50% 50%; animation: fig-punkt 1.4s ease-in-out infinite; }
+.fig-blick-denken { transform: translate(2.8px, -2.4px); animation: fig-blick-denken 3s ease-in-out infinite; }
+@keyframes fig-punkt { 0%, 65%, 100% { transform: translateY(0) scale(0.85); opacity: 0.45; } 30% { transform: translateY(-2px) scale(1.08); opacity: 1; } }
+@keyframes fig-blick-denken { 0%, 100% { transform: translate(3px, -2.4px); } 50% { transform: translate(1.4px, -3px); } }
+
+/* Dunkle Kleidung hebt sich vom dunklen Grund ab */
+.fig { filter: drop-shadow(0 0 0.8px rgb(255 255 255 / 0.42)); }
+@media (prefers-reduced-motion: reduce) { .fig * { animation: none !important; } }
 
 /* ---------- Ohne / Mit Solvomind (components/site/Compare.tsx) ---------- */
 /* Schalter mit gleitendem Knopf */
@@ -662,7 +749,7 @@ p { text-wrap: pretty; }
   .so-phead small { font-size: 11.5px; }
   .so-pact, .so-zoom { display: none; }
   .so-node-head { flex-wrap: wrap; gap: 4px 8px; padding: 10px 10px 8px; }
-  .so-node-head > .flex-1 { flex-basis: calc(100% - 40px); }
+  .so-node-head > .flex-1 { flex-basis: calc(100% - 44px); }
   .so-node-head .so-pill { margin-left: 34px; }
   .so-node-head b { font-size: 13px; }
   .so-node-head small { font-size: 11px; }

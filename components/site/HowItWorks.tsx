@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { Check, Plus } from "lucide-react";
-import { DEPARTMENTS, deptIndex, type DeptId } from "@/lib/departments";
+import { DEPARTMENTS, type DeptId } from "@/lib/departments";
 import { fmt, type Dict } from "@/lib/i18n";
 import { tool } from "@/lib/tools";
 import { useActive, useLoop, useReducedMotion } from "@/lib/motion";
-import { AgentOrb, SectionHead, ToolLogo } from "./ui";
+import AgentFigure, { arbeitVon } from "./AgentFigure";
+import { SectionHead, ToolLogo } from "./ui";
 
 const CONNECT = ["gmail", "notion", "stripe", "monday"];
 
@@ -95,7 +96,7 @@ function SetupVisual({ t, names }: V) {
       <ul className="mt-5 grid grid-cols-4 gap-x-1 gap-y-5">
         {DEPARTMENTS.map((d, k) => (
           <li key={d.id} className={`flex flex-col items-center min-w-0 gap-2 text-center text-[12px] transition-[opacity,filter] duration-500 ${k < shown ? "text-fg/85" : "text-muted-2 opacity-45 grayscale"}`}>
-            <AgentOrb i={k} size={42} />
+            <AgentFigure dept={d.id} size={48} />
             <span className="whitespace-nowrap">{names[k]}</span>
           </li>
         ))}
@@ -129,11 +130,11 @@ function WorkVisual({ t }: V) {
       <span className="eyebrow">{t.workLabel}</span>
       <ul className="mt-3 divide-y divide-line">
         {t.workRows.map((r, k) => {
-          const i = deptIndex(r.dept as DeptId);
+          const dept = r.dept as DeptId;
           const s = reduced ? 2 : st[k];
           return (
             <li key={k} className="flex h-[60px] items-center gap-3">
-              <AgentOrb i={i} size={32} state={s === 1 ? "working" : "idle"} />
+              <AgentFigure dept={dept} size={46} tut={s === 1 ? arbeitVon(dept) : "ruhe"} bald={active && [arbeitVon(dept)]} />
               <span className="min-w-0 flex-1">
                 <b className="block truncate text-[14px] font-medium">{r.job}</b>
                 {s === 2 && <span className="t-in block truncate text-[13px] text-muted">{r.result}</span>}

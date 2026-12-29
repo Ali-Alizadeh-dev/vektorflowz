@@ -3,12 +3,6 @@
 import { Fragment } from "react";
 import { FileText, Globe } from "lucide-react";
 import { tool, logoColor } from "@/lib/tools";
-import PixelAvatar from "./PixelAvatar";
-
-/** Agent als Pixel-Figur in der Farbe seiner Abteilung. */
-export function AgentOrb({ i, size = 40, state = "idle" }: { i: number; size?: number; state?: "idle" | "working" | "done" }) {
-  return <PixelAvatar i={i} size={size} state={state} glow={false} />;
-}
 
 /** Tool-Logo: offizielles Icon aus simple-icons oder farbiges Kürzel. „file“ = Datei im Firmenwissen, „web“ = gelesene Webseite. */
 export function ToolLogo({ id, size = 16 }: { id: string; size?: number }) {

@@ -6,7 +6,8 @@ import { DEPARTMENTS, type DeptId } from "@/lib/departments";
 import { fmt, type Dict } from "@/lib/i18n";
 import { tool } from "@/lib/tools";
 import { useActive, useLoop, useReducedMotion } from "@/lib/motion";
-import { AgentOrb, Answer, SectionHead, ToolLogo } from "./ui";
+import AgentFigure, { arbeitVon, type Tut } from "./AgentFigure";
+import { Answer, SectionHead, ToolLogo } from "./ui";
 
 const IDS = DEPARTMENTS.map((d) => d.id) as DeptId[];
 
@@ -53,6 +54,9 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
   const data = t.depts[id];
   const job = data.jobs[j];
   const working = ph > 0 && ph < 7;
+  // Erst nachdenken, dann die Schritte (nachsehen; der erste Job heißt bei manchen „sortieren“), dann die Antwort schreiben
+  const steps: Tut = j === 0 && arbeitVon(id) === "sortieren" ? "sortieren" : "recherchieren";
+  const tut: Tut = !working ? "ruhe" : ph < 3 ? "denken" : ph < 6 ? steps : "schreiben";
 
   return (
     <section id="agenten" className="sec sec-paper">
@@ -70,7 +74,7 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
                 onClick={() => choose(k, 0)}
                 className={`flex w-[104px] flex-none flex-col items-center gap-2 rounded-[14px] px-2 py-3 text-[14px] font-medium transition-colors md:w-auto md:flex-1 ${k === d ? "bg-surface-2 text-fg" : "text-muted hover:text-fg"}`}
               >
-                <AgentOrb i={k} size={44} />
+                <AgentFigure dept={x} size={52} />
                 {depts[x].name}
               </button>
             ))}
@@ -79,7 +83,7 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
           {/* App-Fenster */}
           <div className="panel mt-5 overflow-hidden">
             <header className="flex items-center gap-3 border-b border-line px-5 py-4">
-              <AgentOrb i={d} size={38} state={working ? "working" : "idle"} />
+              <AgentFigure dept={id} size={52} tut={tut} bald={active && [steps, "schreiben"]} />
               <span className="min-w-0 flex-1">
                 <b className="block text-[1rem] font-semibold">{info.agent}</b>
                 <span className="block truncate text-[0.85rem] text-muted">{info.line}</span>
@@ -105,7 +109,7 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
                   {ph >= 2 && (
                     <div className="t-in space-y-3">
                       <div className="flex items-center gap-2 text-[0.82rem]">
-                        <AgentOrb i={d} size={22} state={working ? "working" : "idle"} />
+                        <AgentFigure dept={id} size={30} tut={tut} />
                         <b className="font-semibold">{info.agent}</b>
                       </div>
                       {ph >= 3 && (

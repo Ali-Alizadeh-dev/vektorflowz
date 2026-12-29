@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Check, ArrowUp, Lock, Users as UsersIcon, Gauge, Wallet, ShieldCheck, CircleCheck, Mail, FileText } from "lucide-react";
-import { DEPARTMENTS } from "@/lib/departments";
 import type { Dict } from "@/lib/i18n";
 import { tool } from "@/lib/tools";
 import { useActive, useCountUp, useLoop, useReducedMotion } from "@/lib/motion";
-import { AgentOrb, Answer, SectionHead, ToolLogo } from "./ui";
+import AgentFigure, { arbeitVon } from "./AgentFigure";
+import { Answer, SectionHead, ToolLogo } from "./ui";
 
 type F = Dict["features"];
 type Depts = Dict["depts"];
@@ -90,7 +90,7 @@ function AgentsCard({ t, depts, jobs }: { t: F["agents"]; depts: Depts; jobs: st
       <ul className="grid gap-x-8 sm:grid-cols-2">
         {ids.map((id, k) => (
           <li key={id} className="flex h-[76px] items-center gap-4 border-t border-line">
-            <AgentOrb i={k} size={40} state={k === cur ? "working" : "idle"} />
+            <AgentFigure dept={id} size={50} tut={k === cur ? arbeitVon(id) : "ruhe"} bald={active && [arbeitVon(id)]} />
             <span className="min-w-0 flex-1">
               <b className="block truncate text-[15px] font-medium">{depts[id].agent}</b>
               <span className={`block truncate text-[13.5px] ${k === cur ? "text-accent" : "text-muted-2"}`}>
@@ -174,21 +174,18 @@ function SpendCard({ t, depts, locale }: { t: F["spend"]; depts: Depts; locale: 
         <span key={run} className="bar-grow block h-full rounded-full bg-accent-fill" style={{ width: "66%" }} />
       </div>
       <ul className="mt-5 space-y-2.5">
-        {rows.map(([id, v], k) => {
-          const i = DEPARTMENTS.findIndex((d) => d.id === id);
-          return (
-            <li key={id} className="grid grid-cols-[1.6rem_1fr_auto] items-center gap-3 text-[0.86rem]">
-              <AgentOrb i={i} size={24} />
-              <span>
-                <span className="block">{depts[id].name}</span>
-                <span className="mt-1 block h-1 overflow-hidden rounded-full bg-surface-3">
-                  <span key={run} className="bar-grow block h-full rounded-full" style={{ width: `${(v / 6_400) * 100}%`, background: "var(--accent)", ["--d" as string]: `${0.15 + k * 0.08}s` }} />
-                </span>
+        {rows.map(([id, v], k) => (
+          <li key={id} className="grid grid-cols-[2rem_1fr_auto] items-center gap-3 text-[0.86rem]">
+            <AgentFigure dept={id} size={32} />
+            <span>
+              <span className="block">{depts[id].name}</span>
+              <span className="mt-1 block h-1 overflow-hidden rounded-full bg-surface-3">
+                <span key={run} className="bar-grow block h-full rounded-full" style={{ width: `${(v / 6_400) * 100}%`, background: "var(--accent)", ["--d" as string]: `${0.15 + k * 0.08}s` }} />
               </span>
-              <span className="tabular-nums text-muted">{nf.format(v)}</span>
-            </li>
-          );
-        })}
+            </span>
+            <span className="tabular-nums text-muted">{nf.format(v)}</span>
+          </li>
+        ))}
       </ul>
       <button type="button" onClick={() => setPaused((p) => !p)} className="mt-5 flex w-full items-center justify-between rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-[0.82rem]" aria-pressed={paused}>
         {t.pause}
@@ -218,7 +215,7 @@ function SkillsCard({ t }: { t: F["skills"] }) {
   });
   return (
     <div ref={ref} className="panel-2 p-5">
-      <span className="flex items-center gap-3 text-[13.5px] text-muted"><AgentOrb i={0} size={32} state={n < 3 ? "working" : "idle"} />{t.tag}</span>
+      <span className="flex items-center gap-3 text-[13.5px] text-muted"><AgentFigure dept="sales" size={44} tut={n < 3 ? "schreiben" : "ruhe"} />{t.tag}</span>
       <b className="mt-4 block text-[17px] font-semibold">{t.name}</b>
       <ul className="mt-4 divide-y divide-line border-t border-line">
         {t.rows.map(([k, v], j) => (

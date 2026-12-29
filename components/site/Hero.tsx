@@ -2,10 +2,10 @@
 
 import { useRef, useState } from "react";
 import { ArrowUp, Pause, Play } from "lucide-react";
-import { deptIndex, type DeptId } from "@/lib/departments";
+import type { DeptId } from "@/lib/departments";
 import { fmt, type Dict } from "@/lib/i18n";
 import { useActive, useLoop, useReducedMotion } from "@/lib/motion";
-import PixelAvatar from "./PixelAvatar";
+import AgentFigure, { type Tut } from "./AgentFigure";
 import { Answer, ToolLogo, wordCount } from "./ui";
 
 type Phase = "asking" | "thinking" | "answering" | "done";
@@ -60,7 +60,7 @@ export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts
         await sleep(350);
         setTyped("");
         setPhase("thinking");
-        await sleep(900);
+        await sleep(1500);
         setPhase("answering");
         const n = wordCount(d.a);
         for (let w = 1; w <= n; w++) {
@@ -87,9 +87,8 @@ export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts
   };
 
   const demo = t.demos[idx];
-  const di = deptIndex(demo.dept as DeptId);
   const agent = depts[demo.dept as DeptId].agent;
-  const busy = phase !== "done";
+  const tut: Tut = phase === "thinking" ? "recherchieren" : phase === "answering" ? "schreiben" : "ruhe";
   const status = phase === "thinking" ? fmt(t.searching, { n: demo.tools.length }) : phase === "answering" ? t.statusAnswering : fmt(t.meta, { n: demo.sources.length });
 
   return (
@@ -118,9 +117,9 @@ export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts
                     type="button"
                     onClick={() => pick(i)}
                     aria-pressed={on}
-                    className={`inline-flex h-10 flex-none items-center gap-2 rounded-[10px] px-2.5 text-[13.5px] font-medium transition-colors ${on ? "bg-surface-3 text-fg" : "text-muted hover:text-fg"}`}
+                    className={`inline-flex h-10 flex-none items-center gap-1.5 rounded-[10px] px-2 text-[13.5px] font-medium transition-colors ${on ? "bg-surface-3 text-fg" : "text-muted hover:text-fg"}`}
                   >
-                    <PixelAvatar i={deptIndex(d.dept as DeptId)} size={22} glow={false} />
+                    <AgentFigure dept={d.dept as DeptId} size={28} />
                     {depts[d.dept as DeptId].name}
                   </button>
                 );
@@ -138,7 +137,7 @@ export default function Hero({ t, depts }: { t: Dict["hero"]; depts: Dict["depts
               <p key={`q${run}`} className={`ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md bg-surface-3 px-4 py-2.5 text-[15px] leading-[1.45] ${run ? "t-in" : ""}`}>{demo.q}</p>
             )}
             <div className="flex items-start gap-3.5">
-              <PixelAvatar i={di} size={44} glow={false} state={busy ? "working" : "idle"} />
+              <AgentFigure dept={demo.dept as DeptId} size={56} tut={tut} bald={active && ["recherchieren", "schreiben"]} />
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-baseline gap-x-2.5 text-[14px] leading-[1.5]">
                   <b className="font-semibold">{agent}</b>
