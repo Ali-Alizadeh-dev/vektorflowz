@@ -385,13 +385,8 @@ export const en: typeof de = {
   },
 
   integrations: {
-    title: "Connects to your tools.",
-    sub: `These apps connect to ${COMPANY}. Anything still to come is marked as planned. Outlook and Microsoft 365 are not supported at the moment.`,
-    planned: "Planned",
-    otherMail: "Other mailboxes",
-    missingTitle: "Don't see yours?",
-    missingText: "Tell us which one you use. We will check whether it can be connected.",
-    missingCta: "Request a connector",
+    title: "Connects to any app.",
+    sub: "Microsoft 365, Google, your accounting, your CRM: the agents work in the software your company already uses.",
   },
 
   pricing: {
@@ -443,7 +438,7 @@ export const en: typeof de = {
         ],
       },
     },
-    waitNote: `Our software can't be booked yet. Join the waitlist and we'll let you know as soon as it starts.`,
+    waitNote: `Join the waitlist and you'll be the first to know when it starts.`,
     calc: {
       title: "What does it cost for your team?",
       label: "People in your company",
@@ -494,7 +489,7 @@ export const en: typeof de = {
 
   waitlist: {
     title: "Ready to transform your company with your own AI agents?",
-    sub: `While others are still thinking about it, your agents are already at work. Our software is not openly available yet. Everyone on the waitlist is the first to know when it starts.`,
+    sub: `While others are still thinking about it, your agents are already at work. Everyone on the waitlist is the first to know when it starts.`,
     email: "Email address",
     emailPh: "name@company.com",
     company: "Company",

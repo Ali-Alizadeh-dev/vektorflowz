@@ -397,13 +397,8 @@ export const de = {
   },
 
   integrations: {
-    title: "Verbindet sich mit Ihren Tools.",
-    sub: `Diese Apps verbinden Sie mit ${COMPANY}. Was noch kommt, ist als geplant markiert. Outlook und Microsoft 365 gehen derzeit nicht.`,
-    planned: "Geplant",
-    otherMail: "Andere Postfächer",
-    missingTitle: "Ihr Tool ist nicht dabei?",
-    missingText: "Sagen Sie uns, welches Sie nutzen. Wir prüfen, ob es sich verbinden lässt.",
-    missingCta: "Anbindung anfragen",
+    title: "Verbindet sich mit jeder App.",
+    sub: "Microsoft 365, Google, Ihre Buchhaltung, Ihr CRM: Die Agenten arbeiten in den Programmen, die Ihr Unternehmen schon nutzt.",
   },
 
   // Preise (Ali, 18.12.2026). Buchen geht noch nicht: Knöpfe führen zur Warteliste.
@@ -458,7 +453,7 @@ export const de = {
         ],
       },
     },
-    waitNote: `Unsere Software ist noch nicht buchbar. Tragen Sie sich auf die Warteliste ein, dann sagen wir Ihnen Bescheid, sobald es losgeht.`,
+    waitNote: `Auf der Warteliste erfahren Sie als Erstes, wann es losgeht.`,
     calc: {
       title: "Was kostet es für Ihr Team?",
       label: "Personen in Ihrem Unternehmen",
@@ -509,7 +504,7 @@ export const de = {
   // Warteliste auf der Produktseite. Der Starttermin steht noch nicht fest, deshalb nichts davon versprechen.
   waitlist: {
     title: "Bereit, Ihr Unternehmen mit eigenen KI-\u2060Agenten zu verändern?",
-    sub: `Während andere noch überlegen, arbeiten Ihre Agenten schon. Unsere Software ist noch nicht frei verfügbar. Wer auf der Warteliste steht, erfährt als Erstes, wann es losgeht.`,
+    sub: `Während andere noch überlegen, arbeiten Ihre Agenten schon. Wer auf der Warteliste steht, erfährt als Erstes, wann es losgeht.`,
     email: "E-Mail-Adresse",
     emailPh: "name@firma.de",
     company: "Firma",

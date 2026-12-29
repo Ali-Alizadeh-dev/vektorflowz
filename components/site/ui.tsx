@@ -9,10 +9,11 @@ export function ToolLogo({ id, size = 16 }: { id: string; size?: number }) {
   if (id === "file") return <FileText size={size} className="flex-none text-fg/80" aria-hidden />;
   if (id === "web") return <Globe size={size} className="flex-none text-fg/80" aria-hidden />;
   const t = tool(id);
-  if (t.icon) {
+  const parts = t.parts ?? (t.icon && [{ d: t.icon.path, fill: logoColor(t.icon.hex) }]);
+  if (parts) {
     return (
-      <svg viewBox="0 0 24 24" width={size} height={size} aria-label={t.name} role="img" className="flex-none">
-        <path d={t.icon.path} fill={logoColor(t.icon.hex)} />
+      <svg viewBox={t.icon?.vb ?? "0 0 24 24"} width={size} height={size} aria-label={t.name} role="img" className="flex-none">
+        {parts.map((x) => <path key={x.fill} d={x.d} fill={x.fill} />)}
       </svg>
     );
   }

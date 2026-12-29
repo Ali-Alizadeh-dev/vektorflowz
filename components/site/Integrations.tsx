@@ -2,23 +2,23 @@ import type { Dict } from "@/lib/i18n";
 import { TOOLS } from "@/lib/tools";
 import { SectionHead, ToolLogo } from "./ui";
 
+/** So viele Apps zeigt das Handy (7 Reihen) */
+const MOBILE = 28;
+
+/** App-Wand statt Liste: keine Linien, kein „Geplant“, keine Sätze darüber, was fehlt (Ali, 29.12.2026). */
 export default function Integrations({ t }: { t: Dict["integrations"] }) {
   return (
     <section id="integrationen" className="sec sec-paper">
       <div className="wrap">
         <SectionHead title={t.title} sub={t.sub} />
-        <ul className="head-gap grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-4">
-          {TOOLS.map((x) => (
-            <li key={x.id} className="flex min-h-[60px] items-center gap-3 border-t border-line py-3 text-[15px]">
-              <ToolLogo id={x.id} size={20} />
-              <span className="min-w-0 flex-1 font-medium">{x.id === "imap" ? t.otherMail : x.name}</span>
-              {x.planned && <span className="flex-none text-[13px] text-muted-2">{t.planned}</span>}
+        <ul className="app-wall head-gap grid grid-cols-4 gap-x-2 gap-y-6 sm:grid-cols-6 md:gap-y-8 lg:grid-cols-10">
+          {TOOLS.map((x, k) => (
+            <li key={x.id} className={`flex-col items-center gap-2.5 text-center ${k < MOBILE ? "flex" : "hidden sm:flex"}`}>
+              <span className="app-tile" aria-hidden><ToolLogo id={x.id} size={x.wide ? 42 : 28} /></span>
+              <span className="text-[13px] leading-[17px] text-muted lg:whitespace-nowrap">{x.name}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-[15px] text-muted">
-          {t.missingTitle} {t.missingText} <a href="#kontakt" className="link">{t.missingCta}</a>
-        </p>
       </div>
     </section>
   );

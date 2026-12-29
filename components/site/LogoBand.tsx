@@ -1,7 +1,7 @@
 import { tool } from "@/lib/tools";
 import { ToolLogo } from "./ui";
 
-const LOGOS = ["gmail", "notion", "stripe", "monday", "linkedin", "paypal", "miro", "ionos"];
+const LOGOS = ["microsoft365", "gmail", "teams", "slack", "salesforce", "notion", "stripe", "ionos"];
 
 /** Eine ruhige Zeile statt zweier Laufbänder. Alle Apps stehen im Abschnitt „Integrationen“. */
 export default function LogoBand({ label, all }: { label: string; all: string }) {
