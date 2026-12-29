@@ -9,7 +9,8 @@ import { SectionHead } from "./ui";
 /**
  * Preise für Solvomind (Vorgabe Ali, 28.12.2026; Aufbau pro Unternehmen mit
  * Personen nach dem Vorbild skilltreeos.ai/pricing).
- * Jährlich = 2 Monate geschenkt (10 × Monatspreis). Alle Preise netto zzgl. MwSt.
+ * Jährlich = 2 Monate geschenkt (10 × Monatspreis). PLANS netto wie in der App,
+ * angezeigt wird immer der Endpreis inkl. 19 % MwSt. (Ali, 29.12.2026).
  * Credits verfallen nicht, auch die aus dem Abo nicht (Ali, 19.12.2026).
  * Buchen geht noch nicht: Knöpfe führen zur Warteliste (#warteliste), „Individuell“ zum Termin (#kontakt).
  */
@@ -44,10 +45,8 @@ function fit(n: number): { id: PlanId; month: number; credit: number } | null {
 export default function Pricing({ t, locale }: { t: Dict["pricing"]; locale: Locale }) {
   const [yearly, setYearly] = useState(false);
   const [n, setN] = useState(3);
-  const nf = new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-GB", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-  const eur = (v: number) => nf.format(v);
-  const nfGross = new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-GB", { style: "currency", currency: "EUR" });
-  const gross = (net: number) => nfGross.format((net * 119) / 100);
+  const nf = new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-GB", { style: "currency", currency: "EUR" });
+  const eur = (net: number) => nf.format((net * 119) / 100); // Endpreis mit 19 % MwSt.
   const per = yearly ? t.perYear : t.perMonth;
   const credits = (eurCredit: number) => fmt(t.credits, { n: (eurCredit * CREDITS_PER_EUR).toLocaleString(locale === "de" ? "de-DE" : "en-GB") });
   const amount = (v: number) => (yearly ? v * YEAR_MONTHS : v);
@@ -96,7 +95,7 @@ export default function Pricing({ t, locale }: { t: Dict["pricing"]; locale: Loc
                   <span className="text-[2.6rem] font-semibold leading-none tracking-[-0.04em]">{eur(amount(p.price))}</span>
                   <span className="text-[0.95rem] text-muted">{per}</span>
                 </div>
-                <p className="mt-2 text-[0.88rem] text-muted-2">{fmt(yearly ? t.yearlyNote : t.vat, { full: eur(p.price * 12), gross: gross(amount(p.price)) })}</p>
+                <p className="mt-2 text-[0.88rem] text-muted-2">{yearly ? fmt(t.yearlyNote, { full: eur(p.price * 12) }) : t.vat}</p>
                 <a href="#warteliste" className={`btn mt-6 w-full ${hot ? "btn-primary" : "btn-ghost"}`}>
                   {t.cta}
                 </a>
@@ -177,7 +176,7 @@ export default function Pricing({ t, locale }: { t: Dict["pricing"]; locale: Loc
                 </>
               )}
             </div>
-            {best && <p className="mt-3 text-[0.88rem] text-muted-2">{fmt(t.vat, { gross: gross(amount(best.month)) })}</p>}
+            {best && <p className="mt-3 text-[0.88rem] text-muted-2">{t.vat}</p>}
           </div>
 
           <div className="grid content-center gap-8 lg:pl-8">
