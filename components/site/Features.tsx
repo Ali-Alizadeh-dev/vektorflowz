@@ -15,7 +15,8 @@ type Depts = Dict["depts"];
 function AnswersCard({ t }: { t: F["answers"] }) {
   const [ref, active] = useActive<HTMLDivElement>();
   const reduced = useReducedMotion();
-  const [step, setStep] = useState(reduced ? 9 : 0); // 0 leer, 1 Frage, 2-4 Schritte, 5 Antwort, 6 Quellen
+  const [lauf, setStep] = useState(0);
+  const step = reduced ? 9 : lauf; // 0 leer, 1 Frage, 2-4 Schritte, 5 Antwort, 6 Quellen
   const [run, setRun] = useState(0);
   useLoop(active && !reduced, async (sleep) => {
     for (;;) {
@@ -201,7 +202,8 @@ function SpendCard({ t, depts, locale }: { t: F["spend"]; depts: Depts; locale: 
 function SkillsCard({ t }: { t: F["skills"] }) {
   const [ref, active] = useActive<HTMLDivElement>();
   const reduced = useReducedMotion();
-  const [n, setN] = useState(reduced ? 3 : 0);
+  const [lauf, setN] = useState(0);
+  const n = reduced ? 3 : lauf;
   useLoop(active && !reduced, async (sleep) => {
     for (;;) {
       setN(0);
@@ -233,7 +235,8 @@ function SkillsCard({ t }: { t: F["skills"] }) {
 function BriefingCard({ t }: { t: F["briefing"] }) {
   const [ref, active] = useActive<HTMLDivElement>();
   const reduced = useReducedMotion();
-  const [n, setN] = useState(reduced ? t.rows.length : 0);
+  const [lauf, setN] = useState(0);
+  const n = reduced ? t.rows.length : lauf;
   useLoop(active && !reduced, async (sleep) => {
     for (;;) {
       setN(0);
@@ -274,7 +277,8 @@ function BriefingCard({ t }: { t: F["briefing"] }) {
 function PrivateCard({ t }: { t: F["private"] }) {
   const [ref, active] = useActive<HTMLUListElement>();
   const reduced = useReducedMotion();
-  const [n, setN] = useState(reduced ? 5 : 1);
+  const [lauf, setN] = useState(1);
+  const n = reduced ? 5 : lauf;
   const [busy, setBusy] = useState(false);
   useLoop(active && !reduced, async (sleep) => {
     for (;;) {

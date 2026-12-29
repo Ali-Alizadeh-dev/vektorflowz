@@ -16,7 +16,8 @@ export default function Team({ t, depts }: { t: Dict["team"]; depts: Dict["depts
   const reduced = useReducedMotion();
   const [d, setD] = useState(0);
   const [j, setJ] = useState(0);
-  const [ph, setPh] = useState(reduced ? 9 : 0);
+  const [phase, setPh] = useState(0);
+  const ph = reduced ? 9 : phase; // wenig Bewegung: gleich die fertige Antwort
   const [start, setStart] = useState({ d: 0, j: 0, n: 0 });
 
   useLoop(

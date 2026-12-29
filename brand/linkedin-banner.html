@@ -88,12 +88,9 @@
   h1 .soft { color: var(--fg); opacity: .62; }
   h1 em { font-style: normal; color: var(--accent); }
 
-  /* Pixel-Agenten arbeiten weiter */
-  .agents {
-    display: flex; align-items: flex-end; gap: 14px;
-    margin-top: 30px; height: 24px;
-  }
-  .agents svg { display: block; }
+  /* Avatare arbeiten weiter */
+  .agents { display: flex; align-items: center; gap: 15px; margin: 24px 0 0 -4px; height: 58px; }
+  .agents svg { display: block; overflow: visible; filter: drop-shadow(0 0 0.8px rgba(255,255,255,.42)); }
 </style>
 </head>
 <body>
@@ -116,43 +113,36 @@
 </div>
 
 <script>
-  // Pixel-Figuren der Website (components/site/PixelAvatar.tsx), in Laufpose.
-  const SPRITES = [
-    { rows: ["..h.....h..", "...#...#...", "..#######..", ".##hh#####.", ".##ee#ee##.", "###########", "#.#######.#", "..#.....#..", ".##.....##."], legs: "..##...##.." },
-    { rows: [".#.......#.", ".##.....##.", ".#hh######.", "##ee###ee##", "###########", ".###hhh###.", "..#######..", "...#...#...", "..##...##.."], legs: "...##.##..." },
-    { rows: ["...#####...", "..#hhhh##..", ".#########.", "h##ee#ee##h", "h#########h", ".#########.", ".#########.", ".##.###.##.", ".#...#...#."], legs: "..#.#.#.#.." },
-    { rows: ["....#h#....", "..#######..", ".##hh####..", ".##e###e##.", ".#########.", "###.....###", "#.#######.#", "..#.....#..", "..##...##.."], legs: ".##.....##." },
-    { rows: ["...#...#...", "....#.#....", "..#######..", ".#hh#####h.", "##e#####e##", "###########", "#.#.###.#.#", "..#######..", ".#.#...#.#."], legs: "#.#.....#.#" },
-    { rows: ["..######...", "..#hhh###..", "..######h#.", "..#e###e#..", "..#######..", "..#.....#..", "..#######..", "..#######..", "..#.#.#.#.."], legs: "...#.#.#..." },
-    { rows: ["...#####...", ".###hh####.", "###########", "###########", "..#ee#ee#..", "..#######..", "...#####...", "..#.....#..", ".##.....##."], legs: "..##...##.." },
-    { rows: ["...#####...", "..##hh###..", ".#########.", ".##ee#ee##.", ".#########.", "..#######..", ".#.#.#.#.#.", "#.#.#.#.#.#", ".#...#...#."], legs: "#...#.#...#" },
+  // Avatare der Website (components/site/AgentFigure.tsx), stehend. Bild, [Breite, Höhe, Augenmitte x, y], Tätigkeit
+  const AVATARE = [
+    ["blau/koffer", [72.3, 72.7, 35.9, 31.2], "schreiben"],
+    ["rosa/megafon", [74.2, 74.2, 34.8, 35.4], ""],
+    ["gelb/headset", [81.5, 75.8, 40.6, 38.1], ""],
+    ["tuerkis/zahnrad", [86.5, 83.1, 42.8, 41.1], "sortieren"],
+    ["gruen/muenzen", [72.3, 72.3, 35.9, 30.9], ""],
+    ["grau/blatt", [71.5, 73.8, 35.6, 30.7], ""],
+    ["orange/ausweis", [76.2, 78.1, 37.8, 30.9], ""],
+    ["violett/diagramm", [72.7, 72.3, 36.0, 31.7], "recherchieren"],
   ];
-  const COLORS = ["#F5A524", "#F472B6", "#60A5FA", "#34D399", "#A4E63A", "#A78BFA", "#FB7185", "#2DD4BF"];
-
-  function mix(hex, amt) { // mit Weiß aufhellen
-    const n = parseInt(hex.slice(1), 16);
-    const r = n >> 16, g = (n >> 8) & 255, b = n & 255;
-    const m = v => Math.round(v + (255 - v) * amt);
-    return `rgb(${m(r)},${m(g)},${m(b)})`;
-  }
-
-  const wrap = document.getElementById("agents");
-  SPRITES.forEach((s, i) => {
-    const c = COLORS[i];
-    const size = 24;
-    const lift = i % 2 ? -3 : 0; // abwechselnd im Sprung = in Bewegung
-    let rects = "";
-    s.rows.slice(0, 8).forEach((row, y) => [...row].forEach((ch, x) => {
-      if (ch === "#") rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`;
-      if (ch === "h") rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${mix(c, .55)}"/>`;
-      if (ch === "e") rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="#0b0d10"/>`;
-    }));
-    const legs = i % 2 ? s.legs : s.rows[8];
-    [...legs].forEach((ch, x) => { if (ch === "#") rects += `<rect x="${x}" y="8" width="1.02" height="1.02" fill="${c}"/>`; });
-    wrap.insertAdjacentHTML("beforeend",
-      `<svg viewBox="-1 -1 13 11" width="${size}" height="${size}" shape-rendering="crispEdges"
-            style="transform:translateY(${lift}px);filter:drop-shadow(0 0 4px ${c}99)">${rects}</svg>`);
-  });
+  const bild = (name, w, h, ax, ay) => `<image href="../public/figuren/${name}.webp" x="${-w * ax}" y="${-w * h * ay}" width="${w}" height="${w * h}"/>`;
+  const zeilen = [18, 18, 11].map((l, i) => `<path d="M-9 ${i * 6 - 11}h${l}" stroke="#8a93a3" stroke-width="1.7" stroke-linecap="round"/>`).join("");
+  const TUT = {
+    schreiben: `<g transform="translate(77 81) rotate(5)">${bild("teile/blatt", 29, 1.316, .5, .5)}${zeilen}<g transform="translate(2 1)">${bild("teile/stift", 22, 1.011, .02, .98)}</g></g>`,
+    sortieren: `<g transform="translate(58 88)">${bild("teile/ablage", 40, .581, .5, .5)}<g clip-path="url(#k)"><g transform="translate(3 -2)">${bild("teile/mappe2", 22, .782, .5, .5)}</g><g transform="translate(-3 -5)">${bild("teile/mappe", 22, .782, .5, .5)}</g></g></g>`,
+    recherchieren: `<g transform="translate(50 86)">${bild("teile/buch", 39, .701, .5, .5)}<g transform="translate(-6 -2)">${bild("teile/lupe", 24, 1.005, .288, .293)}</g></g>`,
+  };
+  const auge = (x) => `<ellipse cx="${x}" cy="54" rx="6" ry="9" fill="url(#l)"/><rect x="${x - 2.1}" y="49.1" width="4.2" height="9.8" rx="2.1" fill="#fffaf0"/>`;
+  document.getElementById("agents").innerHTML = AVATARE.map(([name, [w, h, mx, my], tut], i) => `
+    <svg viewBox="8 13 84 84" width="58" height="58">
+      <defs>
+        <radialGradient id="l"><stop offset=".25" stop-color="#ffe9c4" stop-opacity=".6"/><stop offset="1" stop-color="#ffe9c4" stop-opacity="0"/></radialGradient>
+        <clipPath id="k"><rect x="-70" y="-70" width="140" height="75"/></clipPath>
+      </defs>
+      <g transform="translate(0 ${i % 2 ? -3 : 0})">
+        <image href="../public/figuren/${name}.webp" x="${50 - mx}" y="${54 - my}" width="${w}" height="${h}"/>
+        ${auge(38.6)}${auge(61.4)}${TUT[tut] ?? ""}
+      </g>
+    </svg>`).join("");
 </script>
 </body>
 </html>
