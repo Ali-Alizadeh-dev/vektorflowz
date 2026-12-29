@@ -558,7 +558,7 @@ export const en: typeof de = {
     follow: "Follow",
     links: {
       platform: "Platform", how: "How it works", integrations: "Integrations", agents: "Agents",
-      prices: "Pricing", waitlist: "Waitlist", faq: "FAQ", contact: "Contact", imprint: "Legal notice", privacy: "Privacy", terms: "Terms", dpa: "Data processing",
+      prices: "Pricing", waitlist: "Waitlist", faq: "FAQ", contact: "Contact", imprint: "Legal notice", privacy: "Privacy", terms: "Terms", dpa: "Data processing", cancel: "Cancel contracts here", withdraw: "Withdraw from contract",
       guide: "Guides (German)",
     },
     rights: "All rights reserved.",

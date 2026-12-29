@@ -574,7 +574,7 @@ export const de = {
     follow: "Folgen",
     links: {
       platform: "Plattform", how: "So funktioniert's", integrations: "Integrationen", agents: "Agenten",
-      prices: "Preise", waitlist: "Warteliste", faq: "FAQ", contact: "Kontakt", imprint: "Impressum", privacy: "Datenschutz", terms: "AGB", dpa: "Auftragsverarbeitung",
+      prices: "Preise", waitlist: "Warteliste", faq: "FAQ", contact: "Kontakt", imprint: "Impressum", privacy: "Datenschutz", terms: "AGB", dpa: "Auftragsverarbeitung", cancel: "Verträge hier kündigen", withdraw: "Vertrag widerrufen",
       guide: "Guides",
     },
     rights: "Alle Rechte vorbehalten.",

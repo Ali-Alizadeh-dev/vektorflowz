@@ -159,12 +159,14 @@ export function Contact({ t, c, locale }: { t: Dict["contact"]; c: Dict["consent
   );
 }
 
+const APP = "https://app.solvomind.de"; // Kündigen und widerrufen ohne Anmeldung (§§ 312k, 356a BGB)
+
 export function Footer({ t, locale }: { t: Dict["footer"]; locale: Locale }) {
   const L = t.links;
   const cols = [
     { h: t.product, items: [[L.platform, "#plattform"], [L.how, "#ablauf"], [L.agents, "#agenten"], [L.integrations, "#integrationen"], [L.prices, "#preise"], [L.faq, "#faq"]] },
     { h: t.company, items: [[L.guide, GUIDES_PATH], [L.waitlist, "#warteliste"], [L.contact, "#kontakt"]] },
-    { h: t.legal, items: [[L.imprint, `/${locale}/impressum`], [L.privacy, `/${locale}/datenschutz`], [L.terms, `/${locale}/agb`], [L.dpa, `/${locale}/avv`]] },
+    { h: t.legal, items: [[L.imprint, `/${locale}/impressum`], [L.privacy, `/${locale}/datenschutz`], [L.terms, `/${locale}/agb`], [L.dpa, `/${locale}/avv`], [L.cancel, `${APP}/kuendigen`], [L.withdraw, `${APP}/widerrufen`]] },
   ];
   const home = (h: string) => (h.startsWith("#") ? `/${locale}${h}` : h);
   return (

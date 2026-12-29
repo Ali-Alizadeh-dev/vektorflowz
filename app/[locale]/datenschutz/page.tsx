@@ -15,7 +15,7 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
   return (
     <LegalLayout title="Datenschutz&shy;erklärung" locale={locale as Locale}>
       <p className="text-sm text-muted">
-        Stand: 22.12.2026
+        Stand: 29.12.2026
       </p>
 
       <h2>1. Verantwortlicher</h2>
@@ -249,10 +249,20 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         <a href={`/${locale}/avv`}>Vertrag zur Auftragsverarbeitung</a>. Bei Fragen
         zu diesen Inhalten wenden Sie sich bitte zuerst an das Unternehmen.
       </p>
+      <p>
+        Nutzen Sie Solvomind als <strong>Privatperson</strong>, gibt es keinen
+        Vertrag zur Auftragsverarbeitung. Dann verarbeiten wir auch Ihre Inhalte
+        selbst verantwortlich, nur um Solvomind für Sie bereitzustellen (Art. 6
+        Abs. 1 lit. b DSGVO). Enthalten Ihre Inhalte Daten anderer Menschen, ist
+        Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO, unser Interesse, den Vertrag mit
+        Ihnen zu erfüllen. Was unten über „das Unternehmen“ steht, gilt dann für Sie.
+      </p>
       <h3>Testanfrage und Konto</h3>
       <p>
-        Fragen Sie einen Test an, speichern wir Firma, Name, E-Mail-Adresse und
-        Ihre Nachricht. Für Ihr Konto speichern wir Name, E-Mail-Adresse, Ihr
+        Fragen Sie einen Test an, speichern wir Name, E-Mail-Adresse, Ihre
+        Nachricht und bei Firmen den Firmennamen. Kündigen oder widerrufen Sie einen
+        Vertrag online, erhalten wir Ihre Angaben dazu per E-Mail und bewahren sie als
+        Nachweis auf. Für Ihr Konto speichern wir Name, E-Mail-Adresse, Ihr
         Unternehmen, Ihre Rolle und Ihr Passwort in einer Form, die niemand
         auslesen kann. Ohne diese Angaben ist die Nutzung nicht möglich.
         Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, bei Personen, die für ein

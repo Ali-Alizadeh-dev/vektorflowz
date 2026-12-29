@@ -1,9 +1,11 @@
 /**
- * AGB für Test und Abo, nur für Unternehmen (§ 14 BGB).
+ * AGB für Test und Abo, für Unternehmen und Privatkunden (Ali, 29.12.2026). Regeln nur für Privatkunden: Ziffer 22.
  *
  * Zahlen aus dem Programm (Repo solveOS: core/billing/plans.py, KOSTEN.md). Ändern sie sich, hier nachziehen.
  * Quellen, abgerufen am 22.12.2026:
  * - gesetze-im-internet.de: BGB §§ 14, 276, 305b, 307, 310, 314, 536a; ProdHaftG 2026 (§ 2: Software); PAngV § 1
+ * - Privatkunden (29.12.2026): BGB §§ 309 Nr. 9, 312j, 312k, 355 bis 357a, 327 bis 327s; EGBGB Art. 246a § 1, Anlagen 1 und 2
+ *   (amtliche Muster, Wortlaut nicht ändern); dieselbe Belehrung verschickt solveOS core/billing/consumer.py
  * - Data Act (EU) 2023/2854, Art. 23 bis 31 (Anbieterwechsel): bundesnetzagentur.de/1065728
  * - KI-Verordnung (EU) 2024/1689, Art. 50 (Hinweis auf KI)
  * - Anthropic on Bedrock Commercial Terms (A.1, D.3, D.4) und anthropic.com/legal/aup; AWS Agreement 6.4, aws.amazon.com/aup
@@ -17,7 +19,7 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
   const { locale } = await params;
   return (
     <LegalLayout title="Allgemeine Geschäfts&shy;bedingungen" locale={locale as Locale}>
-      <p className="text-sm text-muted">Stand: 28.12.2026</p>
+      <p className="text-sm text-muted">Stand: 29.12.2026</p>
 
       <h2>1. Geltung und Vertragspartner</h2>
       <p>
@@ -27,11 +29,11 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         („Solvomind“, „wir“).
       </p>
       <p>
-        (2) Solvomind richtet sich <strong>nur an Unternehmer</strong> im Sinne von
-        § 14 BGB, juristische Personen des öffentlichen Rechts und
-        öffentlich-rechtliche Sondervermögen. Verbraucher können keinen Vertrag
-        schließen. Mit dem Abschluss bestätigt der Kunde, dass er für ein
-        Unternehmen handelt und dazu berechtigt ist.
+        (2) Solvomind können Unternehmen und Privatpersonen nutzen.
+        <strong> Privatkunden</strong> sind Verbraucher im Sinne von § 13 BGB. Für sie
+        gilt zusätzlich Ziffer 22, die bei Abweichungen vorgeht. Wer für ein Unternehmen
+        abschließt, bestätigt, dass er dazu berechtigt ist. „Unternehmen“ meint in diesen
+        AGB auch das Konto eines Privatkunden, „Firmenwissen“ auch dessen eigene Inhalte.
       </p>
       <p>
         (3) Abweichende Bedingungen des Kunden gelten nur, wenn wir ihnen
@@ -108,7 +110,8 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         </table>
       </div>
       <p>
-        (1) Alle Preise sind Nettopreise. Hinzu kommt die gesetzliche Umsatzsteuer.
+        (1) Die Preise in der Tabelle sind Nettopreise. Hinzu kommt die gesetzliche
+        Umsatzsteuer. Privatkunden finden ihre Endpreise in Ziffer 22.
         Maßgeblich ist der Preis, der bei der Bestellung angezeigt wird.
       </p>
       <p>
@@ -403,7 +406,7 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
       <h2>20. Änderung von Preisen und AGB</h2>
       <p>
         (1) Preise und AGB für ein laufendes Abo ändern wir nur zum Beginn eines neuen
-        Zeitraums. Wir teilen die Änderung mindestens 6 Wochen vorher per E-Mail mit. Bei
+        Zeitraums. Für Privatkunden gilt Ziffer 22 Absatz 7. Wir teilen die Änderung mindestens 6 Wochen vorher per E-Mail mit. Bei
         monatlicher Zahlung gilt sie frühestens ab dem ersten Zeitraum nach dieser Frist.
       </p>
       <p>
@@ -425,6 +428,137 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         (3) Ist eine Regelung unwirksam, bleiben die übrigen wirksam. An die Stelle der
         unwirksamen Regelung tritt das Gesetz.
       </p>
+
+      <h2>22. Zusätzliche Regeln für Privatkunden</h2>
+      <p>
+        (1) <strong>Endpreise.</strong> Privatkunden zahlen monatlich. Diese Preise
+        enthalten 19 % Umsatzsteuer:
+      </p>
+      <div className="legal-table">
+        <table>
+          <thead>
+            <tr><th></th><th>Starter</th><th>Team</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Preis im Monat</th><td>117,81 €</td><td>213,01 €</td></tr>
+            <tr><th>Weitere Person im Monat</th><td>14,28 €</td><td>11,90 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        10.000, 25.000, 50.000 oder 100.000 Credits zum Aufladen kosten 11,90 €, 29,75 €,
+        59,50 € oder 119 €.
+      </p>
+      <p>
+        (2) <strong>Laufzeit.</strong> Das Abo läuft zuerst einen Monat und danach auf
+        unbestimmte Zeit weiter. Privatkunden können es jederzeit zum Ende des bezahlten
+        Monats kündigen, in Solvomind, per E-Mail oder ohne Anmeldung unter{" "}
+        <a href="https://app.solvomind.de/kuendigen">Verträge hier kündigen</a>.
+      </p>
+      <p>
+        (3) <strong>Widerruf.</strong> Privatkunden können jeden Vertrag 14 Tage lang
+        widerrufen, auch eine Aufladung. Die Belehrung steht am Ende dieser Ziffer.
+        Haben sie verlangt, dass wir sofort beginnen, behalten wir den Preis der verbrauchten
+        Credits und vom übrigen Preis den Anteil der vergangenen Tage. Den Rest zahlen wir
+        zurück. Bei einer Aufladung behalten wir nur den Preis der verbrauchten Credits daraus.
+      </p>
+      <p>
+        (4) <strong>Mängel und Änderungen.</strong> Es gelten die gesetzlichen Rechte bei
+        digitalen Produkten (§§ 327 bis 327s BGB), einschließlich der nötigen Aktualisierungen
+        während der Laufzeit. Ziffer 18 Absatz 2 gilt nicht. Solvomind ändern wir nur aus
+        einem triftigen Grund, etwa neue Technik, Sicherheit, Gesetze oder der Wegfall eines
+        Vorlieferanten, ohne zusätzliche Kosten und mit klarer Information. Verschlechtert
+        eine Änderung Zugang oder Nutzung mehr als nur unerheblich, informieren wir vorher per
+        E-Mail, und der Kunde kann innerhalb von 30 Tagen kostenlos kündigen.
+      </p>
+      <p>
+        (5) <strong>Was außerdem nicht gilt.</strong> Für Privatkunden gelten nicht: das
+        Aufrechnungsverbot in Ziffer 7 Absatz 3, der Ausschluss der Erstattung in Ziffer 9
+        Absatz 5, soweit das Gesetz eine Erstattung vorsieht, und die Pflicht zum Schadensersatz
+        in Ziffer 11 Absatz 5 über das gesetzliche Maß hinaus. Endet der Vertrag durch
+        Widerruf oder wegen eines Mangels, richtet sich die Rückzahlung auch bei Credits nach dem
+        Gesetz.
+      </p>
+      <p>
+        (6) <strong>Datenschutz.</strong> Nutzt ein Privatkunde Solvomind nur persönlich oder
+        familiär, braucht er keinen Vertrag zur Auftragsverarbeitung. Wie wir seine Daten
+        verarbeiten, steht in der <a href={`/${locale}/datenschutz`}>Datenschutzerklärung</a>.
+      </p>
+      <p>
+        (7) <strong>Neue Preise und AGB.</strong> Ziffer 20 Absätze 1 und 2 gelten nicht. Preise
+        und AGB eines laufenden Abos ändern wir nur, wenn der Privatkunde ausdrücklich
+        zustimmt. Schweigen gilt nicht als Zustimmung. Stimmt er nicht zu, können beide Seiten
+        nach Ziffer 8 kündigen.
+      </p>
+      <p>
+        (8) <strong>Recht und Streit.</strong> Zwingende Schutzvorschriften des Landes, in dem
+        der Privatkunde wohnt, bleiben anwendbar. Wir nehmen nicht an
+        Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil und sind dazu
+        nicht verpflichtet.
+      </p>
+
+      <h3>Widerrufsbelehrung</h3>
+      <p><strong>Widerrufsrecht</strong></p>
+      <p>
+        Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu
+        widerrufen.
+      </p>
+      <p>Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.</p>
+      <p>
+        Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Ali Alizadeh, Solvomind, Washingtonallee 35, 22111 Hamburg, Telefon +49 40 33464611, E-Mail ali.alizadeh@solvomind.de) mittels einer eindeutigen
+        Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren
+        Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte
+        Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.
+      </p>
+      <p>
+        Sie können Ihr Widerrufsrecht auch online unter{" "}
+        <a href="https://app.solvomind.de/widerrufen">https://app.solvomind.de/widerrufen</a> ausüben. Wenn Sie diese Online-Funktion
+        nutzen, übermitteln wir Ihnen auf einem dauerhaften Datenträger (z. B. durch eine
+        E-Mail) unverzüglich eine Eingangsbestätigung mit Informationen zum Inhalt der
+        Widerrufserklärung sowie dem Datum und der Uhrzeit ihres Eingangs.
+      </p>
+      <p>
+        Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung
+        des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.
+      </p>
+      <p><strong>Folgen des Widerrufs</strong></p>
+      <p>
+        Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen
+        erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten,
+        die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns
+        angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens
+        binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren
+        Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir
+        dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es
+        sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden
+        Ihnen wegen dieser Rückzahlung Entgelte berechnet.
+      </p>
+      <p>
+        Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen soll,
+        so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem
+        Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses
+        Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang
+        der im Vertrag vorgesehenen Dienstleistungen entspricht.
+      </p>
+
+      <h3>Muster-Widerrufsformular</h3>
+      <p>
+        (Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und
+        senden Sie es zurück.)
+      </p>
+      <ul>
+        <li>An Ali Alizadeh, Solvomind, Washingtonallee 35, 22111 Hamburg, Telefon +49 40 33464611, E-Mail ali.alizadeh@solvomind.de:</li>
+        <li>
+          Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den
+          Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)
+        </li>
+        <li>Bestellt am (*)/erhalten am (*)</li>
+        <li>Name des/der Verbraucher(s)</li>
+        <li>Anschrift des/der Verbraucher(s)</li>
+        <li>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)</li>
+        <li>Datum</li>
+      </ul>
+      <p>(*) Unzutreffendes streichen.</p>
     </LegalLayout>
   );
 }
