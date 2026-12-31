@@ -386,7 +386,7 @@ export const en: typeof de = {
 
   integrations: {
     title: "Connects to any app.",
-    sub: "Microsoft 365, Google, your accounting, your CRM: the agents work in the software your company already uses.",
+    sub: "Connect them once and your agents work right inside them.",
   },
 
   pricing: {
@@ -469,18 +469,19 @@ export const en: typeof de = {
   faq: {
     title: "Questions, answered.",
     items: [
-      [`What is ${COMPANY}?`, `${COMPANY} is your AI service provider from Hamburg. We help companies put AI to work safely and sensibly in everyday business. With our own software, you run AI agents securely inside your company: each department gets its own agent that knows your company knowledge and works inside your apps. We set everything up together with you and stay your personal point of contact. Anything that leaves your business waits for your approval.`],
-      ["How does an agent do a job?", "You describe the job in plain sentences, for example: \"Check open invoices every morning and prepare payment reminders.\" The agent then works on a schedule or whenever a new email arrives. It reads your apps, uses your company knowledge and names its sources. It brings the result to you for approval."],
-      ["What can the agents do without me?", "Read, search and write drafts. Anything that changes something or leaves your business, such as an email, a post or a new task, waits for your approval first. An admin can permanently allow individual actions, and the agent then no longer asks for those. Jobs that start on their own always ask. Every action an agent takes is logged."],
+      [`What is ${COMPANY}?`, `An AI service provider from Hamburg with its own software. Each department gets an AI agent that knows your company knowledge and works inside your apps. We set everything up with you and stay your personal point of contact.`],
+      ["How is this different from ChatGPT?", `With ${COMPANY}, people don't each work alone in a chat. All agents share the same company knowledge, do set jobs on a schedule and bring you the result. You pay per company, and more people join for a small extra charge.`],
+      ["How does an agent do a job?", "You describe it in plain sentences, for example: \"Check open invoices every morning and prepare payment reminders.\" The agent then works on a schedule or whenever a new email arrives, and names its sources."],
+      ["What can the agents do without me?", "Read, search and write drafts. Anything that changes something or leaves your business waits for your approval. An admin can permanently allow individual actions. Jobs that start on their own always ask. Every action is logged."],
       ["Can the agents make mistakes?", "Yes, like any AI. Please check results before you use or approve them. The sources in the answer help with that."],
-      ["Where is our data stored?", "In AWS data centres in the EU. For apps you connect, the rules of each provider apply."],
-      ["Isn't the AI a US service?", "Claude is made by Anthropic, a US company, but we run it on AWS in the EU. AWS does not pass your content on to Anthropic, does not store it after the answer and does not train AI with it. AWS itself belongs to a US group."],
-      ["How is our data protected?", "The connection is encrypted, and disks and backups are encrypted with AES-256. We also encrypt the access to each of your apps individually. Passwords are stored in a way that nobody can read them."],
-      [`Who at ${COMPANY} can see our data?`, "In our admin area we see company, contact person, subscription and usage, but no chats, files or company knowledge. For maintenance, a small number of people have technical access to the server."],
-      ["Is our data kept apart from other companies?", "Yes. Every company has its own knowledge database and its own folder for its files."],
-      ["Who can see my chats?", "In the app, only you can read your chats. Admins and owners cannot. In the activity log, admins see who worked with which agent and when, and which actions were taken, but not what you wrote. If you rate an answer, admins see your rating and your reason."],
-      ["How do I keep costs under control?", "The AI is included in the subscription, with a monthly amount of credits. Every answer shows how many credits it cost. On top, you set a monthly budget for the whole company or for individual agents. Once it is used up, the agents stop."],
-      ["Do we need technical knowledge?", `No. You create agents and jobs in the chat, in plain sentences. If you would like help with setup, we are happy to do it for you.`],
+      ["How does setup work?", "You connect your apps, give the agents your company knowledge and set the first jobs. You don't need technical knowledge. If you like, we do the setup for you."],
+      ["Can I try it first?", "Yes, free for 14 days and without payment details. The trial ends by itself and does not turn into a subscription. Book a call and we will discuss when your trial can start."],
+      ["How do I keep costs under control?", "The subscription includes credits for the AI every month. Every answer shows how many credits it cost. You can set a monthly budget. Once it is used up, the agents stop."],
+      ["How can I cancel?", `Any time to the end of the period you have paid for, directly in ${COMPANY} or by email. After that you can download your data for 30 days, then we delete it. It disappears from backups after another 30 days at the latest.`],
+      ["Where is our data, and does the AI learn from it?", "Your data is stored in AWS data centres in the EU, and the AI runs there too. It is called Claude and is made by the US company Anthropic. AWS does not pass your content on to Anthropic, does not store it after the answer and does not train AI with it. AWS itself belongs to a US group. For apps you connect, the rules of each provider apply."],
+      ["How is our data protected?", "Every company has its own knowledge database and its own folder for files. The connection, disks and backups are encrypted, and the access to each of your apps is encrypted individually as well."],
+      ["Who can see our chats and files?", `In the app, only you can read your chats, not even admins can. In the activity log, admins see who worked with which agent and when, plus your ratings of answers. In the ${COMPANY} admin area we see no chats, files or company knowledge. For maintenance, a small number of people have technical access to the server.`],
+      ["Do we get a data processing agreement?", `Yes, under Art. 28 GDPR. You agree to it directly in ${COMPANY}. The full agreement is at the bottom of this page under "Data processing".`],
     ],
     more: "More questions?",
     moreCta: "Write to us",

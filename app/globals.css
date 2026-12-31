@@ -161,9 +161,7 @@ p { text-wrap: pretty; }
   border-radius: 18px;
   background: var(--glass-sheen), var(--surface-2);
   box-shadow: var(--glass-rim), 0 14px 28px -18px rgba(0,0,0,.8);
-  transition: transform .25s var(--ease), background-color .25s;
 }
-li:hover > .app-tile { transform: translateY(-3px); background-color: var(--surface-3); }
 
 .btn {
   display: inline-flex;

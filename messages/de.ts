@@ -398,7 +398,7 @@ export const de = {
 
   integrations: {
     title: "Verbindet sich mit jeder App.",
-    sub: "Microsoft 365, Google, Ihre Buchhaltung, Ihr CRM: Die Agenten arbeiten in den Programmen, die Ihr Unternehmen schon nutzt.",
+    sub: "Einmal verbinden, schon arbeiten Ihre Agenten darin mit.",
   },
 
   // Preise (Ali, 18.12.2026). Buchen geht noch nicht: Knöpfe führen zur Warteliste.
@@ -483,18 +483,19 @@ export const de = {
   faq: {
     title: "Häufige Fragen.",
     items: [
-      [`Was ist ${COMPANY}?`, `${COMPANY} ist Ihr KI-Dienstleister aus Hamburg. Wir begleiten Unternehmen dabei, KI sicher und sinnvoll im Alltag einzusetzen. Mit unserer eigenen Software betreiben Sie KI-Agenten sicher in Ihrem Unternehmen: Jede Abteilung bekommt einen eigenen Agenten, der Ihr Firmenwissen kennt und in Ihren Apps arbeitet. Wir richten alles gemeinsam mit Ihnen ein und bleiben Ihr fester Ansprechpartner. Was Ihr Haus verlassen soll, wartet auf Ihre Freigabe.`],
-      ["Wie erledigt ein Agent einen Job?", "Sie beschreiben den Job in normalen Sätzen, zum Beispiel: „Prüfe jeden Morgen die offenen Rechnungen und bereite Mahnungen vor.“ Der Agent arbeitet dann nach Zeitplan oder sobald eine neue E-Mail ankommt. Er liest in Ihren Apps, nutzt Ihr Firmenwissen und nennt seine Quellen. Das Ergebnis legt er Ihnen zur Freigabe vor."],
-      ["Was dürfen die Agenten ohne mich?", "Lesen, suchen und Entwürfe schreiben. Was etwas verändert oder Ihr Haus verlässt, etwa eine E-Mail, ein Beitrag oder eine neue Aufgabe, legt der Agent Ihnen vorher zur Freigabe vor. Ein Admin kann einzelne Aktionen dauerhaft erlauben, dann fragt der Agent dafür nicht mehr. Jobs, die von selbst starten, fragen immer. Jede Aktion eines Agenten steht im Protokoll."],
-      ["Können die Agenten Fehler machen?", "Ja, wie jede KI. Prüfen Sie Ergebnisse deshalb, bevor Sie sie verwenden oder freigeben. Die Quellen in der Antwort helfen dabei."],
-      ["Wo liegen unsere Daten?", `In Rechenzentren von AWS in der EU. Für Apps, die Sie verbinden, gelten die Regeln der jeweiligen Anbieter.`],
-      ["Ist die KI nicht ein US-Dienst?", "Claude kommt von Anthropic, einem US-Unternehmen, läuft bei uns aber bei AWS in der EU. AWS gibt Ihre Inhalte nicht an Anthropic weiter, speichert sie nach der Antwort nicht und trainiert damit keine KI. AWS selbst gehört zu einem US-Konzern."],
-      ["Wie sind unsere Daten geschützt?", "Die Verbindung ist verschlüsselt, Festplatten und Sicherungen sind es mit AES-256. Die Zugänge zu Ihren Apps verschlüsseln wir zusätzlich einzeln. Passwörter speichern wir so, dass niemand sie auslesen kann."],
-      [`Wer bei ${COMPANY} kann unsere Daten sehen?`, "In unserer Verwaltung sehen wir Firma, Ansprechperson, Abo und Verbrauch, aber keine Chats, Dateien und kein Firmenwissen. Für die Wartung haben wenige Personen technischen Zugang zum Server."],
-      ["Sind unsere Daten von anderen Unternehmen getrennt?", "Ja. Jedes Unternehmen hat eine eigene Wissens-Datenbank und einen eigenen Ordner für seine Dateien."],
-      ["Wer sieht meine Chats?", "Lesen können Sie Ihre Chats in der App nur selbst, auch Admins und Inhaber nicht. Admins sehen im Protokoll, wer wann mit welchem Agenten gearbeitet hat und welche Aktionen es gab, aber nicht, was Sie geschrieben haben. Bewerten Sie eine Antwort, sehen Admins Ihre Bewertung und Begründung."],
-      ["Wie behalte ich die Kosten im Griff?", "Die KI ist im Abo enthalten, mit einem Guthaben in Credits. Unter jeder Antwort steht, wie viele Credits sie gekostet hat. Zusätzlich legen Sie ein Monatsbudget fest, für das ganze Unternehmen oder einzelne Agenten. Ist es aufgebraucht, halten die Agenten an."],
-      ["Brauchen wir technisches Vorwissen?", `Nein. Agenten und Jobs legen Sie im Chat an, in ganz normalen Sätzen. Wenn Sie bei der Einrichtung Hilfe möchten, übernehmen wir das gern für Sie.`],
+      [`Was ist ${COMPANY}?`, `Ein KI-Dienstleister aus Hamburg mit eigener Software. Jede Abteilung bekommt einen KI-Agenten, der Ihr Firmenwissen kennt und in Ihren Apps arbeitet. Wir richten alles mit Ihnen ein und bleiben Ihr fester Ansprechpartner.`],
+      ["Was ist anders als bei ChatGPT?", `Bei ${COMPANY} arbeitet nicht jeder für sich mit einem Chat. Alle Agenten teilen dasselbe Firmenwissen, erledigen feste Jobs nach Zeitplan und legen Ihnen das Ergebnis vor. Sie zahlen pro Unternehmen, weitere Personen kosten einen kleinen Aufpreis.`],
+      ["Wie erledigt ein Agent einen Job?", "Sie beschreiben ihn in normalen Sätzen, zum Beispiel: „Prüfe jeden Morgen die offenen Rechnungen und bereite Mahnungen vor.“ Der Agent arbeitet dann nach Zeitplan oder sobald eine neue E-Mail ankommt, und nennt seine Quellen."],
+      ["Was dürfen die Agenten ohne mich?", "Lesen, suchen und Entwürfe schreiben. Was etwas verändert oder Ihr Haus verlässt, wartet auf Ihre Freigabe. Ein Admin kann einzelne Aktionen dauerhaft erlauben. Jobs, die von selbst starten, fragen immer. Jede Aktion steht im Protokoll."],
+      ["Können die Agenten Fehler machen?", "Ja, wie jede KI. Prüfen Sie Ergebnisse, bevor Sie sie verwenden oder freigeben. Die Quellen in der Antwort helfen dabei."],
+      ["Wie läuft die Einrichtung ab?", "Sie verbinden Ihre Apps, geben den Agenten Ihr Firmenwissen und legen die ersten Jobs fest. Technisches Vorwissen brauchen Sie nicht. Auf Wunsch übernehmen wir die Einrichtung für Sie."],
+      ["Kann ich vorher testen?", "Ja, 14 Tage kostenlos und ohne Zahlungsdaten. Der Test endet von selbst und wird nicht zum Abo. Buchen Sie einen Termin, dann besprechen wir, wann Ihr Test starten kann."],
+      ["Wie behalte ich die Kosten im Griff?", "Im Abo ist jeden Monat KI-Guthaben enthalten. Unter jeder Antwort steht, wie viele Credits sie gekostet hat. Sie können ein Monatsbudget festlegen. Ist es aufgebraucht, halten die Agenten an."],
+      ["Wie kann ich kündigen?", `Jederzeit zum Ende des bezahlten Zeitraums, direkt in ${COMPANY} oder per E-Mail. Danach können Sie Ihre Daten 30 Tage lang herunterladen, dann löschen wir sie. Aus Sicherungen verschwinden sie spätestens nach weiteren 30 Tagen.`],
+      ["Wo liegen unsere Daten, und lernt die KI daraus?", "Ihre Daten liegen in Rechenzentren von AWS in der EU, dort läuft auch die KI. Sie heißt Claude und kommt vom US-Unternehmen Anthropic. AWS gibt Ihre Inhalte nicht an Anthropic weiter, speichert sie nach der Antwort nicht und trainiert damit keine KI. AWS selbst gehört zu einem US-Konzern. Für Apps, die Sie verbinden, gelten die Regeln der jeweiligen Anbieter."],
+      ["Wie sind unsere Daten geschützt?", "Jedes Unternehmen hat eine eigene Wissens-Datenbank und einen eigenen Ordner für Dateien. Verbindung, Festplatten und Sicherungen sind verschlüsselt, die Zugänge zu Ihren Apps zusätzlich einzeln."],
+      ["Wer kann unsere Chats und Dateien sehen?", `Ihre Chats lesen in der App nur Sie selbst, auch Admins nicht. Admins sehen im Protokoll, wer wann mit welchem Agenten gearbeitet hat, und Ihre Bewertungen von Antworten. In der Verwaltung von ${COMPANY} sehen wir keine Chats, Dateien und kein Firmenwissen. Für die Wartung haben wenige Personen technischen Zugang zum Server.`],
+      ["Bekommen wir einen Vertrag zur Auftragsverarbeitung?", `Ja, nach Art. 28 DSGVO. Sie stimmen ihm direkt in ${COMPANY} zu. Den ganzen Vertrag finden Sie unten auf dieser Seite unter „Auftragsverarbeitung“.`],
     ],
     more: "Noch Fragen?",
     moreCta: "Schreiben Sie uns",
