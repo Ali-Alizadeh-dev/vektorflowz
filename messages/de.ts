@@ -532,7 +532,7 @@ export const de = {
   // Ali mit kleinem Foto direkt beim Termin (Ali, 22.12.2026: kein eigener „Wer dahinter steht“-Abschnitt)
   contact: {
     title: `Lernen Sie ${COMPANY} in 15 Minuten kennen.`,
-    sub: `Ali zeigt Ihnen ${COMPANY} per Video und schaut mit Ihnen, welche Jobs Ihre Agenten als Erstes übernehmen könnten. Kostenlos und unverbindlich.`,
+    sub: `Ich zeige Ihnen ${COMPANY} per Video und schaue mit Ihnen, welche Jobs Ihre Agenten als Erstes übernehmen könnten. Kostenlos und unverbindlich.`,
     name: "Ali Alizadeh",
     role: "Gründer",
     pick: "Termin aussuchen",

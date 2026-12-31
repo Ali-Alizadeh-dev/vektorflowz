@@ -516,7 +516,7 @@ export const en: typeof de = {
 
   contact: {
     title: `Get to know ${COMPANY} in 15 minutes.`,
-    sub: `Ali shows you ${COMPANY} by video and looks with you at which jobs your agents could take over first. Free, with no strings attached.`,
+    sub: `I'll show you ${COMPANY} by video, and together we'll look at which jobs your agents could take over first. Free, with no strings attached.`,
     name: "Ali Alizadeh",
     role: "Founder",
     pick: "Pick a time",

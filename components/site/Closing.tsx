@@ -103,7 +103,7 @@ export function Contact({ t, c, locale }: { t: Dict["contact"]; c: Dict["consent
     api("ui", {
       theme: "dark",
       layout: "month_view",
-      hideEventTypeDetails: false,
+      hideEventTypeDetails: true,
       cssVarsPerTheme: { dark: CAL_VARS, light: CAL_VARS },
       styles: { branding: { brandColor: "#2b66f6" } },
     });
@@ -116,7 +116,8 @@ export function Contact({ t, c, locale }: { t: Dict["contact"]; c: Dict["consent
   return (
     <section id="kontakt" className="sec sec-paper">
       <div id="ueber-uns" className="wrap">
-        <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+        {/* Text links, Kalender rechts (Ali, 31.12.2026); unter 768 px Breite rutschen bei Cal.com die Uhrzeiten unter den Kalender */}
+        <div className={`grid gap-y-10 ${gate ? "items-center gap-x-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]" : "items-start gap-x-10 xl:grid-cols-[minmax(0,1fr)_776px]"}`}>
           <div>
             <h2 className="h2">{t.title}</h2>
             <p className="lead mt-5">{t.sub}</p>
@@ -128,31 +129,31 @@ export function Contact({ t, c, locale }: { t: Dict["contact"]; c: Dict["consent
               </p>
             </div>
           </div>
-          {gate && (
-            <div className="panel p-7">
-              <h3 className="text-[19px] font-semibold tracking-[-0.02em]">{t.pick}</h3>
-              <p className="mt-2.5 text-[14.5px] leading-[1.6] text-muted">{c.calText}</p>
-              <button type="button" onClick={() => saveConsent("all")} className="btn btn-primary btn-lg mt-6 w-full">{c.calLoad}</button>
-              <p className="mt-5 border-t border-line pt-5 text-[14.5px] leading-[1.6] text-muted">
-                {t.alt} <a href={`mailto:${SITE.email}`} className="link break-words">{SITE.email}</a>
-              </p>
-            </div>
-          )}
-        </div>
-        <div ref={ref} className="relative">
-          {!gate && (
-            <>
-              <div ref={box} className={`cal-box mt-10 min-h-[640px] w-full transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`} />
-              {!ready && (
-                <div className="pointer-events-none absolute inset-0 grid place-items-center text-[0.9rem] text-muted-2">
-                  <span className="tdots"><i /><i /><i /></span>
-                </div>
-              )}
-              <p className="mt-4 text-[14.5px] text-muted">
-                {t.alt} <a href={`mailto:${SITE.email}`} className="link">{SITE.email}</a>
-              </p>
-            </>
-          )}
+          <div ref={ref} className="relative min-w-0">
+            {gate && (
+              <div className="panel p-7">
+                <h3 className="text-[19px] font-semibold tracking-[-0.02em]">{t.pick}</h3>
+                <p className="mt-2.5 text-[14.5px] leading-[1.6] text-muted">{c.calText}</p>
+                <button type="button" onClick={() => saveConsent("all")} className="btn btn-primary btn-lg mt-6 w-full">{c.calLoad}</button>
+                <p className="mt-5 border-t border-line pt-5 text-[14.5px] leading-[1.6] text-muted">
+                  {t.alt} <a href={`mailto:${SITE.email}`} className="link break-words">{SITE.email}</a>
+                </p>
+              </div>
+            )}
+            {!gate && (
+              <>
+                <div ref={box} className={`cal-box min-h-[520px] w-full transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`} />
+                {!ready && (
+                  <div className="pointer-events-none absolute inset-0 grid place-items-center text-[0.9rem] text-muted-2">
+                    <span className="tdots"><i /><i /><i /></span>
+                  </div>
+                )}
+                <p className="mt-4 text-[14.5px] text-muted">
+                  {t.alt} <a href={`mailto:${SITE.email}`} className="link">{SITE.email}</a>
+                </p>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </section>
