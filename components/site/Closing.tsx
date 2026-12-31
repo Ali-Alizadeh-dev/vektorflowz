@@ -116,8 +116,8 @@ export function Contact({ t, c, locale }: { t: Dict["contact"]; c: Dict["consent
   return (
     <section id="kontakt" className="sec sec-paper">
       <div id="ueber-uns" className="wrap">
-        {/* Text links, Kalender rechts (Ali, 31.12.2026); unter 768 px Breite rutschen bei Cal.com die Uhrzeiten unter den Kalender */}
-        <div className={`grid gap-y-10 ${gate ? "items-center gap-x-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]" : "items-start gap-x-10 xl:grid-cols-[minmax(0,1fr)_776px]"}`}>
+        {/* Text links, Kalender rechts (Ali, 31.12.2026); unter 768 px Breite rutschen bei Cal.com die Uhrzeiten unter den Kalender, deshalb 800 px: Reserve für einen Scrollbalken, sonst springt er hin und her */}
+        <div className={`grid gap-y-10 ${gate ? "items-center gap-x-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]" : "items-start gap-x-10 xl:grid-cols-[minmax(0,1fr)_800px]"}`}>
           <div>
             <h2 className="h2">{t.title}</h2>
             <p className="lead mt-5">{t.sub}</p>
