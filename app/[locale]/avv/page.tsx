@@ -193,7 +193,7 @@ export default async function AvvPage({ params }: { params: Promise<{ locale: st
       </ul>
       <h3>Verfügbarkeit und Wiederherstellung</h3>
       <ul>
-        <li>Tägliche Sicherungen, eine zweite laufende Kopie der Datenbank in einem anderen Rechenzentrumsbereich.</li>
+        <li>Tägliche Sicherungen.</li>
         <li>Überwachung mit automatischer Benachrichtigung bei Störungen.</li>
         <li>Schlägt eine Aktualisierung fehl, kehrt das System zur vorigen Fassung zurück.</li>
       </ul>
@@ -255,7 +255,7 @@ export default async function AvvPage({ params }: { params: Promise<{ locale: st
         Dienste, die der Kunde selbst verbindet, zum Beispiel sein
         E-Mail-Anbieter, Kalender, CRM oder Telefonanbieter, beauftragt der
         Kunde selbst. Für sie gelten die Verträge des Kunden mit diesen
-        Anbietern. Die Zahlung und die Anmeldung mit Google betreffen das
+        Anbietern. Die Zahlung und die Anmeldung mit Google oder Microsoft betreffen das
         Vertragsverhältnis mit Solvomind und stehen in der{" "}
         <a href={`/${locale}/datenschutz`}>Datenschutzerklärung</a>.
       </p>

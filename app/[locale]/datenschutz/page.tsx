@@ -3,7 +3,7 @@
  * Cal.com (cal.com/privacy), Stripe (stripe.com/de/legal/dpa); Aufbewahrung: § 147 AO, § 14b UStG, § 257 HGB.
  * Angaben zur Software (Ziffer 10): aus dem Programm (Repo solveOS). Ändert sich dort etwas, hier nachziehen.
  * Löschfristen: solveOS core/company/retention.py; Ansage und Zustimmung am Telefon: core/speech/phone/consent.py (01.01.2027).
- * Die Microsoft-Anmeldung ist noch aus. Vor dem Einschalten in Ziffer 10 ergänzen.
+ * Anmeldung mit Microsoft: solveOS core/accounts/oidc_login.py; Anschrift: microsoft.com/de-de/privacy/privacystatement (01.01.2027).
  */
 import LegalLayout from "@/components/LegalLayout";
 import type { Locale } from "@/lib/i18n";
@@ -285,10 +285,24 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         dazu:{" "}
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
       </p>
+      <h3>Anmeldung mit Microsoft</h3>
+      <p>
+        Melden Sie sich mit Microsoft an, leiten wir Sie zu{" "}
+        <strong>Microsoft Ireland Operations Limited</strong> (One Microsoft Place,
+        South County Business Park, Leopardstown, Dublin 18, Irland) weiter. Wir
+        erhalten von Microsoft Ihren Namen, Ihre E-Mail-Adresse, eine Kennung Ihres
+        Microsoft-Kontos und die Kennung der Organisation, zu der es gehört, aber
+        nicht Ihr Passwort. Microsoft erfährt, dass Sie sich bei Solvomind anmelden,
+        und verarbeitet diese Daten in eigener Verantwortung, auch in den USA. Die
+        Anmeldung mit Microsoft ist freiwillig, Sie können stattdessen E-Mail und
+        Passwort nutzen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und f DSGVO. Mehr
+        dazu:{" "}
+        <a href="https://www.microsoft.com/de-de/privacy/privacystatement" target="_blank" rel="noopener noreferrer">microsoft.com/de-de/privacy/privacystatement</a>.
+      </p>
       <h3>Sicherheit, Cookies und Speicher im Browser</h3>
       <p>
         Zur Anmeldung setzen wir ein notwendiges Cookie. Es gilt höchstens 30 Tage.
-        Bei der Anmeldung mit Google kommt für wenige Minuten ein weiteres hinzu.
+        Bei der Anmeldung mit Google oder Microsoft kommt für wenige Minuten ein weiteres hinzu.
         Darstellung und Entwürfe merkt sich Ihr Browser selbst. Zu jeder Anmeldung
         speichern wir den Browser-Typ. Zum Schutz vor Missbrauch zählen wir
         Anmeldeversuche und Anfragen, auch je IP-Adresse. Diese Zähler löschen wir
