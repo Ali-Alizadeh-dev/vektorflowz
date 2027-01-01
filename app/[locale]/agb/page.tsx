@@ -2,6 +2,7 @@
  * AGB für Test und Abo, für Unternehmen und Privatkunden (Ali, 29.12.2026). Regeln nur für Privatkunden: Ziffer 22.
  *
  * Zahlen aus dem Programm (Repo solveOS: core/billing/plans.py, KOSTEN.md). Ändern sie sich, hier nachziehen.
+ * Löschfristen (Ziffern 10 und 13): core/company/retention.py; Ansage und Zustimmung am Telefon: core/speech/phone/consent.py
  * Quellen, abgerufen am 22.12.2026:
  * - gesetze-im-internet.de: BGB §§ 14, 276, 305b, 307, 310, 314, 536a; ProdHaftG 2026 (§ 2: Software); PAngV § 1
  * - Privatkunden (29.12.2026): BGB §§ 309 Nr. 9, 312j, 312k, 355 bis 357a, 327 bis 327s; EGBGB Art. 246a § 1, Anlagen 1 und 2
@@ -19,7 +20,7 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
   const { locale } = await params;
   return (
     <LegalLayout title="Allgemeine Geschäfts&shy;bedingungen" locale={locale as Locale}>
-      <p className="text-sm text-muted">Stand: 29.12.2026</p>
+      <p className="text-sm text-muted">Stand: 01.01.2027</p>
 
       <h2>1. Geltung und Vertragspartner</h2>
       <p>
@@ -230,7 +231,7 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         auch die Maßnahmen, die sie vor unberechtigtem Zugriff schützen.
       </p>
 
-      <h2>10. Daten nach Vertragsende</h2>
+      <h2>10. Löschfristen und Daten nach Vertragsende</h2>
       <p>
         (1) Nach dem Ende von Test oder Abo kann der Kunde seine Daten
         <strong> 30 Tage</strong> lang ansehen und herunterladen. Danach löschen wir sie.
@@ -243,6 +244,15 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
       <p>
         (3) Rechnungen und andere Unterlagen, die wir gesetzlich aufbewahren müssen,
         behalten wir bis zum Ende dieser Fristen.
+      </p>
+      <p>
+        (4) Schon während Test und Abo löscht Solvomind automatisch: <strong>Anrufe nach
+        90 Tagen</strong>, <strong>Chats mit ihren Anhängen 12 Monate nach der letzten
+        Nachricht</strong> und das Protokoll der Agenten nach 12 Monaten. Angepinnte Chats
+        bleiben, Anrufe werden auch angepinnt gelöscht. Was der Kunde länger braucht, lädt er
+        vorher herunter. Alle Fristen stehen im{" "}
+        <a href={`/${locale}/avv`}>Vertrag zur Auftragsverarbeitung</a>, Anhang II, für
+        Privatkunden in der <a href={`/${locale}/datenschutz`}>Datenschutzerklärung</a>.
       </p>
 
       <h2>11. Pflichten des Kunden und erlaubte Nutzung</h2>
@@ -292,7 +302,8 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
       </p>
       <p>
         (3) Haben Außenstehende direkt mit einem Agenten zu tun, sorgt der Kunde dafür,
-        dass sie das von Anfang an erkennen. Pflichten nach der KI-Verordnung der EU, die
+        dass sie das von Anfang an erkennen. Am Telefon sagt es der Agent selbst (Ziffer 13).
+        Pflichten nach der KI-Verordnung der EU, die
         den Betreiber treffen, erfüllt der Kunde.
       </p>
       <p>
@@ -306,12 +317,24 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         Telefonanbieter. Dessen Kosten trägt er selbst.
       </p>
       <p>
-        (2) Von Gesprächen entsteht eine Mitschrift, der Ton wird nicht gespeichert. Der
-        Kunde informiert Anrufer zu Beginn darüber, dass sie mit einer KI sprechen und dass
-        mitgeschrieben wird, und holt nötige Einwilligungen ein. Das gilt auch, wenn er die
-        Begrüßung ändert.
+        (2) Der Telefonagent sagt zu Beginn jedes Anrufs, dass er eine KI ist, und fragt, ob
+        er mitschreiben darf. Der Kunde kann beides nicht abschalten. Legt er eine eigene
+        Begrüßung fest, steht sie davor und darf der Ansage nicht widersprechen.
       </p>
-      <p>(3) Telefonagenten sind nicht für Notrufe geeignet.</p>
+      <p>
+        (3) Eine Mitschrift entsteht nur, wenn der Anrufer klar zustimmt. Nimmt er die
+        Zustimmung im Gespräch zurück, wird sie verworfen. Ohne Zustimmung bleiben
+        Rufnummer, Zeitpunkt und Dauer, ein Vermerk ohne Inhalt über die Schritte des Agenten
+        und, wenn der Anrufer das möchte, eine Notiz für den Rückruf. Der Ton wird nie
+        gespeichert.
+      </p>
+      <p>
+        (4) Für die Daten der Anrufer bleibt der Kunde verantwortlich, auch wenn der Agent die
+        Zustimmung für ihn erfragt. Der Kunde prüft, ob Ansage und Frage für seine Anrufe
+        ausreichen, informiert die Anrufer über alles Weitere, zum Beispiel in seiner
+        Datenschutzerklärung, und bearbeitet ihre Anfragen zu Auskunft, Widerruf und Löschung.
+      </p>
+      <p>(5) Telefonagenten sind nicht für Notrufe geeignet.</p>
 
       <h2>14. Verbundene Dienste</h2>
       <p>

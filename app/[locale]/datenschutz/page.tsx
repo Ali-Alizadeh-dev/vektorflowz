@@ -2,6 +2,7 @@
  * Quellen, abgerufen am 22.12.2026: DSGVO Art. 13, 28, 45, 46; TDDDG § 25; EU-US Data Privacy Framework: AWS (Hosting seit 23.12.2026, siehe Ziffer 3),
  * Cal.com (cal.com/privacy), Stripe (stripe.com/de/legal/dpa); Aufbewahrung: § 147 AO, § 14b UStG, § 257 HGB.
  * Angaben zur Software (Ziffer 10): aus dem Programm (Repo solveOS). Ändert sich dort etwas, hier nachziehen.
+ * Löschfristen: solveOS core/company/retention.py; Ansage und Zustimmung am Telefon: core/speech/phone/consent.py (01.01.2027).
  * Die Microsoft-Anmeldung ist noch aus. Vor dem Einschalten in Ziffer 10 ergänzen.
  */
 import LegalLayout from "@/components/LegalLayout";
@@ -15,7 +16,7 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
   return (
     <LegalLayout title="Datenschutz&shy;erklärung" locale={locale as Locale}>
       <p className="text-sm text-muted">
-        Stand: 29.12.2026
+        Stand: 01.01.2027
       </p>
 
       <h2>1. Verantwortlicher</h2>
@@ -262,9 +263,11 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         Fragen Sie einen Test an, speichern wir Name, E-Mail-Adresse, Ihre
         Nachricht und bei Firmen den Firmennamen. Kündigen oder widerrufen Sie einen
         Vertrag online, erhalten wir Ihre Angaben dazu per E-Mail und bewahren sie als
-        Nachweis auf. Für Ihr Konto speichern wir Name, E-Mail-Adresse, Ihr
+        Nachweis auf. Schicken Sie uns in Solvomind Feedback, speichern wir Ihren Text mit
+        Ihrem Namen, Ihrer E-Mail-Adresse, Ihrem Unternehmen und der Seite, auf der Sie
+        waren, und erhalten es auch per E-Mail. Für Ihr Konto speichern wir Name, E-Mail-Adresse, Ihr
         Unternehmen, Ihre Rolle und Ihr Passwort in einer Form, die niemand
-        auslesen kann. Ohne diese Angaben ist die Nutzung nicht möglich.
+        auslesen kann. Ohne die Angaben zum Konto ist die Nutzung nicht möglich.
         Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, bei Personen, die für ein
         Unternehmen handeln, Art. 6 Abs. 1 lit. f DSGVO (Vertrag mit dem
         Unternehmen).
@@ -308,10 +311,39 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
       <h3>Sprache und Telefon</h3>
       <p>
         Sprechen Sie mit einem Agenten, wandelt Amazon Nova bei AWS in Schweden die
-        Sprache um. Den Ton speichern wir nicht. Die Mitschrift bleibt im Verlauf, bei
-        Anrufen auch die Rufnummer. Rufen Sie bei einem Unternehmen an, das einen
-        Telefonagenten von Solvomind einsetzt, ist dieses Unternehmen
-        verantwortlich.
+        Sprache um. Den Ton speichern wir nie. Nach einem Sprachgespräch in Solvomind
+        steht die Mitschrift im Chat.
+      </p>
+      <p>
+        <strong>Anrufe:</strong> Rufen Sie bei einem Unternehmen an, das einen
+        Telefonagenten von Solvomind einsetzt, ist dieses Unternehmen verantwortlich. Wir
+        verarbeiten den Anruf in seinem Auftrag. Der Agent sagt zu Beginn immer, dass er
+        eine KI ist, und fragt, ob er mitschreiben darf. Das Unternehmen kann beides nicht
+        abschalten.
+      </p>
+      <p>
+        <strong>Mit Ihrer Zustimmung</strong> speichern wir Rufnummer, Zeitpunkt, Dauer, die
+        Mitschrift und die Schritte des Agenten ab Ihrer Zustimmung, dazu als Nachweis den
+        Zeitpunkt, die Frage und Ihre Antwort. Die Zustimmung ist freiwillig.
+        Rechtsgrundlage der Mitschrift ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).
+        Sie können sie im Gespräch jederzeit zurücknehmen, dann verwerfen wir Mitschrift und
+        Nachweis. Nach dem Anruf wenden Sie sich dafür an das Unternehmen.
+      </p>
+      <p>
+        <strong>Ohne klares Ja</strong> speichern wir nichts von dem, was Sie sagen, außer Sie
+        wünschen einen Rückruf oder Termin. Es bleiben Rufnummer, Zeitpunkt und Dauer sowie
+        ein Vermerk ohne Inhalt, ob der Agent etwas nachgeschlagen, einen Termin gebucht oder
+        Sie weiterverbunden hat. Damit der Agent Sie versteht, verarbeitet die KI Ihre Stimme
+        aber vom Beginn des Anrufs an, also schon vor Ihrer Antwort.
+      </p>
+      <p>
+        <strong>Rückruf und Termin</strong> gibt es nur auf Ihren Wunsch, auch ohne
+        Mitschrift. Für einen Rückruf speichern wir Name, Nummer und Anliegen. Buchen Sie
+        einen Termin, gehen Name, E-Mail-Adresse, Rufnummer und Anliegen an den Kalender des
+        Unternehmens.
+      </p>
+      <p>
+        Anrufe löschen wir nach 90 Tagen mit allem, was in Solvomind dazu gespeichert ist.
       </p>
       <h3>Bezahlung</h3>
       <p>
@@ -336,6 +368,21 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
       </p>
       <h3>Wie lange wir speichern</h3>
       <p>
+        Sobald eine dieser Fristen abgelaufen ist, löscht Solvomind automatisch, auch
+        während Test und Abo. Anrufe, Chats und Protokoll löschen wir dabei im Auftrag des
+        Unternehmens.
+      </p>
+      <ul className="list-disc pl-6 space-y-1">
+        <li>Anrufe mit Mitschrift, Rückruf-Notiz und Nachweis der Zustimmung: 90 Tage nach dem Anruf</li>
+        <li>Chats und Sprachgespräche mit ihren Anhängen: 12 Monate nach der letzten Nachricht. Angepinnte Chats bleiben.</li>
+        <li>Protokoll der Agenten: 12 Monate. Einträge zu einem Chat, den es noch gibt, bleiben so lange wie der Chat.</li>
+        <li>Was jemand im Unternehmen löscht: bis zu 30 Tage im Papierkorb</li>
+        <li>Anmeldungen: 7 Tage ohne Nutzung, spätestens 30 Tage nach der Anmeldung</li>
+        <li>Einladungen: 30 Tage, nachdem sie abgelaufen sind</li>
+        <li>Testanfragen, aus denen kein Test wird: 6 Monate nach der letzten Bearbeitung</li>
+        <li>Feedback an uns: 24 Monate</li>
+      </ul>
+      <p>
         Nach dem Ende von Test oder Abo kann das Unternehmen seine Daten 30 Tage lang
         herunterladen. Dann löschen wir sie, auf Wunsch eines Inhabers früher. In
         Sicherungen verschwinden sie spätestens nach weiteren 30 Tagen. Hat ein
@@ -346,8 +393,7 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
         bestehen.
         Rechnungen und Buchungsbelege bewahren wir 8 Jahre ab Ende des Jahres auf
         (§ 147 AO, § 14b UStG, § 257 HGB), den Nachweis über den Vertragsschluss, solange
-        er gebraucht wird. Testanfragen löschen wir, sobald wir sie nicht mehr
-        brauchen.
+        er gebraucht wird.
       </p>
       <h3>Keine automatischen Entscheidungen</h3>
       <p>

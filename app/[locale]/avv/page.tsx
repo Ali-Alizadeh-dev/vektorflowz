@@ -9,6 +9,7 @@
  *   docs.aws.amazon.com/bedrock, Datenspeicherung und Missbrauchserkennung
  * - IONOS: ionos.de, AGB 12.3 und AVV Version 1.4
  * - Maßnahmen in Anhang III: aus dem Programm und infra/aws (Repo solveOS). Ändert sich dort etwas, hier nachziehen.
+ * - Löschfristen in Anhang II: solveOS core/company/retention.py; Ansage und Zustimmung am Telefon: core/speech/phone/consent.py (01.01.2027)
  */
 import LegalLayout from "@/components/LegalLayout";
 import type { Locale } from "@/lib/i18n";
@@ -35,7 +36,7 @@ export default async function AvvPage({ params }: { params: Promise<{ locale: st
   const { locale } = await params;
   return (
     <LegalLayout title="Vertrag zur Auftrags&shy;verarbeitung" locale={locale as Locale}>
-      <p className="text-sm text-muted">Stand: 22.12.2026</p>
+      <p className="text-sm text-muted">Stand: 01.01.2027</p>
 
       <p>
         Dieser Vertrag regelt, wie Solvomind personenbezogene Daten im Auftrag
@@ -95,7 +96,10 @@ export default async function AvvPage({ params }: { params: Promise<{ locale: st
         <li>Inhalte, die der Kunde eingibt oder hochlädt: Chats, Dateien, Firmenwissen, Aufträge an die Agenten</li>
         <li>Inhalte aus Diensten, die der Kunde verbindet, zum Beispiel E-Mails, Termine, Kontakte und Dokumente</li>
         <li>Antworten, Entwürfe und Protokolle der Agenten</li>
-        <li>bei Sprache und Telefon: gesprochene Sprache während des Gesprächs, Mitschrift und Rufnummer</li>
+        <li>bei Sprachgesprächen in Solvomind: gesprochene Sprache während des Gesprächs und Mitschrift</li>
+        <li>bei Anrufen: gesprochene Sprache während des Gesprächs, Rufnummer, Zeitpunkt, Dauer und ein Vermerk ohne Inhalt über die Schritte des Agenten</li>
+        <li>bei Anrufen nur mit Zustimmung des Anrufers: Mitschrift, Inhalt der Schritte des Agenten und Nachweis der Zustimmung (Zeitpunkt, Frage und Antwort)</li>
+        <li>bei Anrufen nur auf Wunsch des Anrufers: Name, Nummer und Anliegen für einen Rückruf oder Name, E-Mail-Adresse, Rufnummer und Anliegen für einen Termin</li>
       </ul>
       <h3>Sensible Daten</h3>
       <p>
@@ -124,15 +128,37 @@ export default async function AvvPage({ params }: { params: Promise<{ locale: st
         berechtigten Personen in Solvomind einstellen, eingeben und freigeben.
         Weitere Weisungen gibt der Kunde per E-Mail.
       </p>
+      <p>Mit diesem Vertrag weist der Kunde Solvomind außerdem an,</p>
+      <ul>
+        <li>Anrufe, Chats, Protokoll und die weiteren unter „Dauer“ genannten Daten nach den dort genannten Fristen automatisch zu löschen, auch während des Tests oder Abos,</li>
+        <li>zu Beginn jedes Anrufs zu sagen, dass eine KI spricht, und für den Kunden die Zustimmung zur Mitschrift zu erfragen,</li>
+        <li>die Zustimmung als Nachweis zu speichern und ohne klare Zustimmung keine Mitschrift anzulegen.</li>
+      </ul>
       <h3>Dauer</h3>
       <p>
-        Für die Dauer des Tests oder Abos und danach 30 Tage, in denen der Kunde
-        seine Daten herunterladen kann. Dann werden sie gelöscht. Der Kunde kann
+        Diese Daten löscht Solvomind auf Weisung des Kunden automatisch, auch
+        während des Tests oder Abos:
+      </p>
+      <ul>
+        <li><strong>Anrufe: 90 Tage nach dem Anruf,</strong> auch angepinnte und solche im Papierkorb. Gelöscht werden Rufnummer, Zeitpunkt, Dauer, Mitschrift, Nachweis der Zustimmung, Rückruf-Notiz und die Schritte des Agenten.</li>
+        <li><strong>Chats und Sprachgespräche mit ihren Anhängen: 12 Monate nach der letzten Nachricht.</strong> Angepinnte Chats bleiben, solange sie angepinnt sind.</li>
+        <li><strong>Protokoll der Agenten: 12 Monate.</strong> Einträge zu einem Chat, den es noch gibt, bleiben so lange wie der Chat.</li>
+        <li><strong>Einladungen: 30 Tage,</strong> nachdem sie abgelaufen sind.</li>
+        <li><strong>Was der Kunde selbst löscht: bis zu 30 Tage im Papierkorb.</strong> Dort kann er es auch sofort endgültig löschen.</li>
+      </ul>
+      <p>
+        Alle anderen Daten, zum Beispiel Firmenwissen, Dateien, Jobs und von Agenten
+        erstellte Dokumente, bleiben für die Dauer des Tests oder Abos. Was der
+        Kunde länger als die genannten Fristen braucht, lädt er vorher herunter.
+      </p>
+      <p>
+        Nach dem Ende von Test oder Abo kann der Kunde seine Daten 30 Tage lang
+        herunterladen. Dann werden alle Daten gelöscht. Der Kunde kann
         die Löschung früher auslösen. Ohne Test oder Abo bleiben die Daten, bis ein
-        Inhaber sie löscht oder die Löschung bei Solvomind verlangt. In Sicherungen und alten Dateifassungen
+        Inhaber sie löscht oder die Löschung bei Solvomind verlangt. Die Fristen oben gelten
+        auch dann. In Sicherungen und alten Dateifassungen
         werden die Daten spätestens nach weiteren 30 Tagen überschrieben oder
-        gelöscht. Was der Kunde während der Laufzeit löscht, bleibt bis zu
-        30 Tage im Papierkorb. Gesetzliche Aufbewahrungspflichten bleiben
+        gelöscht. Gesetzliche Aufbewahrungspflichten bleiben
         unberührt.
       </p>
       <h3>Unterauftragsverarbeiter</h3>
@@ -174,8 +200,10 @@ export default async function AvvPage({ params }: { params: Promise<{ locale: st
       <h3>Datensparsamkeit und Löschung</h3>
       <ul>
         <li>Der KI-Dienst speichert Eingaben und Antworten nach der Verarbeitung nicht. Einzige Ausnahme ist die bei AWS vorgesehene Prüfung und Meldung, wenn Darstellungen sexuellen Kindesmissbrauchs erkannt werden.</li>
-        <li>Der Ton von Sprachgesprächen und Anrufen wird nicht gespeichert, nur die Mitschrift.</li>
-        <li>Fristen für die Löschung stehen in Anhang II.</li>
+        <li>Der Ton von Sprachgesprächen und Anrufen wird nie gespeichert.</li>
+        <li>Bei jedem Anruf sagt das Programm, dass eine KI spricht, und fragt nach der Zustimmung zur Mitschrift. Der Kunde kann das nicht abschalten, auch nicht mit einer eigenen Begrüßung.</li>
+        <li>Ohne klare Zustimmung wird keine Mitschrift gespeichert. Nimmt der Anrufer die Zustimmung im Gespräch zurück, wird die Mitschrift verworfen.</li>
+        <li>Ein Programm prüft die Löschfristen aus Anhang II stündlich und löscht abgelaufene Daten.</li>
       </ul>
       <h3>Unterstützung des Verantwortlichen</h3>
       <ul>
