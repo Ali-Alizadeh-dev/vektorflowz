@@ -20,7 +20,7 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
   const { locale } = await params;
   return (
     <LegalLayout title="Allgemeine Geschäfts&shy;bedingungen" locale={locale as Locale}>
-      <p className="text-sm text-muted">Stand: 01.01.2027</p>
+      <p className="text-sm text-muted">Stand: 02.01.2027</p>
 
       <h2>1. Geltung und Vertragspartner</h2>
       <p>
@@ -78,8 +78,8 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
 
       <h2>4. Test</h2>
       <p>
-        (1) Der Test ist kostenlos. Er dauert 14 Tage und enthält 5.000 Credits,
-        soweit in der Einladung nichts anderes steht. Zahlungsdaten sind nicht nötig.
+        (1) Der Test ist kostenlos. Er dauert 14 Tage und enthält 5.000 Credits
+        und 1 GB Speicher, soweit in der Einladung nichts anderes steht. Zahlungsdaten sind nicht nötig.
       </p>
       <p>
         (2) Der Test endet von selbst und geht <strong>nicht</strong> in ein
@@ -98,15 +98,18 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
             <tr><th></th><th>Starter</th><th>Team</th></tr>
           </thead>
           <tbody>
-            <tr><th>Preis im Monat</th><td>99 €</td><td>179 €</td></tr>
-            <tr><th>Preis im Jahr</th><td>990 €</td><td>1.790 €</td></tr>
+            <tr><th>Preis im Monat</th><td>49 €</td><td>129 €</td></tr>
+            <tr><th>Preis im Jahr</th><td>490 €</td><td>1.290 €</td></tr>
             <tr><th>Personen inklusive</th><td>1</td><td>5</td></tr>
             <tr><th>Personen höchstens</th><td>4</td><td>10</td></tr>
             <tr><th>Weitere Person im Monat</th><td>12 €</td><td>10 €</td></tr>
             <tr><th>Weitere Person im Jahr</th><td>120 €</td><td>100 €</td></tr>
-            <tr><th>Credits im Monat</th><td>25.000</td><td>45.000</td></tr>
+            <tr><th>Credits im Monat</th><td>10.000</td><td>30.000</td></tr>
             <tr><th>Credits je weitere Person im Monat</th><td>3.000</td><td>3.000</td></tr>
             <tr><th>Abteilungen</th><td>bis zu 3</td><td>alle</td></tr>
+            <tr><th>Speicher</th><td>5 GB</td><td>25 GB</td></tr>
+            <tr><th>Je 5 GB mehr Speicher im Monat</th><td>10 €</td><td>10 €</td></tr>
+            <tr><th>Je 5 GB mehr Speicher im Jahr</th><td>100 €</td><td>100 €</td></tr>
           </tbody>
         </table>
       </div>
@@ -116,10 +119,23 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         Maßgeblich ist der Preis, der bei der Bestellung angezeigt wird.
       </p>
       <p>
-        (2) Ein Wechsel in ein größeres Abo und weitere Personen gelten sofort, der
-        Preis wird anteilig berechnet. Bei einem kleineren Abo oder weniger Personen
+        (2) Ein Wechsel in ein größeres Abo, weitere Personen und mehr Speicher gelten
+        sofort, der Preis wird anteilig berechnet. Bei einem kleineren Abo, weniger
+        Personen oder weniger Speicher
         wird zu viel gezahltes Entgelt mit der nächsten Rechnung verrechnet. Die
         monatlichen Credits ändern sich ab der nächsten Gutschrift.
+      </p>
+      <p>
+        (3) Zum Speicher zählen hochgeladene und erstellte Dateien, der Papierkorb und
+        das Firmenwissen samt Suchindex. Ist er voll, kann der Kunde nichts Neues
+        hochladen, bis er Platz schafft oder Speicher dazubucht. Gelöscht wird deshalb
+        nichts.
+      </p>
+      <p>
+        (4) Für Abos, die vor dem 02.01.2027 abgeschlossen wurden, gelten Preise,
+        Credits und Berechnung des Verbrauchs wie beim Abschluss vereinbart und ohne
+        Speichergrenze weiter, bis der Kunde das Abo wechselt oder wir sie nach
+        Ziffer 20 ändern.
       </p>
 
       <h2>6. Credits</h2>
@@ -132,7 +148,7 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         (2) Der Verbrauch einer Anfrage hängt von ihrer Länge, der gewählten Stufe und
         den genutzten Funktionen ab. Er berechnet sich aus dem Preis des KI-Anbieters,
         umgerechnet in Euro zum Tageskurs der Europäischen Zentralbank, zuzüglich
-        30 %. Solvomind zeigt den Verbrauch an. Der Kunde kann ein Monatsbudget
+        100 %. Solvomind zeigt den Verbrauch an. Der Kunde kann ein Monatsbudget
         festlegen.
       </p>
       <p>
@@ -437,7 +453,11 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
         nicht, verlängert sich das Abo zu den neuen Bedingungen. Auf diese Folge weisen wir
         in der Mitteilung hin.
       </p>
-      <p>(3) Bereits gutgeschriebene Credits behalten ihren Wert.</p>
+      <p>
+        (3) Bereits gutgeschriebene Credits behalten ihren Wert. Ändert sich durch einen
+        Wechsel des Abos die Berechnung des Verbrauchs, rechnen wir sie so um, dass sie
+        für gleich viel KI reichen.
+      </p>
 
       <h2>21. Schluss</h2>
       <p>
@@ -463,8 +483,9 @@ export default async function AgbPage({ params }: { params: Promise<{ locale: st
             <tr><th></th><th>Starter</th><th>Team</th></tr>
           </thead>
           <tbody>
-            <tr><th>Preis im Monat</th><td>117,81 €</td><td>213,01 €</td></tr>
+            <tr><th>Preis im Monat</th><td>58,31 €</td><td>153,51 €</td></tr>
             <tr><th>Weitere Person im Monat</th><td>14,28 €</td><td>11,90 €</td></tr>
+            <tr><th>Je 5 GB mehr Speicher im Monat</th><td>11,90 €</td><td>11,90 €</td></tr>
           </tbody>
         </table>
       </div>

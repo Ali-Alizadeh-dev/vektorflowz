@@ -7,7 +7,7 @@ import { fmt } from "@/lib/i18n";
 import { SectionHead } from "./ui";
 
 /**
- * Preise für Solvomind (Vorgabe Ali, 28.12.2026; Aufbau pro Unternehmen mit
+ * Preise für Solvomind (Vorgabe Ali, 02.01.2027; Aufbau pro Unternehmen mit
  * Personen nach dem Vorbild skilltreeos.ai/pricing).
  * Jährlich = 2 Monate geschenkt (10 × Monatspreis). PLANS netto wie in der App,
  * angezeigt wird immer der Endpreis inkl. 19 % MwSt. (Ali, 29.12.2026).
@@ -15,8 +15,8 @@ import { SectionHead } from "./ui";
  * Buchen geht noch nicht: Knöpfe führen zur Warteliste (#warteliste), „Individuell“ zum Termin (#kontakt).
  */
 const PLANS = {
-  starter: { price: 99, included: 1, max: 4, extra: 12, credit: 25 },
-  team: { price: 179, included: 5, max: 10, extra: 10, credit: 45 },
+  starter: { price: 49, included: 1, max: 4, extra: 12, credit: 10, storage: 5 },
+  team: { price: 129, included: 5, max: 10, extra: 10, credit: 30, storage: 25 },
 } as const;
 /** KI-Guthaben in Euro, das jede weitere Person pro Monat mitbringt (auch `credit` oben ist in Euro). */
 const EXTRA_CREDIT = 3;
@@ -80,6 +80,7 @@ export default function Pricing({ t, locale }: { t: Dict["pricing"]; locale: Loc
               extra: `${eur(amount(p.extra))} ${per}`,
               extraCredit: credits(EXTRA_CREDIT),
               credit: credits(p.credit),
+              storage: p.storage,
             };
             return (
               <article

@@ -411,6 +411,7 @@ export const en: typeof de = {
           "{included} person included, up to {max} people",
           "Each extra person {extra}, with {extraCredit} more per month",
           "{credit} for the AI per month",
+          "{storage} GB of storage",
           "Up to 3 departments with agents",
         ],
       },
@@ -421,6 +422,7 @@ export const en: typeof de = {
           "{included} people included, up to {max} people",
           "Each extra person {extra}, with {extraCredit} more per month",
           "{credit} for the AI per month",
+          "{storage} GB of storage",
           "All departments",
           "Set access per department",
         ],
@@ -452,6 +454,7 @@ export const en: typeof de = {
     info: [
       ["What are credits?", `Every plan includes credits each month, shared by your whole team. Every answer shows how many it cost. With the Fast level they go further, with Thorough less far. Unused credits do not expire. You can use them for as long as your subscription runs.`],
       ["What if we run out of credits?", `The AI stops until you top up. You can do that in ${COMPANY} with an active subscription: 10,000, 25,000, 50,000 or 100,000 credits for €11.90, €29.75, €59.50 or €119 incl. VAT.`],
+      ["What if our storage is full?", `You can't upload anything new until there is space again. Nothing is deleted. With an active subscription you can add storage in ${COMPANY}, 5 GB at a time, for €11.90 per month incl. VAT.`],
       ["Which AI is behind it?", "Claude, via AWS and only in the EU. For each agent you pick one of three levels: Fast, Balanced or Thorough."],
     ] as [string, string][],
   },

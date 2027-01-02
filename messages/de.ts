@@ -426,6 +426,7 @@ export const de = {
           "{included} Person inklusive, bis zu {max} Personen",
           "Jede weitere Person {extra}, mit {extraCredit} mehr im Monat",
           "KI-Guthaben: {credit} im Monat",
+          "{storage} GB Speicher",
           "Bis zu 3 Abteilungen mit Agenten",
         ],
       },
@@ -436,6 +437,7 @@ export const de = {
           "{included} Personen inklusive, bis zu {max} Personen",
           "Jede weitere Person {extra}, mit {extraCredit} mehr im Monat",
           "KI-Guthaben: {credit} im Monat",
+          "{storage} GB Speicher",
           "Alle Abteilungen",
           "Zugriff pro Abteilung festlegen",
         ],
@@ -467,6 +469,7 @@ export const de = {
     info: [
       ["Was ist das KI-Guthaben?", `Jedes Abo enthält jeden Monat Credits, die Ihr ganzes Team gemeinsam nutzt. Unter jeder Antwort steht, wie viele sie gekostet hat. Mit der Stufe Schnell reichen sie weiter, mit Gründlich kürzer. Nicht genutzte Credits verfallen nicht. Sie können sie nutzen, solange Ihr Abo läuft.`],
       ["Was, wenn die Credits leer sind?", `Dann hält die KI an, bis Sie aufladen. Das geht mit laufendem Abo in ${COMPANY}: 10.000, 25.000, 50.000 oder 100.000 Credits für 11,90 €, 29,75 €, 59,50 € oder 119 € inkl. MwSt.`],
+      ["Was, wenn der Speicher voll ist?", `Dann können Sie nichts Neues hochladen, bis wieder Platz ist. Gelöscht wird nichts. Mit laufendem Abo buchen Sie in ${COMPANY} jeweils 5 GB mehr dazu, für 11,90 € im Monat inkl. MwSt.`],
     ] as [string, string][],
   },
 
